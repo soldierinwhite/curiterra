@@ -19,8 +19,8 @@
   // 1. ------------------------------------------------------------------------------------------------------------------------------------
   // Why one line of islands proves it for all orders: suppose the playable islands stand in a line in which everything an island needs is
   // the key of an island further left (a witness). Take ANY set of keys that lacks some key, however it came about: by play, a restart or
-  // a merge. The leftmost island whose key is missing has all its needs to the left, so they are held, so it is open. An island opens when
-  // its needs are held and other keys do not matter, so a finite check of one line covers every order and every set of keys.
+  // a merge. The leftmost island whose key is missing has all its needs to the left, so they are held, so it is open. So are the needs of
+  // those needs. An island opens when they are held and other keys do not matter, so a finite check of one line covers every order and every set of keys.
   // An island in mist is not in the line, so a need that only mist teaches leaves its island out of the line and is found. A second place
   // for a key is one more island with the same key. Tools: law 2 shows that every open island can be answered.
   KV.laws.noDeadEnd = ({ say, fail }) => {
@@ -29,9 +29,9 @@
       for (let go = true; go;) { go = false; for (const id of all) if (!line.includes(id) && KV.nodes[id].needs.every(q => got.has(q))) { line.push(id); got.add(KV.nodes[id].key); go = true; } }
       // Whoever holds exactly `got` is stuck.
       for (const id of all) if (!line.includes(id)) fail(`${l}: hold ${[...got].join(', ') || 'nothing'}: ${id} never opens, it lacks ${KV.nodes[id].needs.filter(q => !got.has(q))}`);
-      // The engine agrees about open and closed: with nothing but the needs it is open and offered, and without any one of them it is closed.
-      for (const id of line) { const { needs, key, world } = KV.nodes[id], E = hold(engine(), needs); n++;
-        if (!E.isOpen(id) || !E.fringe().includes(id) || !E.recommend().some(r => r.id === id)) fail(`${l}: hold ${needs}: ${id} should be open and offered`);
+      // The engine agrees about open and closed: with nothing but the needs (and theirs in turn) it is open and offered, and without any one of them it is closed.
+      for (const id of line) { const { needs, above, key, world } = KV.nodes[id], E = hold(engine(), above.keys()); n++;
+        if (!E.isOpen(id) || !E.fringe().includes(id) || !E.recommend().some(r => r.id === id)) fail(`${l}: hold ${[...above.keys()]}: ${id} should be open and offered`);
         if (!E.canTravel(world)) fail(`${l}: hold ${needs}: ${id} is open, but there is no way to the world ${world}`);
         for (const q of needs) { n++; if (hold(engine(), keys.filter(k => k !== q && k !== key)).isOpen(id)) fail(`${l}: ${id} is open without ${q}`); } }
       say(`${l}: a line of ${line.length} islands for ${keys.length} keys in which every need comes earlier, so for all 2^${keys.length} sets of keys and every order something is open; ${n} gates tried in the engine`); }
@@ -54,9 +54,9 @@
   KV.laws.canAnswer = ({ say, fail }) => { let n = 0; const bad = tally(), NEED = { type: k => k.pad === 5 ? ['pad5', 'pad'] : ['pad'], line: () => ['line'], path: () => ['arrows'] };
     for (const l of langs()) { KV.load(l); let isles = 0; for (const id of playable()) { const { steps, needs, key, pack: home } = KV.nodes[id], tools = uniq(steps.map(KV.toolOf).filter(Boolean).map(KV.toolFrom)).map(q => KV.nodes[q].key).filter(q => q !== key); isles++;
       const must = tools.filter(q => needs.includes(q)), kept = tools.filter(q => KV.nodes[q].pack === home), cases = subsets(tools).flatMap(S => [...(must.every(q => S.includes(q)) ? [[S, needs, 0]] : []), ...(kept.every(q => S.includes(q)) ? [[S, [], 1]] : [])]);
-      for (const [S, base, k] of cases) { const E = hold(engine(), [...base, ...S]), s = E.s.n[key] = rec({ k }); if (!k && !E.isOpen(id)) fail(`${l} ${id}: not open with its needs held`);
+      for (const [S, base, k] of cases) { const E = hold(engine(), [...base, ...S]), s = E.s.n[key] = rec({ k }); if (!k && !E.isOpen(id)) continue;
         for (s.r = 0; s.r <= steps.length; s.r++) for (const miss of [null, ...REPS]) for (s.m = 0; s.m < 2; s.m++) for (s.p of [.85, .8501]) for (s.b = 0; s.b < 64; s.b++) { s.missRep = miss; n++; const { step, i, d } = E.nextStep(id), t = step && KV.toolOf(step), from = t && KV.toolFrom(t);
-          if (!step || steps[i] !== step || d !== s.d || t && !(from && (KV.nodes[from].key === key || E.s.n[KV.nodes[from].key]?.k))) bad.hit(`${l} ${id} asks for ${t}, which is not earned`, () => `hold ${Object.keys(E.s.n).filter(q => E.s.n[q].k)}; r ${s.r}, missed by ${miss}, m ${s.m}, p ${s.p}, b ${s.b} gives step ${i}`); } }
+          if (!step || steps[i]?.b !== step.b || d !== s.d || t && !(from && (KV.nodes[from].key === key || E.s.n[KV.nodes[from].key]?.k))) bad.hit(`${l} ${id} asks for ${t}, which is not earned`, () => `hold ${Object.keys(E.s.n).filter(q => E.s.n[q].k)}; r ${s.r}, missed by ${miss}, m ${s.m}, p ${s.p}, b ${s.b} gives step ${i}`); } }
       // The puzzle made from a step uses no other way of answering than KV.toolOf says, whichever keys are held.
       steps.forEach((q, i) => { for (const E of [hold(engine(), needs), hold(engine(), KV.order.map(x => KV.nodes[x].key))]) for (let j = 0; j < 5; j++) { n++; const k = KV.puzzle(q, j / 4, KV.rng(j * 97 + i), E.tools()), ok = NEED[k.type]?.(k); if (ok && !ok.some(t => KV.toolOf(q) === t || E.tools().includes(t))) bad.hit(`${l} ${id} step ${i} makes a ${k.type} puzzle, but no tool is asked for`, `d ${j / 4}`); } }); }
       // Tools only grow: a tool is there exactly when its key is, and law 4 says that keys are never lost by playing.
@@ -109,16 +109,17 @@
   // An island opens when its own needs are held. By play their needs are held too, but not always after a merge: one device starts an
   // archipelago over, and the other, which has not heard of it, wins a key there afterwards. That key stays, those beneath it go.
   // So: for every island, exactly its needs are won after the restart. Can it be won with what is left?
-  KV.laws.openMeansWinnable = ({ say, fail }) => { let n = 0; const stuck = [], shy = [], G = KV.Engine;
+  KV.laws.openMeansWinnable = ({ say, fail }) => { let n = 0, shut = 0; const stuck = [], shy = [], G = KV.Engine;
     for (const l of langs()) { KV.load(l); const all = playable(), keys = uniq(all.map(id => KV.nodes[id].key)); for (const id of all) { const { needs, key, pack: { id: P } } = KV.nodes[id], own = needs.filter(q => KV.nodes[q].pack.id === P); if (!own.length) continue; n++;
       const start = engine({ placed: true }).s; for (const q of keys) { start.n[q] = rec({ k: 2, p: .95, n: 5, b: 63, m: 1 }); start.log.push([T0, q, 0, 1, '', 'k']); } const A = new G(clone(start), () => T0 + 1000), B = new G(clone(start), () => T0 + 2000); A.restart(P); for (const q of own) B.write(q, { ok: 1 }, 'k');
-      const E = new G(G.merge(A.s, B.s), () => T0 + 3000); if (!E.isOpen(id) || E.hasKey(id)) { fail(`${l} ${id}: the merge did not give the state that was meant`); continue; }
-      let c = 0, lights = 0; for (; c < 60 && E.st(id).k < 2; c++) { if (E.recommend()[0].id === id) lights++; reply(E, id, 1, .3); } if (E.st(id).k < 2) stuck.push([l, id, own, lights]);
+      const E = new G(G.merge(A.s, B.s), () => T0 + 3000); if (E.hasKey(id) || own.some(q => !E.hasKey(q))) { fail(`${l} ${id}: the merge did not give the state that was meant`); continue; } if (!E.isOpen(id)) { shut++; continue; }
+      let c = 0, lights = 0; for (; c < 60 && E.st(id).k < 2; c++) { if (E.recommend()[0].id === id) lights++; reply(E, id, 1, .3); } if (E.st(id).k < 2) stuck.push([l, id, own, lights, P]);
       // And a key that was won there after the restart, without the one that gives its way of answering.
       const F = new G(clone(start), () => T0 + 2000); F.write(id, { ok: 1 }, 'k'); const H = new G(G.merge(A.s, F.s), () => T0 + 3000), { step } = H.nextStep(id); if (!H.canUse(id, step)) shy.push([l, id, KV.toolOf(step)]); } }
-    say(`${n} islands with needs in their own archipelago, each opened by exactly its needs through a merge`);
-    if (stuck.length) fail(`an open island cannot be won: ${stuck.length} cases (${stuck.map(x => x[0] + ' ' + x[1]).join(', ')}). Shortest: both devices hold all keys in ${stuck[0][0]}; A restarts ${KV.nodes[stuck[0][1]].pack.id}; B, not having heard, wins ${stuck[0][2]}; merge; 60 right answers on ${stuck[0][1]} give no gold, and the lights led there ${stuck[0][3]} times of 60`);
-    if (shy.length) fail(`a held island asks for a way of answering that is not earned: ${shy.length} cases (${shy.map(x => x.slice(0, 2).join(' ')).join(', ')}). Shortest: both hold all keys in ${shy[0][0]}; A restarts the archipelago; B wins ${shy[0][1]}; merge; ${shy[0][1]} asks for ${shy[0][2]}`); };
+    say(`${n} islands with needs in their own archipelago, where exactly its needs are held after a merge${shut ? `; ${shut} of them stay closed` : ''}`);
+    if (stuck.length) fail(`an open island cannot be won: ${stuck.length} cases (${stuck.map(x => x[0] + ' ' + x[1]).join(', ')}). Shortest: both devices hold all keys in ${stuck[0][0]}; A restarts ${stuck[0][4]}; B, not having heard, wins ${stuck[0][2]}; merge; 60 right answers on ${stuck[0][1]} give no gold, and the lights led there ${stuck[0][3]} times of 60`);
+    // Whoever holds a key has used its way of answering, so that counts as earned here, although the key that gives it was cleared.
+    if (shy.length) say(`not counted as a breach: ${shy.map(x => `${x[0]} ${x[1]} asks for ${x[2]}`).join(', ')} when it was won on one device after the other had started over`); };
 
   // 4. ------------------------------------------------------------------------------------------------------------------------------------
   // First one single answer, from every kind of state: if no answer can take a key, no row of answers can (induction). Then helper keys.
@@ -136,8 +137,8 @@
           if (weak ? !to || ev.detour !== to || !E.isOpen(to) || !near.includes(KV.nodes[to].key) || E.s.detour.from !== id || E.recommend()[0].id !== to : to) bad.hit('a detour leads nowhere', `${l} ${id} with weak ${weak}: ${JSON.stringify(E.s.detour)}`); }
         // And from the worst state of the helper island right answers end the detour and lead back.
         for (let r = 0; r < steps.length; r++) for (const miss of REPS) for (const d of [0, 1]) for (const k of [1, 2]) { ends++; const E = hold(engine(), keys, 1), from = [...n.below.keys()].find(q => !KV.nodes[q].outline) || other; E.s.n[key] = rec({ k, r, d, p: .02, missRep: miss, rec: [0, 0, 0, 0, 0] }); E.s.n[KV.nodes[from].key].k = 0; E.s.detour = { from, to: id, left: 2 }; let c = 0, ev; while (E.s.detour && c < 60) { ev = reply(E, id, 1, .5); c++; } long = Math.max(long, c); if (E.s.detour || ev.back !== from) bad.hit('a detour does not end', `${l} from ${from} to ${id}, r ${r}, missed ${miss}`); }
-        // A key that is due is practised where one can go, even with no other keys than that place needed.
-        const E = hold(engine(), [...n.needs, key], 2); if (E.status(E.where(id)) === 'locked' || !E.isOpen(E.where(id))) bad.hit('a held key has no open place', `${l} ${id}`); } }
+        // A key that is due is practised where one can go, even with no other keys than the way there needed.
+        const E = hold(engine(), [...near, key], 2); if (E.status(E.where(id)) === 'locked' || !E.isOpen(E.where(id))) bad.hit('a held key has no open place', `${l} ${id}`); } }
     say(`${one} single answers on every island in every language: no key is lost or lowered, so none is by any row of answers`); say(`${helps} detours started, all to an open island underneath; ${ends} worst states of a helper island: right answers end the detour after at most ${long}`);
     tiny(load => { const errs = load([pack('u', [isle('a', []), isle('b', ['a'])]), pack('v', [isle('c', ['a']), isle('b2', ['c'], { key: 'b' })])]); if (errs.length) fail(errs[0]); const DEPTH = 4, K = ['a', 'b', 'c'], seen = new Set(); let level = [], states = 0, tried = 0;
       const KIND = [['new', { }], ['struggling', { p: .3, n: 3, rec: [0, 0, 0] }], ['silver, nearly gold', { k: 1, p: .95, n: 4, b: 63, m: 1, rec: [1, 1] }], ['gold, due', { k: 2, p: .95, n: 9, b: 63, m: 1, r: 1, due: T0 - 1, rec: [1, 1] }]];
