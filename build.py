@@ -1,5 +1,5 @@
-"""Nyckelvarlden tools. Needs only Python 3.
-  python build.py            bundle everything into dist/nyckelvarlden.html (one file, works offline)
+"""Terra Curiosa tools. Needs only Python 3.
+  python build.py            bundle everything into dist/terra-curiosa.html (one file, works offline)
   python build.py --check    list texts each language is still missing
   python build.py --new de   start src/locales/de.js with every text ready to translate
   python build.py --texts de new.json   add or change translations: { "English sentence": "German sentence" }
@@ -81,8 +81,8 @@ def bundle():
     h = h.replace('<link rel="stylesheet" href="src/style.css">', lambda_css())
     h = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>\n' + read(m[1]).replace('</script', '<\\/script') + '\n</script>', h)
     (ROOT / 'dist').mkdir(exist_ok=True)
-    (ROOT / 'dist/nyckelvarlden.html').write_text(h, encoding='utf8', newline='\n')
-    print('dist/nyckelvarlden.html', len(h.encode()) // 1024, 'KB')
+    (ROOT / 'dist/terra-curiosa.html').write_text(h, encoding='utf8', newline='\n')
+    print('dist/terra-curiosa.html', len(h.encode()) // 1024, 'KB')
 
 LINE = re.compile(r"^    '((?:[^'\\]|\\.)*)': '((?:[^'\\]|\\.)*)',$", re.M)
 def merge(code, new, keep=None):

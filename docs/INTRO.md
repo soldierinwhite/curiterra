@@ -66,7 +66,21 @@ Everything shown is real: such ice, paintings, reefs and glowing mushrooms exist
 **Round one (26 December 2026).** The owner rated 50 names. Best: Curio and Terra Mira (4 of 5), then Vida and Lanternwild (3). Nearly every name that describes the
 game in English got 1, The Thousand Gates too. Wanted: one name that is the same in every language, could become a household name, and is about curiosity,
 exploring and unmapped worlds. *Curio* itself is taken twice in this very field: an AI toy for children, and an EU-funded learning game about a galaxy in haze.
-**Round two** has 20 names of that kind, checked for meaning in 15 languages and for who uses them. Proposed: Terramira. The table below is from before round one.
+**Round two (same day).** 20 names of that kind. Best, 4 of 5: Terramira, Terra Curiosa, Curimira, Viamira. The owner chose Terra Curiosa, or Terramira if it was not taken.
+The first check had been a quick web search and missed what a trade mark register shows. All four are in use:
+
+| Name | Who has it |
+|---|---|
+| Terra Curiosa | Registered in the Benelux (1471858, to 2032) by a Belgian tourist office, also for entertainment and educational guided tours. It has a treasure hunt for families with that name. |
+| Terramira | Registered in the Benelux and internationally (1522123, 1888334) by a Dutch company in earth observation, also for software. |
+| Curimira | A German app for learning at school. No trade mark found. |
+| Viamira | A German IT firm, a travel agency, and a Greek medicine trade mark. |
+
+**Proposed now: Curiterra**, curious land in one word. Nothing found on 26 December 2026: no trade mark with it in TMview (which covers many countries, not all), nobody using
+it on the web, and no entry for curiterra .com .org .se .app .world. Nearest neighbours: Curra Terra (wellness) and Cura Terrae (environmental services). Also without
+finds: Mirantica, Curiluna. None of this is legal advice. The order from now on: register first, then web, then people's taste.
+
+The table below is from before round one.
 
 A good name can be said by a four-year-old, sounds like an adventure rather than school, works in every language, and still fits an adult who learns
 carpentry. A quick web search on 26 December 2026 found no game with these names. That is no guarantee: before a name is used, search app stores, domain names
@@ -79,5 +93,5 @@ and trade marks properly.
 | Beyond the Gate | Bortom grinden | Anderkant die Hek | Pure curiosity | Used in many titles, hard to search for |
 | Keyworld (today) | Nyckelvärlden | Sleutelwêreld | Clear, and already on the web address | Uninspiring, says the owner |
 
-"Everkey" was dropped: too close to Everykey, a product for passwords. The name stands in one text (`Keyworld` in the language files), the page title and the README, so
+"Everkey" was dropped: too close to Everykey, a product for passwords. The name stands in one place in the code (`KV.NAME` in `core.js`), and in the page title, the README and the one-file game's name, so
 changing it is a small job. The web address and saved games are not touched by it.

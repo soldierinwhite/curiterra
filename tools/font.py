@@ -1,4 +1,4 @@
-"""Nyckel, the lettering of Keyworld, drawn from strokes. Needs Python 3 and numpy.
+"""Nyckel, the lettering of Terra Curiosa, drawn from strokes. Needs Python 3 and numpy.
   python tools/font.py     writes src/fonts/Nyckel-Bold.ttf and Nyckel-Text.ttf
 
 Every letter is a few strokes, as a hand writes them, inked with a thick, slightly tilted pen. Change a stroke, run this
@@ -193,7 +193,7 @@ def write(name, W, S, kern):
     segs.append([0xffff, 0xffff, 0]); m = len(segs); e = int(math.log2(m)); H = lambda v: struct.pack(f'>{len(v)}H', *[x & 0xffff for x in v])
     sub = H([s[1] for s in segs]) + b'\0\0' + H([s[0] for s in segs]) + H([s[2] - s[0] if s[0] != 0xffff else 1 for s in segs]) + H([0] * m); cmap = struct.pack('>HHHHI', 0, 1, 3, 1, 12) + struct.pack('>7H', 4, 14 + len(sub), 0, m * 2, 2 * 2 ** e, e, 2 * m - 2 * 2 ** e) + sub
     K = sorted((idx[a], idx[b], v) for (a, b), v in kern.items())[:10000]; ke = int(math.log2(max(1, len(K)))); kt = struct.pack('>HHHHHHHHH', 0, 1, 0, (14 + 6 * len(K)) & 0xffff, 1, len(K), 6 * 2 ** ke & 0xffff, ke, (6 * len(K) - 6 * 2 ** ke) & 0xffff) + b''.join(struct.pack('>HHh', *k) for k in K)
-    fam = 'Nyckel'; sty = 'Bold' if bold else 'Text'; recs = {0: 'Drawn by code for Keyworld (Nyckelvarlden). Free to use and change with the game.', 1: fam + ('' if bold else ' Text'), 2: 'Bold' if bold else 'Regular', 3: f'{fam}-{sty}-1', 4: f'{fam} {sty}', 5: 'Version 1.000', 6: f'{fam}-{sty}'}; st = b''; nr = b''
+    fam = 'Nyckel'; sty = 'Bold' if bold else 'Text'; recs = {0: 'Drawn by code for Terra Curiosa. Free to use and change with the game.', 1: fam + ('' if bold else ' Text'), 2: 'Bold' if bold else 'Regular', 3: f'{fam}-{sty}-1', 4: f'{fam} {sty}', 5: 'Version 1.000', 6: f'{fam}-{sty}'}; st = b''; nr = b''
     for i, s in recs.items(): b = s.encode('utf-16-be'); nr += struct.pack('>6H', 3, 1, 0x409, i, len(b), len(st)); st += b
     os2 = struct.pack('>HhHHH', 4, 520, W['weight'], 5, 0) + struct.pack('>10h', 650, 600, 0, 75, 650, 600, 0, 350, 50, 300) + struct.pack('>h', 0) + bytes(10) + struct.pack('>4I', 1, 0, 0, 0) + b'KEYW' + struct.pack('>3H', 0x20 if bold else 0x40, codes[0][0], min(0xffff, codes[-1][0])) + struct.pack('>3h2H', ASC, DESC, 0, max(ASC, y1), max(240, -y0)) + struct.pack('>2I', 1, 0) + struct.pack('>2h3H', 500, 700, 0, 32, 2)
     tb = {'OS/2': os2, 'cmap': cmap, 'glyf': glyf, 'head': struct.pack('>IIIIHHQQ4hHHhhh', 0x10000, 0x10000, 0, 0x5F0F3CF5, 3, 1000, 3900000000, 3900000000, x0, y0, x1, y1, 1 if bold else 0, 8, 2, 1, 0),

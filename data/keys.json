@@ -5,7 +5,7 @@
   "licence": "GPL-3.0-or-later",
   "about": "needs, opens and built are one value when they are the same in every language where the key exists, else one for each language. age is a typical age. bloom: 1 remember to 6 create. key: the key this island gives, which can be another island's.",
   "worlds": [
-    {"id": "home", "name": "Keyworld"}
+    {"id": "home", "name": "Home"}
   ],
   "areas": [
     {"id": "num", "name": {"sv": "Talskären", "en": "The Number Skerries", "af": "Die Getalle-eilandjies"}, "icon": "123", "colour": "#d9452f", "world": "home", "region": "granite", "languages": ["sv", "en", "af"]},

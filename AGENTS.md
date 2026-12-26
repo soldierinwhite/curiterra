@@ -1,4 +1,4 @@
-# Building Nyckelvärlden
+# Building Terra Curiosa
 
 For people and AI agents who add to the game. Everything is plain JavaScript under one global, `KV`, with no
 dependencies and no build step while developing.
@@ -10,7 +10,7 @@ dependencies and no build step while developing.
 | Play | open `index.html`, or `python -m http.server 8417` and visit `http://localhost:8417` |
 | Tests | open `tests.html` (add `#graph`, `#hidden`, `#puzzles`, `#texts`, `#lessons`, `#saves`, `#merge`, `#tunes`, `#worlds`, `#world` or `#learners` for one part; `#world,sv` for one language) |
 | Missing translations | `python build.py --check` |
-| One-file game | `python build.py` writes `dist/nyckelvarlden.html` |
+| One-file game | `python build.py` writes `dist/terra-curiosa.html` |
 | Look at one puzzle | in the browser console: `KV.Play.preview('num.add5', 0)` |
 | See all lessons as pictures | open `lessons.html` (`#num.add5` for one, `#num,af` for a group in Afrikaans) |
 | Photograph the world, or time it | `python tools/shot.py out/x --views home,island,near` (`--time --chip low` for a weak graphics chip) |

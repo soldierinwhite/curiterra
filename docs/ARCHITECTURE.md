@@ -1,4 +1,4 @@
-# How Keyworld is built to grow
+# How Terra Curiosa is built to grow
 
 The game should be able to grow from 55 playable ideas to thousands, in any language, with parts made by many people, without
 breaking what a child has already earned. This page says which promises hold, where new things plug in, and what we do when each

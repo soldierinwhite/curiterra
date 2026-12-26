@@ -1,7 +1,8 @@
-// Nyckelvärlden core: the registry every knowledge pack plugs into, plus small helpers.
+// The core of the game: the registry every knowledge pack plugs into, plus small helpers.
 'use strict';
 window.KV = {
-  lang: 'sv', packs: [], extras: [], worlds: [{ id: 'home', name: 'Keyworld' }], gen: {}, nodes: {}, order: [],
+  NAME: 'Terra Curiosa', // the name of the game, the same in every language
+  lang: 'sv', packs: [], extras: [], worlds: [{ id: 'home', name: 'Home' }], gen: {}, nodes: {}, order: [],
   L: {}, // one entry per language, filled by src/locales/*.js
   // Every text in the code is its English sentence; a locale maps that sentence to its own.
   // Whole sentences with {slots}, never glued-together words, so any grammar can work.

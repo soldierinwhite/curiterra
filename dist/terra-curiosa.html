@@ -2,10 +2,10 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<title>Nyckelvärlden</title>
+<title>Terra Curiosa</title>
 <meta name="description" content="Learning as an open world: win keys, open gates, watch the islands grow. Free, in Swedish, Afrikaans and English, also for children who cannot read yet.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e5f6e'/%3E%3Cg fill='none' stroke='%23ffc531' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='24' cy='24' r='10'/%3E%3Cpath d='M32 32 51 51M43 43l6-6'/%3E%3C/g%3E%3C/svg%3E">
-<meta name="claude:search" content="Nyckelvärlden (Keyworld) is an open-world learning game for children, set in a 3D Swedish archipelago. Every idea is an island behind a gate, and keys earned by solving hands-on puzzles open the way to harder ideas. It covers counting to division, Swedish reading, patterns, nature and first English, speaks aloud, adapts to each player, and has a grown-ups' view with a knowledge map. Similar to an adaptive skill tree or edtech adventure game.">
+<meta name="claude:search" content="Terra Curiosa is an open-world learning game for children, set in a 3D Swedish archipelago. Every idea is an island behind a gate, and keys earned by solving hands-on puzzles open the way to harder ideas. It covers counting to division, Swedish reading, patterns, nature and first English, speaks aloud, adapts to each player, and has a grown-ups' view with a knowledge map. Similar to an adaptive skill tree or edtech adventure game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e5f6e">
 <style>
@@ -47,10 +47,10 @@ h1,h2,h3{font-family:var(--big);font-weight:800;line-height:1.05;margin:0;text-w
 .glow{animation:glw .7s infinite alternate!important;outline:8px solid var(--sun);outline-offset:3px;position:relative;z-index:2}@keyframes glw{to{outline-color:#fff}}.shake{animation:shk .45s}@keyframes shk{20%,60%{transform:translateX(-11px)}40%,80%{transform:translateX(11px)}}
 .pic{font-size:calc(var(--k,1)*var(--z,1)*clamp(56px,8.6vw,96px));line-height:1.12;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;display:inline-block}.txt{font:800 clamp(60px,9vw,104px)/1 var(--font)}.txt.long{font-size:clamp(34px,5vw,56px)}.word{font:700 clamp(32px,5vw,60px)/1.15 var(--font);letter-spacing:.05em}.word.line{letter-spacing:0;font-size:clamp(24px,3.4vw,38px)}
 .shape{width:clamp(66px,10vw,116px);display:block}.shape.big{width:clamp(110px,17vw,180px)}.mark{width:clamp(74px,11vw,120px);fill:none;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}.ear{width:112px;height:112px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 8px 0 #0000002b;animation:pul2 1.6s infinite}.ear svg{width:62%;fill:currentColor;stroke:currentColor}@keyframes pul2{50%{box-shadow:0 8px 0 #0000002b,0 0 0 16px #ffffff2e}}
-.eq{display:flex;align-items:center;gap:.22em;font:800 clamp(36px,5.6vw,72px)/1 var(--font);white-space:nowrap}.card .eq{font-size:clamp(23px,3vw,38px)}.gap{display:inline-grid;place-items:center;min-width:1.15em;height:1.25em;border:4px dashed var(--c);border-radius:.25em;color:var(--c);font:800 .9em/1 var(--font)}
+.eq{display:flex;align-items:center;gap:.22em;font:800 clamp(36px,5.6vw,72px)/1 var(--font);white-space:nowrap}.card .eq{font-size:clamp(23px,3vw,38px);flex-wrap:wrap;justify-content:center;row-gap:.3em}.card:has(.eq){width:auto;min-width:clamp(104px,17vw,180px);max-width:100%;padding:12px 20px}.gap{display:inline-grid;place-items:center;min-width:1.15em;height:1.25em;border:4px dashed var(--c);border-radius:.25em;color:var(--c);font:800 .9em/1 var(--font)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}.row .pic,.row .txt{font-size:clamp(34px,5vw,60px)}.row .shape{width:clamp(38px,5.6vw,66px)}.row .gap{font-size:clamp(34px,5vw,56px)}
-.dots{display:grid;grid-template-columns:repeat(5,auto);gap:8px;justify-content:center;align-items:center}.dots.nfew{grid-template-columns:repeat(3,auto)}.dots .pic,.grp .pic{font-size:clamp(34px,5.2vw,62px)}.dots.nfew .pic{font-size:clamp(46px,7vw,80px)}.card .dots,.card .grp{gap:3px;grid-template-columns:repeat(3,auto)}.card .dots .pic{font-size:clamp(22px,3.1vw,34px)}.it{display:grid;place-items:center;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg));position:relative;border-radius:50%;transition:.2s}.it.cnt{background:#ffe48a;scale:1.12}.it.x,.ten .x{opacity:.32}.it.x::after,.ten .x::after{content:"";position:absolute;inset:44% 4%;height:6px;background:#d9452f;border-radius:3px;transform:rotate(-38deg)}.come{animation:bob .6s infinite alternate}.op{font:800 clamp(30px,4.4vw,54px)/1 var(--font)}
-.dot{display:block;width:clamp(18px,2.4vw,28px);aspect-ratio:1;border-radius:50%;background:var(--c)}.dice{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.dice>span{width:clamp(20px,2.6vw,30px);aspect-ratio:1;display:grid;place-items:center}.tens{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.ten{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border:4px solid var(--c);border-radius:14px;padding:6px;background:#fff}.ten>span{width:clamp(24px,3vw,36px);aspect-ratio:1;border-radius:8px;background:#0000000f;display:grid;place-items:center;position:relative}.ten .alt .dot{background:#f0a71c}
+.dots{display:grid;grid-template-columns:repeat(5,auto);gap:8px;justify-content:center;align-items:center}.dots.nfew{grid-template-columns:repeat(3,auto)}.dots .pic,.grp .pic{font-size:clamp(34px,5.2vw,62px)}.dots.nfew .pic{font-size:clamp(46px,7vw,80px)}.card .dots,.card .grp{gap:3px;grid-template-columns:repeat(3,auto)}.card .dots .pic{font-size:clamp(22px,3.1vw,34px)}.it{display:grid;place-items:center;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg));position:relative;border-radius:50%;transition:.2s}.it.cnt{background:#ffe48a;scale:1.12}.it.x,.ten .x{opacity:.32}.it.x::after,.ten .x::after{content:"";position:absolute;inset:44% 4%;height:6px;background:#d9452f;border-radius:3px;transform:rotate(-38deg)}/* the one who comes along stands apart, in a ring, so that it is plain who is new */.dots.plus{display:flex;flex-wrap:wrap}.it.come{margin-left:.5em;padding:6px;border:4px dashed var(--c);animation:bob .6s infinite alternate}.op{font:800 clamp(30px,4.4vw,54px)/1 var(--font)}
+.dot{display:block;width:clamp(18px,2.4vw,28px);aspect-ratio:1;border-radius:50%;background:var(--c)}.dice{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.dice>span{width:clamp(20px,2.6vw,30px);aspect-ratio:1;display:grid;place-items:center}.tens{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.ten{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border:4px solid var(--c);border-radius:14px;padding:6px;background:#fff}.ten>span{width:clamp(24px,3vw,36px);aspect-ratio:1;border-radius:8px;background:#0000000f;display:grid;place-items:center;position:relative}.ten .alt .dot{background:#f0a71c}.card:has(.ten){width:auto;padding:10px}.card .ten{padding:4px}
 .groups{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}.grp{display:grid;grid-template-columns:repeat(3,auto);gap:4px}.grp.bag{border:5px solid #d79a58;border-top-style:dashed;border-radius:14px 14px 34px 34px;padding:12px;background:#fff7ea}.grp.bag .pic{font-size:clamp(26px,3.6vw,42px)}.cloak{width:clamp(100px,14vw,150px)}.scene{display:block;width:clamp(130px,17vw,190px);aspect-ratio:100/98}.scene text{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.card:has(.scene){width:auto}
 .claps{display:flex;gap:6px}.claps svg{width:clamp(24px,3.4vw,40px);fill:var(--c)}.claps.big{height:62px;gap:12px}.claps.big svg{width:56px;fill:var(--sun)}.drum{width:min(300px,62%)}.drum:active{transform:scale(.95)}
 .pool{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:70px}.thing .pic{font-size:clamp(40px,5.6vw,64px)}.baskets{display:flex;gap:20px;justify-content:center;width:100%;margin-top:clamp(40px,8vh,90px)}.basket{position:relative;flex:0 1 380px}.weave{width:100%;display:block}.weave svg{width:100%;height:clamp(76px,13vh,130px);display:block}.inside{position:absolute;left:5%;right:5%;bottom:calc(100% - 26px);display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:0 2px}.inside .pic{font-size:clamp(32px,4.4vw,52px)}.nudge{animation:shk .45s}
@@ -123,10 +123,11 @@ h1,h2,h3{font-family:var(--big);font-weight:800;line-height:1.05;margin:0;text-w
 <div id="reward" hidden></div>
 <div id="adult" hidden></div>
 <script>
-// Nyckelvärlden core: the registry every knowledge pack plugs into, plus small helpers.
+// The core of the game: the registry every knowledge pack plugs into, plus small helpers.
 'use strict';
 window.KV = {
-  lang: 'sv', packs: [], extras: [], worlds: [{ id: 'home', name: 'Keyworld' }], gen: {}, nodes: {}, order: [],
+  NAME: 'Terra Curiosa', // the name of the game, the same in every language
+  lang: 'sv', packs: [], extras: [], worlds: [{ id: 'home', name: 'Home' }], gen: {}, nodes: {}, order: [],
   L: {}, // one entry per language, filled by src/locales/*.js
   // Every text in the code is its English sentence; a locale maps that sentence to its own.
   // Whole sentences with {slots}, never glued-together words, so any grammar can work.
@@ -358,6 +359,8 @@ KV.words = f => Object.values(KV.W).filter(f || (() => true));
 KV.tag = (...t) => KV.words(w => w.tags.some(x => t.includes(x)));
 const word = w => KV.W[w] || w;
 // Counting phrases differ wildly between languages, so each locale brings its own rule.
+// What a thing also is: an owl is a bird. Then the two never stand side by side when somebody asks for the wider word.
+KV.ISA = { ros: 'blomma', gran: 'träd', svan: 'fågel', anka: 'fågel', uggla: 'fågel', höna: 'fågel', nalle: 'björn' }; KV.unlike = a => b => a !== b && KV.ISA[a] !== b && KV.ISA[b] !== a;
 KV.cnt = (n, w) => KV.L[KV.lang].count(n, word(w));
 KV.a = w => (KV.L[KV.lang].a || (x => KV.cnt(1, x)))(word(w)); // "a lion" in a story
 KV.pl = w => word(w).pl; KV.sg = w => word(w).sg; KV.def = w => word(w).def;
@@ -472,18 +475,18 @@ låda|låda|lådor|lådan|en|L|2|`,
     'Language': 'Språk',
     'Right': 'Rätt',
     'Wrong': 'Fel',
-    'Which has the fewest?': 'Var finns det minst antal?',
+    'Which has the fewest?': 'Var finns det färst?',
     'Which has the most?': 'Var finns det flest?',
     'Count them one by one.': 'Räkna dem en i taget.',
     '{b} is more than {a}.': '{b} är fler än {a}.',
     'How many {things} do you see?': 'Hur många {things} ser du?',
     'Touch each one and count.': 'Peka på dem en i taget och räkna.',
-    'I need some things! Put {things} in the basket.': 'Jag är hungrig! Lägg {things} i korgen.',
+    'I need some things! Put {things} in the basket.': 'Jag behöver några saker! Lägg {things} i korgen.',
     'Count out loud. Stop at {n}.': 'Räkna högt när du lägger. Sluta vid {n}.',
     '{n}! Thank you!': '{n}! Tack!',
-    'Find the number {n}.': 'Hitta siffran {n}.',
+    'Find the number {n}.': 'Hitta talet {n}.',
     '{n} is this many.': '{n} ser ut så här många.',
-    'Which group matches the number?': 'Vilka är lika många som siffran?',
+    'Which group matches the number?': 'Vilken grupp passar till talet?',
     'That is a {n}. Count to {n}.': 'Det där är en {n}. Räkna till {n}.',
     'Count backwards! Start with the biggest.': 'Räkna baklänges! Lägg det största talet först.',
     'Put the numbers in order. Start with the smallest.': 'Lägg talen i ordning. Börja med det minsta.',
@@ -491,12 +494,12 @@ låda|låda|lådor|lådan|en|L|2|`,
     'Which number is missing?': 'Vilket tal har hoppat bort?',
     'Jump {st} at a time.': 'Hoppa {st} steg i taget.',
     'Count from the start.': 'Räkna från början.',
-    'Here are {n}. One goes away. How many are left?': 'Här är {n}. Om en försvinner, hur många är kvar?',
-    'Here are {n}. One more comes. How many now?': 'Här är {n}. Om det kommer en till, hur många blir det?',
-    'We need {n}. Here are {a}. How many are hiding?': 'Det ska bli {n}. Här är {a}. Hur många gömmer sig?',
+    'You see {n}. Then {one} goes away. How many are left?': 'Här är {n}. Om {one} försvinner, hur många är kvar?',
+    'You see {n}. Then {one} comes along. How many now?': 'Här är {n}. Om det kommer {one} till, hur många blir det?',
+    'We need {n}. You see {a}. How many are hiding?': 'Det ska bli {n}. Här är {a}. Hur många gömmer sig?',
     'Count on from {a} to {n}.': 'Räkna vidare från {a} till {n}.',
     '{a} and {x} make {n}.': '{a} och {x} blir {n}.',
-    'There are {a} in the basket. Add more to make {n}.': 'Det ligger {a} i korgen. Lägg i fler så att det blir {n}.',
+    'The basket holds {a}. Add more to make {n}.': 'Det ligger {a} i korgen. Lägg i fler så att det blir {n}.',
     'Count everything in the basket. Make {n}.': 'Räkna alla i korgen. Det ska bli {n}.',
     '{a} plus {x} is {n}.': '{a} plus {x} är {n}.',
     '{things} and {b} more. How many?': '{things} och {b} till. Hur många blir det?',
@@ -526,9 +529,9 @@ låda|låda|lådor|lådan|en|L|2|`,
     '{b} bags with {a} in each. How many altogether?': '{b} påsar med {a} i varje. Hur många blir det?',
     'What is {b} times {a}?': 'Vad är {b} gånger {a}?',
     'Jump by {a}: {x}.': 'Hoppa {a} i taget: {x}.',
-    'Which is the same?': 'Vad är samma sak?',
+    'Which makes just as many?': 'Vad blir lika många?',
     '{b} lots of {a}.': '{b} stycken {a}:or.',
-    'Share {things} so everyone gets the same.': 'Dela {things} så att alla får lika många.',
+    'Share out {things} so everyone gets the same. Nothing may be left over.': 'Dela ut {things} så att alla får lika många. Inget får bli över.',
     'Give one to each, then one more each.': 'Ge en i taget till var och en.',
     '{n} shared by {k} is {e}.': '{n} delat på {k} är {e}.',
     'What is {a} divided by {b}?': 'Vad är {a} delat på {b}?',
@@ -557,7 +560,7 @@ låda|låda|lådor|lådan|en|L|2|`,
     'Ways to answer so far': 'Sätt att svara hittills',
     'Listening and tapping': 'Lyssna och trycka',
     'Look! Something new is growing here.': 'Titta! Något nytt växer här.',
-    'Everyone wants one! Put one in the basket for each friend.': 'Alla vill ha! Lägg en i korgen till varje kompis.',
+    'Everyone wants one! Put {one} in the basket for each friend.': 'Alla vill ha! Lägg {one} i korgen till varje kompis.',
     'Point at a friend, put one in. Then the next friend.': 'Peka på en kompis och lägg i en. Sedan nästa kompis.',
     'Now everyone has one!': 'Nu fick alla var sin!',
     'The first numeral tells how many tens there are.': 'Den första siffran visar hur många tior det är.',
@@ -596,6 +599,7 @@ låda|låda|lådor|lådan|en|L|2|`,
     'Find the shortest way to the key!': 'Hitta den kortaste vägen till nyckeln!',
     'Show the way to the key. Place the arrows, then press go!': 'Visa vägen till nyckeln. Lägg pilarna och tryck sedan på kör!',
     'Trace it with your finger, one step at a time.': 'Följ med fingret, ett steg i taget.',
+    'Find {thing}.': 'Hitta {thing}.',
     'Find:': 'Hitta:',
     'I say:': 'Jag säger:',
     'Is that right?': 'Stämmer det?',
@@ -627,7 +631,7 @@ låda|låda|lådor|lådan|en|L|2|`,
     'Which word can you build? You decide!': 'Vilket ord kan du bygga? Du bestämmer!',
     'Try starting with {L}.': 'Prova att börja med {L}.',
     '{word}! You wrote a word!': '{word}! Du skrev ett ord!',
-    'Choose three things and we will make a story!': 'Välj tre saker, så blir det en saga!',
+    'Choose three things and we will make a story!': 'Välj tre bilder, så blir det en saga!',
     'Once upon a time there was {a} looking for {b}. Under {theB} lay {c}, fast asleep. How do you think it ends?': 'Det var en gång {a} som letade efter {b}. Under {theB} låg {c} och sov. Hur tror du att det slutar?',
     'One morning {theA} found {b} in the forest. Look, cried {theC}, that is mine! What do you think happened next?': 'En morgon hittade {theA} {b} i skogen. Titta, ropade {theC}, det där är ju mitt! Vad tror du hände sedan?',
     'Write the number {L} with your finger.': 'Skriv siffran {L} med fingret.',
@@ -674,7 +678,6 @@ låda|låda|lådor|lådan|en|L|2|`,
     'Exactly!': 'Precis!',
     'You did it!': 'Du klarade det!',
     'Great thinking!': 'Vad bra du tänkte!',
-    'Keyworld': 'Nyckelvärlden',
     'Player': 'Spelare',
     'New player': 'Ny spelare',
     'Bring back a player': 'Hämta tillbaka en spelare',
@@ -875,7 +878,7 @@ låda|låda|lådor|lådan|en|L|2|`,
     'Who says baa?': 'Vem säger bä?',
     'Who says oink?': 'Vem säger nöff?',
     'Who neighs?': 'Vem gnäggar?',
-    'Which are animals, and which can you ride in?': 'Vilka är djur, och vilka kan man åka i?',
+    'Which are animals, and which can you travel with?': 'Vilka är djur, och vilka kan man åka med?',
     'Body and senses': 'Kroppen och sinnena',
     'Close your eyes and smell three things. What are they?': 'Blunda och lukta på tre saker. Vad är det?',
     'What do we hear with?': 'Vad hör vi med?',
@@ -884,7 +887,7 @@ låda|låda|lådor|lådan|en|L|2|`,
     'What do we taste with?': 'Vad smakar vi med?',
     'What does a foot need?': 'Vad behöver foten?',
     'What does a cold hand need?': 'Vad behöver handen när det är kallt?',
-    'It is dark! What helps your eyes?': 'Det är mörkt! Vad hjälper ögonen?',
+    'It is dark! What helps your eyes to see?': 'Det är mörkt! Vad hjälper ögonen att se?',
     'Where animals live': 'Var djuren bor',
     'Look for animal signs: holes, feathers, cones.': 'Leta spår av djur: hål, fjädrar, kottar.',
     'Who lives in water?': 'Vem bor i vattnet?',
@@ -919,7 +922,7 @@ låda|låda|lådor|lådan|en|L|2|`,
     'What it is made of matters, not just its size.': 'Det spelar roll vad den är gjord av, inte bara hur stor den är.',
     'Day, night and space': 'Dag, natt och rymd',
     'Go out one clear evening and look at the moon.': 'Gå ut en stjärnklar kväll och titta på månen.',
-    'What shines by day?': 'Vad lyser på dagen?',
+    'What gives us light all day long?': 'Vad ger oss ljus hela dagen?',
     'Where do we live?': 'Var bor vi?',
     'Day or night?': 'Dag eller natt?',
     'a whale breathes air.': 'en val är ett däggdjur som andas luft.',
@@ -1807,7 +1810,7 @@ låda|boks|bokse|die boks||B|1|`,
     'I need some things! Put {things} in the basket.': 'Ek het iets nodig! Sit {things} in die mandjie.',
     'Count out loud. Stop at {n}.': 'Tel hardop. Stop by {n}.',
     '{n}! Thank you!': '{n}! Dankie!',
-    'Everyone wants one! Put one in the basket for each friend.': 'Almal wil een hê! Sit vir elke maatjie een in die mandjie.',
+    'Everyone wants one! Put {one} in the basket for each friend.': 'Almal wil een hê! Sit {one} vir elke maatjie in die mandjie.',
     'Point at a friend, put one in. Then the next friend.': 'Wys na \'n maatjie en sit een in. Dan die volgende maatjie.',
     'Now everyone has one!': 'Nou het elkeen een!',
     'Find the number {n}.': 'Soek die getal {n}.',
@@ -1821,12 +1824,12 @@ låda|boks|bokse|die boks||B|1|`,
     'Which number is missing?': 'Watter getal is weg?',
     'Jump {st} at a time.': 'Spring {st} op \'n slag.',
     'Count from the start.': 'Tel van die begin af.',
-    'Here are {n}. One goes away. How many are left?': 'Hier is {n}. Een gaan weg. Hoeveel bly oor?',
-    'Here are {n}. One more comes. How many now?': 'Hier is {n}. Nog een kom by. Hoeveel is daar nou?',
-    'We need {n}. Here are {a}. How many are hiding?': 'Daar moet {n} wees. Hier is {a}. Hoeveel kruip weg?',
+    'You see {n}. Then {one} goes away. How many are left?': 'Hier is {n}. Dan gaan {one} weg. Hoeveel bly oor?',
+    'You see {n}. Then {one} comes along. How many now?': 'Hier is {n}. Dan kom {one} by. Hoeveel is daar nou?',
+    'We need {n}. You see {a}. How many are hiding?': 'Daar moet {n} wees. Hier is {a}. Hoeveel kruip weg?',
     'Count on from {a} to {n}.': 'Tel verder van {a} af tot by {n}.',
     '{a} and {x} make {n}.': '{a} en {x} maak {n}.',
-    'There are {a} in the basket. Add more to make {n}.': 'Daar is {a} in die mandjie. Sit nog by tot daar {n} is.',
+    'The basket holds {a}. Add more to make {n}.': 'Daar is {a} in die mandjie. Sit nog by tot daar {n} is.',
     'Count everything in the basket. Make {n}.': 'Tel alles in die mandjie. Daar moet {n} wees.',
     '{a} plus {x} is {n}.': '{a} plus {x} is {n}.',
     '{things} and {b} more. How many?': '{things} en nog {b}. Hoeveel is dit?',
@@ -1857,9 +1860,9 @@ låda|boks|bokse|die boks||B|1|`,
     '{b} bags with {a} in each. How many altogether?': '{b} sakkies met {a} in elkeen. Hoeveel is dit altesaam?',
     'What is {b} times {a}?': 'Hoeveel is {b} maal {a}?',
     'Jump by {a}: {x}.': 'Spring {a} op \'n slag: {x}.',
-    'Which is the same?': 'Watter een is dieselfde?',
+    'Which makes just as many?': 'Watter een maak net soveel?',
     '{b} lots of {a}.': '{b} groepe van {a}.',
-    'Share {things} so everyone gets the same.': 'Deel {things} uit sodat almal eweveel kry.',
+    'Share out {things} so everyone gets the same. Nothing may be left over.': 'Deel {things} uit sodat almal eweveel kry. Niks mag oorbly nie.',
     'Give one to each, then one more each.': 'Gee eers vir elkeen een, en dan vir elkeen nog een.',
     '{n} shared by {k} is {e}.': '{n} gedeel deur {k} is {e}.',
     'What is {a} divided by {b}?': 'Hoeveel is {a} gedeel deur {b}?',
@@ -1902,6 +1905,7 @@ låda|boks|bokse|die boks||B|1|`,
     'Find the shortest way to the key!': 'Soek die kortste pad na die sleutel!',
     'Show the way to the key. Place the arrows, then press go!': 'Wys die pad na die sleutel. Sit die pyle neer en druk dan op begin!',
     'Trace it with your finger, one step at a time.': 'Volg die pad met jou vinger, een stap op \'n slag.',
+    'Find {thing}.': 'Soek {thing}.',
     'Find:': 'Soek:',
     'I say:': 'Ek sê:',
     'Is that right?': 'Is dit reg?',
@@ -1986,7 +1990,6 @@ låda|boks|bokse|die boks||B|1|`,
     'Exactly!': 'Presies!',
     'You did it!': 'Jy het dit reggekry!',
     'Great thinking!': 'Jy het mooi gedink!',
-    'Keyworld': 'Sleutelwêreld',
     'Player': 'Speler',
     'New player': 'Nuwe speler',
     'Bring back a player': 'Bring \'n speler terug',
@@ -2195,7 +2198,7 @@ låda|boks|bokse|die boks||B|1|`,
     'Who says baa?': 'Wie sê bê?',
     'Who says oink?': 'Wie sê oink?',
     'Who neighs?': 'Wie runnik?',
-    'Which are animals, and which can you ride in?': 'Wat is diere, en waarin kan jy ry?',
+    'Which are animals, and which can you travel with?': 'Wat is diere, en waarmee kan jy ry?',
     'Body and senses': 'Liggaam en sintuie',
     'Close your eyes and smell three things. What are they?': 'Maak jou oë toe en ruik drie dinge. Wat is dit?',
     'What do we hear with?': 'Waarmee hoor ons?',
@@ -2204,7 +2207,7 @@ låda|boks|bokse|die boks||B|1|`,
     'What do we taste with?': 'Waarmee proe ons?',
     'What does a foot need?': 'Wat het \'n voet nodig?',
     'What does a cold hand need?': 'Wat het \'n koue hand nodig?',
-    'It is dark! What helps your eyes?': 'Dit is donker! Wat help jou oë?',
+    'It is dark! What helps your eyes to see?': 'Dit is donker! Wat help jou oë om te sien?',
     'Where animals live': 'Waar diere bly',
     'Look for animal signs: holes, feathers, cones.': 'Soek tekens van diere: gaatjies, vere, dennebolle.',
     'Who lives in water?': 'Wie bly in die water?',
@@ -2239,7 +2242,7 @@ låda|boks|bokse|die boks||B|1|`,
     'What it is made of matters, not just its size.': 'Dit maak saak waarvan iets gemaak is, nie net hoe groot dit is nie.',
     'Day, night and space': 'Dag, nag en die ruimte',
     'Go out one clear evening and look at the moon.': 'Gaan een helder aand uit en kyk na die maan.',
-    'What shines by day?': 'Wat skyn in die dag?',
+    'What gives us light all day long?': 'Wat gee ons die hele dag lig?',
     'Where do we live?': 'Waar woon ons?',
     'Day or night?': 'Dag of nag?',
     'a whale breathes air.': 'walvisse asem lug in.',
@@ -2851,7 +2854,7 @@ låda|boks|bokse|die boks||B|1|`,
       hint: t('Count out loud. Stop at {n}.', { n }), help: dots(n, it, 'line'), after: t('{n}! Thank you!', { n }) }; };
   // One each, by pairing up: no number words needed.
   G.match = (p, d, R) => { const n = upto(2, p.max, d, R), who = R.pick(['katt', 'hund', 'groda', 'björn', 'mus']), it = thing(R);
-    return { type: 'give', share: true, say: t('Everyone wants one! Put one in the basket for each friend.'), show: dots(n, who, 'line'), item: it, pool: n + 3, baskets: [{ want: n }], guess: .12, hint: t('Point at a friend, put one in. Then the next friend.'), after: t('Now everyone has one!') }; };
+    return { type: 'give', share: true, say: t('Everyone wants one! Put {one} in the basket for each friend.', { one: KV.cnt(1, it) }), show: dots(n, who, 'line'), item: it, pool: n + 3, baskets: [{ want: n }], guess: .12, hint: t('Point at a friend, put one in. Then the next friend.'), after: t('Now everyone has one!') }; };
   G.findnum = (p, d, R) => { const lo = p.min ?? 1, n = R.int(lo, p.max); return numPick(t('Find the number {n}.', { n }), { t: 'ear' }, n, lo, p.max, d, R, { hint: n > 20 ? t('The first numeral tells how many tens there are.') : t('{n} is this many.', { n }), help: n > 20 ? null : dots(n, 'dot', 'ten'), hide: true }); };
   G.numdots = (p, d, R) => { const lo = p.min || 1, n = upto(lo, p.max, d, R), it = thing(R); return pick(t('Which group matches the number?'), txt(n), dots(n, it, 'line'), near(n, lo, p.max, 2, R).map(x => dots(x, it, 'line')), R, { hint: t('That is a {n}. Count to {n}.', { n }), after: String(n) }); };
   G.ordernum = (p, d, R) => { const k = p.k || (d > .5 ? 5 : 4), st = p.step || 1, a = R.int(p.min ?? 1, Math.max(p.min ?? 1, p.max - (k - 1) * st)), s = [...Array(k)].map((_, i) => a + i * st), back = p.back && R.f() < .5; if (back) s.reverse();
@@ -2859,13 +2862,13 @@ låda|boks|bokse|die boks||B|1|`,
   G.missing = (p, d, R) => { const st = p.step || 1, k = 5, a = p.step ? st * R.int(0, Math.max(0, Math.floor(p.max / st) - k + 1)) : R.int(p.min ?? 0, Math.max(0, p.max - k + 1)), s = [...Array(k)].map((_, i) => a + i * st), h = d < .4 ? R.int(2, 4) : R.int(0, 4);
     return numPick(t('Which number is missing?'), row(...s.map((x, i) => i === h ? { t: 'gap' } : txt(x))), s[h], 0, p.max + (p.step ? st : 0), d, R, { must: st > 1 ? [s[h] - 1, s[h] + 1] : [], hint: st > 1 ? t('Jump {st} at a time.', { st }) : t('Count from the start.'), after: s.join(', ') }); };
   G.onemore = (p, d, R) => { const less = p.less && R.f() < .5, n = less ? upto(2, p.max, d, R) : upto(1, p.max - 1, d, R), it = thing(R), r = less ? n - 1 : n + 1;
-    return numPick(less ? t('Here are {n}. One goes away. How many are left?', { n }) : t('Here are {n}. One more comes. How many now?', { n }), dots(n, it, 'line', { tap: true, plus: less ? 0 : 1, cross: less ? 1 : 0 }), r, 0, p.max, d, R, { must: [n], why: { [n]: p.why }, after: String(r) }); };
+    return numPick(less ? t('You see {n}. Then {one} goes away. How many are left?', { n, one: KV.cnt(1, it) }) : t('You see {n}. Then {one} comes along. How many now?', { n, one: KV.cnt(1, it) }), dots(n, it, 'line', { tap: true, plus: less ? 0 : 1, cross: less ? 1 : 0 }), r, 0, p.max, d, R, { must: [n], why: { [n]: p.why }, after: String(r) }); };
 
   // ---- parts and wholes, adding, taking away -----------------------------------------------------
   G.bond = (p, d, R) => { const n = p.n || R.int(Math.min(3, p.max), p.max), a = R.int(1, n - 1), it = thing(R);
-    return numPick(t('We need {n}. Here are {a}. How many are hiding?', { n, a }), { t: 'hide', a, n, item: it }, n - a, 0, n, d, R, { must: [a], hint: t('Count on from {a} to {n}.', { a, n }), help: dots(n, 'dot', 'ten', { split: a }), after: t('{a} and {x} make {n}.', { a, x: n - a, n }) }); };
+    return numPick(t('We need {n}. You see {a}. How many are hiding?', { n, a }), { t: 'hide', a, n, item: it }, n - a, 0, n, d, R, { must: [a], hint: t('Count on from {a} to {n}.', { a, n }), help: dots(n, 'dot', 'ten', { split: a }), after: t('{a} and {x} make {n}.', { a, x: n - a, n }) }); };
   G.fillup = (p, d, R) => { const n = p.n || upto(3, p.max, d, R), a = R.int(1, n - 1), it = thing(R);
-    return { type: 'give', say: t('There are {a} in the basket. Add more to make {n}.', { a, n }), item: it, pool: Math.min(10, n - a + 3), baskets: [{ want: n, has: a }], guess: .12, hint: t('Count everything in the basket. Make {n}.', { n }), after: t('{a} plus {x} is {n}.', { a, x: n - a, n }) }; };
+    return { type: 'give', say: t('The basket holds {a}. Add more to make {n}.', { a, n }), item: it, pool: Math.min(10, n - a + 3), baskets: [{ want: n, has: a }], guess: .12, hint: t('Count everything in the basket. Make {n}.', { n }), after: t('{a} plus {x} is {n}.', { a, x: n - a, n }) }; };
   G.add = (p, d, R) => { const s = Math.max(p.min || 2, upto(3, p.max, d, R)), a = R.int(Math.max(1, s - 10), Math.min(10, s - 1)), b = s - a, it = thing(R);
     const show = p.see ? { t: 'groups', g: [a, b], op: '+', item: it, tap: true } : eq(a, '+', b, '=', '?');
     return numPick(p.see ? t('{things} and {b} more. How many?', { things: KV.cnt(a, it), b }) : t('What is {a} plus {b}?', { a, b }), show, s, 1, p.max, d, R, { must: [Math.max(a, b), s - 1], why: { [a]: p.why, [b]: p.why }, hint: t('Start at {x} and count on {x2}.', { x: Math.max(a, b), x2: Math.min(a, b) }), help: { t: 'groups', g: [a, b], op: '+', item: 'dot' }, after: t('{a} plus {b} is {s}.', { a, b, s }) }); };
@@ -2894,9 +2897,9 @@ låda|boks|bokse|die boks||B|1|`,
   G.groups = (p, d, R) => { const a = R.pick(p.tables), b = R.int(2, d > .5 ? 5 : 3), it = thing(R), r = a * b;
     return numPick(p.see ? t('{b} bags with {a} in each. How many altogether?', { b, a }) : t('What is {b} times {a}?', { b, a }), p.see ? { t: 'groups', g: Array(b).fill(a), item: it, bag: true, tap: true } : eq(b, '×', a, '=', '?'), r, 1, 5 * Math.max(...p.tables), d, R,
       { must: [a + b, r - a, r + a], why: { [a + b]: p.why }, hint: t('Jump by {a}: {x}.', { a, x: [...Array(b)].map((_, i) => a * (i + 1)).join(', ') }), help: { t: 'groups', g: Array(b).fill(a), item: 'dot', bag: true }, after: t('{b} times {a} is {r}.', { b, a, r }) }); };
-  G.sameadd = (p, d, R) => { const a = R.pick(p.tables), b = R.int(a === 2 ? 3 : 2, 4); return pick(t('Which is the same?'), eq(b, '×', a), eq(...Array(b).fill(a).flatMap((x, i) => i ? ['+', x] : [x])), [eq(b, '+', a), eq(...Array(b + 1).fill(a).flatMap((x, i) => i ? ['+', x] : [x]))], R, { hint: t('{b} lots of {a}.', { b, a }) }); };
+  G.sameadd = (p, d, R) => { const a = R.pick(p.tables), b = R.int(a === 2 ? 3 : 2, 4); return pick(t('Which makes just as many?'), eq(b, '×', a), eq(...Array(b).fill(a).flatMap((x, i) => i ? ['+', x] : [x])), [eq(b, '+', a), eq(...Array(b + 1).fill(a).flatMap((x, i) => i ? ['+', x] : [x]))], R, { hint: t('{b} lots of {a}.', { b, a }) }); };
   G.share = (p, d, R) => { const k = d > .5 ? R.int(2, 3) : 2, e = R.int(1, Math.max(2, Math.floor(p.max / k))), it = thing(R), n = k * e;
-    return { type: 'give', share: true, say: t('Share {things} so everyone gets the same.', { things: KV.cnt(n, it) }), item: it, pool: n, baskets: Array(k).fill(0).map(() => ({ want: e })), guess: .1, hint: t('Give one to each, then one more each.'), after: t('{n} shared by {k} is {e}.', { n, k, e }) }; };
+    return { type: 'give', share: true, say: t('Share out {things} so everyone gets the same. Nothing may be left over.', { things: KV.cnt(n, it) }), item: it, pool: n, baskets: Array(k).fill(0).map(() => ({ want: e })), guess: .1, hint: t('Give one to each, then one more each.'), after: t('{n} shared by {k} is {e}.', { n, k, e }) }; };
   G.div = (p, d, R) => { const b = R.pick(p.by || [2]), r = R.int(1, d > .5 ? 5 : 4), a = b * r; return numPick(t('What is {a} divided by {b}?', { a, b }), eq(a, '÷', b, '=', '?'), r, 1, 10, d, R, { must: [b, a - b], hint: t('Split {a} into {b} equal piles.', { a, b }), help: { t: 'groups', g: Array(b).fill(r), item: 'dot', bag: true }, after: t('{a} divided by {b} is {r}.', { a, b, r }) }); };
   G.fair = (p, d, R) => { const truth = R.f() < .5, k = R.int(2, 3), e = R.int(2, 4), g = Array(k).fill(e); if (!truth) g[R.int(0, k - 1)] += R.pick([-1, 1]); return yes(t('Is this shared fairly?'), { t: 'groups', g, item: thing(R), bag: true, tap: true }, truth, R, { hint: t('Count each bag.') }); };
 
@@ -2906,7 +2909,7 @@ låda|boks|bokse|die boks||B|1|`,
   const sk = Object.keys(SH), ck = Object.keys(CO);
   G.same = (p, d, R) => { const [k1, k2, k3] = R.sample(sk, 3), [c1, c2] = R.sample(ck, 2), hard = d > .4; return pick(t('Find one exactly the same.'), shape(k1, c1), shape(k1, c1), hard ? [shape(k1, c2), shape(k2, c1), shape(k2, c2)] : [shape(k2, c2), shape(k3, c2)], R, { hint: t('Look at both shape and colour.') }); };
   G.colour = (p, d, R) => { const c = R.sample(ck, d > .4 ? 4 : 3), k = R.pick(sk); return pick(t(CO[c[0]]), { t: 'ear' }, shape(k, c[0]), c.slice(1).map(x => shape(k, x)), R, {}); };
-  G.shapename = (p, d, R) => { const set = d > .4 ? sk : ['circle', 'square', 'triangle', 'star'], k = R.sample(set, d > .3 ? 4 : 3), c = R.pick(ck); return pick(t(SH[k[0]]), { t: 'ear' }, shape(k[0], c, { r: d > .5 ? R.int(-25, 25) : 0 }), k.slice(1).map(x => shape(x, d > .5 ? c : R.pick(ck))), R, { hint: { circle: t('A circle is perfectly round.'), square: t('A square has four equal sides.'), triangle: t('A triangle has three corners.'), rect: t('A rectangle has two long and two short sides.'), star: t('A star has points.'), heart: t('A heart has two bumps.') }[k[0]] }); };
+  G.shapename = (p, d, R) => { const set = d > .4 ? sk : ['circle', 'square', 'triangle', 'star'], k = R.sample(set, d > .3 ? 4 : 3), c = R.pick(ck); if (k[0] === 'rect') k.splice(1, 9, ...R.sample(set.filter(x => x !== 'rect' && x !== 'square'), k.length - 1)); /* a square is a rectangle too */ return pick(t(SH[k[0]]), { t: 'ear' }, shape(k[0], c, { r: d > .5 ? R.int(-25, 25) : 0 }), k.slice(1).map(x => shape(x, d > .5 ? c : R.pick(ck))), R, { hint: { circle: t('A circle is perfectly round.'), square: t('A square has four equal sides.'), triangle: t('A triangle has three corners.'), rect: t('A rectangle has two long and two short sides.'), star: t('A star has points.'), heart: t('A heart has two bumps.') }[k[0]] }); };
   // The same shape after a turn, a resize or a new colour.
   G.turned = (p, d, R) => { const [k, ...o] = R.sample(['square', 'triangle', 'rect', 'star', 'heart', 'circle'], d > .5 ? 4 : 3), cs = R.shuffle(ck), r = () => R.pick([-35, -20, 20, 35]); return pick(t('Find the same shape. It may have turned or changed colour!'), shape(k, cs[0]), shape(k, cs[1], { r: r() }), o.map((x, i) => shape(x, cs[(i + (d > .4 ? 0 : 2)) % 4], { r: r() })), R, { hint: t('Look at the edges, not the colour.') }); };
   G.odd = (p, d, R) => { if (p.words) { const [a, b] = R.sample(['mat', 'fordon', 'kropp', 'kläder', 'djur'], 2), x = R.sample(KV.tag(a).filter(w => !w.tags.includes(b)), 3), y = R.pick(KV.tag(b).filter(w => !w.tags.includes(a)));
@@ -2941,11 +2944,11 @@ låda|boks|bokse|die boks||B|1|`,
   // ---- words, sounds, letters, reading ---------------------------------------------------------------
   // These work for any alphabetic language: words, sounds and rhymes come from the locale's lexicon.
   const letters = p => [...p.letters], starts = L => KV.words(w => w.s === L), written = L => starts(L).filter(w => up(w.sg[0]) === L), up = s => s.toLocaleUpperCase(KV.lang), say2 = (s, f) => [{ s: t('Find:') + ' ' }, { s, lang: f }];
-  G.hear = (p, d, R) => { const all = p.tag ? KV.tag(...p.tag.split(' ')) : KV.words(), ws = R.sample(all, d > .4 ? 4 : 3), w = ws[0], f = p.foreign, name = f ? KV.lex(w.id, f).sg : w.sg;
-    return pick(say2(name, f), { t: 'ear' }, pic(w.id), ws.slice(1).map(x => pic(x.id)), R, { hide: !f, hint: [{ s: name, lang: f }], after: [{ s: cap(name) + '!', lang: f }] }); };
+  G.hear = (p, d, R) => { const all = p.tag ? KV.tag(...p.tag.split(' ')) : KV.words(), w = R.pick(all), ws = [w, ...R.sample(all.filter(x => KV.unlike(w.id)(x.id)), d > .4 ? 3 : 2)], f = p.foreign, name = f ? KV.lex(w.id, f).sg : w.sg;
+    return pick(f ? say2(name, f) : t('Find {thing}.', { thing: w.def }), { t: 'ear' }, pic(w.id), ws.slice(1).map(x => pic(x.id)), R, { hide: !f, hint: [{ s: name, lang: f }], after: [{ s: cap(name) + '!', lang: f }] }); };
   G.hearnum = (p, d, R) => { const n = R.int(1, p.max), f = p.foreign; return pick(say2(String(n), f), { t: 'ear' }, txt(n), near(n, 1, p.max, d < .4 ? 2 : 3, R).map(txt), R, { quiet: true, hint: [{ s: [...Array(n)].map((_, i) => i + 1).join(', '), lang: f }], help: dots(n, 'dot', 'ten') }); };
   G.hearcolour = (p, d, R) => { const c = R.sample(ck, d > .4 ? 4 : 3), k = R.pick(sk), f = p.foreign, s = t(CO[c[0]], null, f); return pick([{ s, lang: f }], { t: 'ear' }, shape(k, c[0]), c.slice(1).map(x => shape(k, x)), R, { hint: [{ s, lang: f }] }); };
-  G.sayit = (p, d, R) => { const all = KV.tag(...p.tag.split(' ')), w = R.pick(all), truth = R.f() < .5, x = truth ? w : R.pick(all.filter(q => q !== w)), f = p.foreign, s = KV.lex(x.id, f).sg;
+  G.sayit = (p, d, R) => { const all = KV.tag(...p.tag.split(' ')), w = R.pick(all), truth = R.f() < .5, x = truth ? w : R.pick(all.filter(q => KV.unlike(w.id)(q.id))), f = p.foreign, s = KV.lex(x.id, f).sg;
     return yes([{ s: t('I say:') + ' ' }, { s, lang: f }, { s: '. ' + t('Is that right?') }], pic(w.id), truth, R, { hint: [{ s, lang: f }], after: [{ s: KV.lex(w.id, f).sg, lang: f }] }); };
   const rhymers = () => { const n = {}; KV.words(w => w.rim).forEach(w => n[w.rim] = (n[w.rim] || 0) + 1); return KV.words(w => n[w.rim] > 1); };
   G.rhyme = (p, d, R) => { const r = rhymers(), a = R.pick(r), b = R.pick(r.filter(w => w.rim === a.rim && w !== a)), o = R.sample(r.filter(w => w.rim !== a.rim), d > .4 ? 3 : 2);
@@ -3217,10 +3220,10 @@ KV.pack({
   nodes: [
     { id: 'nat.animals', name: 'Animals', icon: '🐻', age: 2.8, needs: [], home: 'Walk like a bear, jump like a frog.',
       steps: [{ b: 1, g: 'hear', rep: 'hear', tag: 'djur' }, { b: 2, g: 'fact', rep: 'hear', pool: ['ko', 'hund', 'katt', 'får', 'gris', 'groda', 'häst', 'höna'], facts: [{ q: 'Who says moo?', yes: 'ko' }, { q: 'Who says woof?', yes: 'hund' }, { q: 'Who says miaow?', yes: 'katt' }, { q: 'Who says baa?', yes: 'får' }, { q: 'Who says oink?', yes: 'gris' }, { q: 'Who neighs?', yes: 'häst' }] },
-        { b: 3, g: 'group', rep: 'do', say: 'Which are animals, and which can you ride in?', bins: ['björn', 'bil'], sets: [['katt', 'groda', 'uggla', 'häst', 'gris', 'fisk'], ['tåg', 'båt', 'raket', 'cykel']] }] },
+        { b: 3, g: 'group', rep: 'do', say: 'Which are animals, and which can you travel with?', bins: ['björn', 'bil'], sets: [['katt', 'groda', 'uggla', 'häst', 'gris', 'fisk'], ['tåg', 'båt', 'raket', 'cykel']] }] },
     { id: 'nat.body', name: 'Body and senses', icon: '✋', age: 3.6, needs: ['nat.animals'], home: 'Close your eyes and smell three things. What are they?',
       steps: [{ b: 1, g: 'hear', rep: 'hear', tag: 'kropp' }, { b: 2, g: 'fact', rep: 'hear', pool: ['öga', 'öra', 'näsa', 'mun', 'hand', 'fot'], facts: [{ q: 'What do we hear with?', yes: 'öra' }, { q: 'What do we see with?', yes: 'öga' }, { q: 'What do we smell with?', yes: 'näsa' }, { q: 'What do we taste with?', yes: 'mun' }] },
-        { b: 3, g: 'fact', rep: 'see', facts: [{ q: 'What does a foot need?', show: 'fot', yes: 'sko', no: ['hatt', 'vante', 'bok'] }, { q: 'What does a cold hand need?', show: 'hand', yes: 'vante', no: ['sko', 'hatt', 'glass'] }, { q: 'It is dark! What helps your eyes?', show: 'öga', yes: 'lampa', no: ['kaka', 'vante', 'boll'] }] }] },
+        { b: 3, g: 'fact', rep: 'see', facts: [{ q: 'What does a foot need?', show: 'fot', yes: 'sko', no: ['hatt', 'vante', 'bok'] }, { q: 'What does a cold hand need?', show: 'hand', yes: 'vante', no: ['sko', 'hatt', 'glass'] }, { q: 'It is dark! What helps your eyes to see?', show: 'öga', yes: 'lampa', no: ['kaka', 'vante', 'boll'] }] }] },
     { id: 'nat.homes', name: 'Where animals live', icon: '🌲', age: 4, needs: ['nat.animals'], home: 'Look for animal signs: holes, feathers, cones.',
       steps: [{ b: 1, g: 'fact', rep: 'hear', facts: [{ q: 'Who lives in water?', yes: ['fisk', 'val', 'delfin'], no: ['ko', 'katt', 'räv', 'får'] }, { q: 'Who lives in the forest?', yes: ['räv', 'björn', 'igelkott', 'uggla'], no: ['fisk', 'val', 'delfin'] }, { q: 'Who lives on a farm?', yes: ['ko', 'gris', 'får', 'höna'], no: ['val', 'björn', 'tiger', 'delfin'] }] },
         { b: 2, g: 'group', rep: 'do', say: 'Who lives in water, and who in the forest?', bins: ['våg', 'gran'], sets: [['fisk', 'val', 'delfin'], ['räv', 'björn', 'igelkott', 'uggla']] },
@@ -3228,11 +3231,11 @@ KV.pack({
         { b: 5, g: 'claim', rep: 'hear', claims: [['a whale breathes air.', true, 'val', 'Yes! Whales come up to breathe.'], ['fish live in trees.', false, 'fisk'], ['owls are awake at night.', true, 'uggla'], ['cows lay eggs.', false, 'ko'], ['a frog can live in water and on land.', true, 'groda']] }] },
     { id: 'nat.grow', name: 'Growing up', icon: '🌱', age: 4.6, needs: ['nat.homes'], home: 'Plant a pea in a glass with cotton. Measure it daily.',
       steps: [{ b: 1, g: 'fact', rep: 'see', facts: [{ q: 'What hatches from the egg?', show: 'ägg', yes: '#🐥', no: ['katt', 'ko', 'hund'] }, { q: 'What does the caterpillar become?', show: '#🐛', yes: 'fjäril', no: ['orm', 'fågel', 'groda'] }, { q: 'What does the seedling become?', show: '#🌱', yes: 'träd', no: ['sten', 'hus', 'bil'] }] },
-        { b: 2, g: 'sequence', rep: 'do', say: 'What comes first? Put them in order.', hint: 'Who is youngest?', seqs: [['#🥚', '#🐣', '#🐥', '#🐔'], ['#🥚', '#🐛', '#🦋'], ['#🌱', '#🌿', '#🌳'], ['#👶', '#🧒', '#🧑', '#👵']] },
+        { b: 2, g: 'sequence', rep: 'do', say: 'What comes first? Put them in order.', hint: 'Who is youngest?', seqs: [['#🥚', '#🐣', '#🐥', '#🐔'], ['#🥚', '#🐛', '#🦋'], ['#🌱', '#🌿', '#🌳'], ['#👶', '#🧒', '#👵']] },
         { b: 3, g: 'fact', rep: 'hear', facts: [{ q: 'What does a plant need to grow?', yes: ['sol', 'regn'], no: ['pizza', 'sko', 'bil', 'boll'] }] },
         { b: 4, g: 'group', rep: 'do', say: 'What is alive and what is not?', bins: [{ t: 'emoji', s: '💚' }, 'sten'], sets: [['katt', 'gran', 'blomma', 'fisk', 'bi'], ['bil', 'sten', 'bok', 'stol', 'robot']], after: 'Living things grow and need food.' }] },
     { id: 'nat.seasons', name: 'Seasons', icon: '🍁', age: 4.6, needs: ['nat.homes'], home: 'Photograph the same tree every month.',
-      steps: [{ b: 1, g: 'fact', rep: 'hear', pool: ['#⛄', '#🌷', '#🏖️', 'löv'], facts: [{ q: 'What belongs to winter?', yes: '#⛄' }, { q: 'What belongs to spring?', yes: '#🌷' }, { q: 'What belongs to summer?', yes: '#🏖️' }, { q: 'What belongs to autumn?', yes: 'löv' }] },
+      steps: [{ b: 1, g: 'fact', rep: 'hear', pool: ['#⛄', '#🌷', '#🏖️', 'löv'], facts: [{ q: 'What belongs to winter?', yes: '#⛄' }, { q: 'What belongs to spring?', yes: '#🌷' }, { q: 'What belongs to summer?', yes: '#🏖️', no: ['#⛄', 'löv', '#🧣'] }, { q: 'What belongs to autumn?', yes: 'löv' }] },
         { b: 2, g: 'sequence', rep: 'do', say: 'Put the seasons in order. Start with winter.', hint: 'Winter, spring, summer, autumn.', seqs: [['#⛄', '#🌷', '#🏖️', '#🍁']] },
         { b: 3, g: 'group', rep: 'do', say: 'What suits a cold day, and what suits a hot day?', bins: ['#⛄', 'sol'], sets: [['vante', '#🧣', '#⛸️', '#🧦'], ['glass', '#👙', '#🩴', '#🕶️']] }] },
     { id: 'nat.float', name: 'Float or sink', icon: '⛵', age: 5, needs: ['nat.body'], home: 'Fill a tub. Guess first, then drop things in.',
@@ -3240,8 +3243,8 @@ KV.pack({
         { b: 3, g: 'group', rep: 'do', say: 'Predict: does it float or sink?', bins: ['båt', 'sten'], sets: [['boll', 'anka', 'löv', 'äpple', 'svan'], ['nyckel', 'sax', '#🪙', '#🔨', '#🥄']], after: 'What it is made of matters, not just its size.' },
         { b: 5, g: 'claim', rep: 'hear', claims: [['all big things sink.', false, 'båt', 'A big boat floats!'], ['an apple floats.', true, 'äpple', 'Yes, there is air inside.'], ['a coin sinks.', true, '#🪙']] }] },
     { id: 'nat.sky', name: 'Day, night and space', icon: '🌙', age: 5.2, needs: ['nat.seasons'], home: 'Go out one clear evening and look at the moon.',
-      steps: [{ b: 1, g: 'fact', rep: 'hear', facts: [{ q: 'What shines by day?', yes: 'sol', no: ['måne', 'stjärna', 'ljus'] }, { q: 'Where do we live?', yes: '#🌍', no: ['sol', 'måne', 'stjärna'] }] },
-        { b: 2, g: 'group', rep: 'do', say: 'Day or night?', bins: ['sol', 'måne'], sets: [['#🥣', '#🎒', '#🏫', '#🌈'], ['stjärna', '#🦇', '#🛏️', 'uggla']] },
+      steps: [{ b: 1, g: 'fact', rep: 'hear', facts: [{ q: 'What gives us light all day long?', yes: 'sol', no: ['måne', 'stjärna', 'ljus'] }, { q: 'Where do we live?', yes: '#🌍', no: ['sol', 'måne', 'stjärna'] }] },
+        { b: 2, g: 'group', rep: 'do', say: 'Day or night?', bins: ['sol', 'måne'], sets: [['#🏖️', '#🎒', '#🏫', '#🌈'], ['stjärna', '#🦇', '#🛏️', 'uggla']] },
         { b: 5, g: 'claim', rep: 'hear', claims: [['the sun is a star.', true, 'sol', 'Yes! It is just much closer.'], ['the earth is flat like a pancake.', false, '#🌍'], ['people have walked on the moon.', true, 'måne'], ['the moon is bigger than the earth.', false, 'måne']] }] },
   ],
 });
@@ -3803,7 +3806,7 @@ KV.voices = {};
     dots: v => { const it = one(v.item); if (v.arr === 'dice' && v.n <= 6) return `<span class="dice">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<span>${DICE[v.n].includes(i) ? it : ''}</span>`).join('')}</span>`;
       if (v.arr === 'ten' || v.arr === 'dice') { const f = Math.max(1, Math.ceil(v.n / 10)); let h = ''; for (let k = 0; k < f; k++) h += `<span class="ten">${[...Array(10)].map((_, i) => { const q = k * 10 + i; return `<span class="${v.split && q >= v.split ? 'alt' : ''}${v.cross && q >= v.n - v.cross ? ' x' : ''}">${q < v.n ? it : ''}</span>`; }).join('')}</span>`; return `<span class="tens">${h}</span>`; }
       const R = KV.rng(v.n * 7 + (v.item || '').length * 31), cell = i => `<span class="it${v.cross && i >= v.n - v.cross ? ' x' : ''}" style="${v.arr === 'scatter' ? `--dx:${R.int(-14, 14)}%;--dy:${R.int(-16, 16)}%;--r:${R.int(-14, 14)}deg` : ''}">${it}</span>`;
-      return `<span class="dots n${v.n > 6 ? 'many' : v.n > 3 ? 'mid' : 'few'}">${[...Array(v.n)].map((_, i) => cell(i)).join('')}${v.plus ? `<span class="it come">${it}</span>` : ''}</span>`; },
+      return `<span class="dots${v.plus ? ' plus' : ''} n${v.n > 6 ? 'many' : v.n > 3 ? 'mid' : 'few'}">${[...Array(v.n)].map((_, i) => cell(i)).join('')}${v.plus ? `<span class="it come">${it}</span>` : ''}</span>`; },
   };
   KV.vis = v => v ? (S[v.t] || S.text)(v) : '';
   // Little heads for profiles and the map; also the four key shapes.
@@ -6212,7 +6215,7 @@ KV.Adult = (() => {
     $('aClose').onclick = () => { host.hidden = true; host.innerHTML = ''; KV.save(); KV.afterAdult?.(); }; $('aClose').setAttribute('aria-label', a('Back to the game'));
     $('aName').oninput = ev => { s.name = ev.target.value; KV.save(); }; $('aLang').onchange = ev => { KV.settings.adult = ev.target.value; KV.settings.adultPick = 1; KV.saveSettings(); open(eng); }; $('aPath').onchange = ev => { s.path = ev.target.value || null; KV.save(); }; host.querySelectorAll('[data-out]').forEach(x => x.onchange = () => KV.allow(x.dataset.out, x.value)); $('aLen').onchange = ev => { s.len = +ev.target.value || 0; KV.save(); }; $('aAge').onchange = ev => { s.age = +ev.target.value; s.ageAt = Date.now(); KV.save(); };
     $('aVoice').onclick = () => KV.Sound.say(KV.t('Hello! My name is Lysa. Come, let us explore!')); $('aDel').onclick = async () => { if (await ask(a('Delete this player and all history from this device? This cannot be undone.'), a('Delete'))) { host.hidden = true; KV.removeMe(); } };
-    $('aFile').onclick = () => { const x = document.createElement('a'); x.href = URL.createObjectURL(new Blob([KV.backup(s)], { type: 'application/json' })); x.download = `keyworld-${s.animal}-${new Date().toISOString().slice(0, 10)}.json`; x.click(); setTimeout(() => URL.revokeObjectURL(x.href), 5000); msg(a('Backup file saved. Bring it back under "Bring back a player" on the start screen.')); };
+    $('aFile').onclick = () => { const x = document.createElement('a'); x.href = URL.createObjectURL(new Blob([KV.backup(s)], { type: 'application/json' })); x.download = `terra-curiosa-${s.animal}-${new Date().toISOString().slice(0, 10)}.json`; x.click(); setTimeout(() => URL.revokeObjectURL(x.href), 5000); msg(a('Backup file saved. Bring it back under "Bring back a player" on the start screen.')); };
     $('aCopy').onclick = async () => { const c = KV.pack64(s); try { await navigator.clipboard.writeText(c); msg(a('Backup code copied. Paste it under "Bring back a player" on the start screen.')); } catch { const x = document.createElement('textarea'); x.value = c; x.readOnly = true; x.className = 'code'; $('aMsg').replaceChildren(x); x.select(); } };
     $('aUndo') && ($('aUndo').onclick = () => { eng.undoRestart(); redo(); });
     host.querySelectorAll('[data-re]').forEach(b => b.onclick = async () => { const p = b.dataset.re, n = p && a(KV.active.find(x => x.id === p).name); if (await ask(p ? a('Restart {name}? Its keys and history are cleared. Other archipelagos stay as they are.', { name: n }) : a('Restart the whole journey? All keys and history are cleared, and Lysa finds the starting place again. You can undo this here.'), a('Restart'))) { eng.restart(p || null); redo(); } });
@@ -6248,14 +6251,14 @@ KV.Adult = (() => {
 
   // ---- title and profiles ------------------------------------------------------------------------------
   const title = () => { P.close(); W.mode = 'title'; W.lead = null; $('hud').hidden = true; $('gate').hidden = true; $('bubble').hidden = true; const last = ids().map(get).filter(Boolean), l = KV.settings.ui || (KV.me || last[0])?.lang || nav; if (KV.me?.lang !== l) KV.me = null; if (!KV.me) { useLang(l); eng = new KV.Engine(KV.Engine.fresh({ lang: l })); W.build(eng); }
-    const x = screen(`<div class="title"><h1>${e(t('Keyworld'))}</h1><div class="who">${last.map(s => `<button type="button" class="prof" data-id="${s.id}" aria-label="${e(s.name || t('Player'))}">${KV.face(s.animal, s.color)}<b>${e(s.name)}</b><span>${KV.keySvg('#d9452f', 2)}${Object.values(s.n).filter(n => n.k === 2).length}</span></button>`).join('')}<button type="button" class="prof new" aria-label="${e(t('New player'))}"><svg viewBox="0 0 50 50"><path d="M25 10v30M10 25h30"/></svg><b>${e(t('New player'))}</b></button></div><button type="button" class="txtb" id="restore">${e(t('Bring back a player'))}</button>${KV.unsaved() ? `<p class="warn low">${e(t('Progress cannot be saved on this device right now. Save a backup file from the page for grown-ups.'))}</p>` : S.better(l) && KV.settings.out?.voice === undefined ? `<div class="askout"><p>${e(t('For grown-ups: Lysa can have a better voice from the internet. Everything she says is then sent to a voice service, for example puzzles and how many keys there are, but never the player’s name.'))}</p><button type="button" data-v="1" class="holdit">${e(t('Use the better voice: press and hold'))}</button><button type="button" data-v="0">${e(t('Not now'))}</button></div>` : ''}</div><label class="lang"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="19"/><ellipse cx="25" cy="25" rx="8.500" ry="19"/><path d="M6 25h38M9 15h32M9 35h32"/></svg><select id="uiLang" aria-label="${e(t('Language'))}">${langs().map(c => `<option value="${c}" lang="${c}"${c === KV.lang ? ' selected' : ''}>${e(KV.L[c].name)}</option>`).join('')}</select></label>`);
+    const x = screen(`<div class="title"><h1>${e(KV.NAME)}</h1><div class="who">${last.map(s => `<button type="button" class="prof" data-id="${s.id}" aria-label="${e(s.name || t('Player'))}">${KV.face(s.animal, s.color)}<b>${e(s.name)}</b><span>${KV.keySvg('#d9452f', 2)}${Object.values(s.n).filter(n => n.k === 2).length}</span></button>`).join('')}<button type="button" class="prof new" aria-label="${e(t('New player'))}"><svg viewBox="0 0 50 50"><path d="M25 10v30M10 25h30"/></svg><b>${e(t('New player'))}</b></button></div><button type="button" class="txtb" id="restore">${e(t('Bring back a player'))}</button>${KV.unsaved() ? `<p class="warn low">${e(t('Progress cannot be saved on this device right now. Save a backup file from the page for grown-ups.'))}</p>` : S.better(l) && KV.settings.out?.voice === undefined ? `<div class="askout"><p>${e(t('For grown-ups: Lysa can have a better voice from the internet. Everything she says is then sent to a voice service, for example puzzles and how many keys there are, but never the player’s name.'))}</p><button type="button" data-v="1" class="holdit">${e(t('Use the better voice: press and hold'))}</button><button type="button" data-v="0">${e(t('Not now'))}</button></div>` : ''}</div><label class="lang"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="19"/><ellipse cx="25" cy="25" rx="8.500" ry="19"/><path d="M6 25h38M9 15h32M9 35h32"/></svg><select id="uiLang" aria-label="${e(t('Language'))}">${langs().map(c => `<option value="${c}" lang="${c}"${c === KV.lang ? ' selected' : ''}>${e(KV.L[c].name)}</option>`).join('')}</select></label>`);
     x.querySelectorAll('[data-v]').forEach(b => { const go = () => { S.wake(); KV.allow('voice', +b.dataset.v); title(); if (+b.dataset.v) S.say(t('Hello! My name is Lysa. Come, let us explore!')); }; if (+b.dataset.v) held(b, go); else b.onclick = go; });
     // The language chosen here also goes to new players, and to the grown-ups' page until somebody picks another one there.
     $('uiLang').onchange = ev => { KV.settings.ui = ev.target.value; if (!KV.settings.adultPick) KV.settings.adult = KV.settings.ui; KV.saveSettings(); title(); $('uiLang').focus(); };
     x.className = 'overlay'; x.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { S.wake(); S.fx('good'); start(get(b.dataset.id)); }); x.querySelector('.new').onclick = () => { S.wake(); S.fx('tap'); create(); }; $('restore').onclick = restore; };
   const restore = () => { const x = screen(`<form class="title box"><h2>${e(t('Bring back a player'))}</h2><label class="file">${e(t('Choose the backup file'))}<input type="file" id="file" accept=".json,application/json"></label><label for="code">${e(t('Or paste the backup code here.'))}</label><textarea id="code" autocomplete="off" spellcheck="false"></textarea><p id="codeMsg" role="alert"></p><div class="acts"><button type="button" id="no">${e(t('Cancel'))}</button><button class="yes">${e(t('Bring back'))}</button></div></form>`); $('no').onclick = title; let sure = ''; $('file').onchange = async ev => { const f = ev.target.files[0]; if (f) $('code').value = await f.text(); };
     x.querySelector('form').onsubmit = ev => { ev.preventDefault(); try { const s = unpack($('code').value), old = get(s.id), last = p => p?.log.length ? p.log[p.log.length - 1][0] : 0; if (last(old) > last(s) && sure !== $('code').value) { sure = $('code').value; $('codeMsg').textContent = t('This player has played more here since that backup. Press again to go back to the backup anyway.'); return; } wr('p.' + s.id, s); wr('ids', [...new Set([...ids(), s.id])]); title(); } catch { $('codeMsg').textContent = t('That backup does not work. Choose the file again, or copy the whole code.'); } }; };
-  const useLang = l => { const er = KV.load(l); if (er.length) console.warn(er); document.documentElement.lang = l; document.documentElement.dir = KV.L[l].dir; document.title = t('Keyworld'); for (const [id, s] of Object.entries({ home: 'Back to the start', mute: 'Sound on or off', map: 'Map', qBack: 'Back', qMic: 'Answer by voice', qSay: 'Listen again', qFilm: 'Watch the lesson', adultBtn: 'For grown-ups: press and hold' })) $(id).setAttribute('aria-label', t(s)); $('adultBtn').title = t('For grown-ups: press and hold'); };
+  const useLang = l => { const er = KV.load(l); if (er.length) console.warn(er); document.documentElement.lang = l; document.documentElement.dir = KV.L[l].dir; document.title = KV.NAME; for (const [id, s] of Object.entries({ home: 'Back to the start', mute: 'Sound on or off', map: 'Map', qBack: 'Back', qMic: 'Answer by voice', qSay: 'Listen again', qFilm: 'Watch the lesson', adultBtn: 'For grown-ups: press and hold' })) $(id).setAttribute('aria-label', t(s)); $('adultBtn').title = t('For grown-ups: press and hold'); };
   const langs = () => Object.keys(KV.L).sort((a, b) => KV.L[a].name.localeCompare(KV.L[b].name));
   // A name is for telling players apart. It is never needed, never spoken and never leaves the device; a child who cannot write yet just goes on.
   const naming = o => new Promise(r => { const x = screen(`<form class="title pickone naming"><h2>${e(t('What is your name?'))}</h2><div class="nameit">${KV.face(o.animal, o.color)}<input id="myName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="${e(t('What is your name?'))}"></div><p>${e(t('A grown-up can help you write it. You can also go on without a name.'))}</p><button class="go" aria-label="${e(t('Done'))}">${KV.icon('check')}</button><button type="button" class="txtb" id="stop">${e(t('Cancel'))}</button></form>`), i = $('myName'); if (matchMedia('(pointer: fine)').matches) i.focus(); /* on a tablet the keyboard would hide the button */ S.say(t('What is your name?')).then(ok => ok && i.isConnected && S.say(t('A grown-up can help you write it. You can also go on without a name.'))); $('stop').onclick = () => { S.stop(); title(); }; x.querySelector('form').onsubmit = ev => { ev.preventDefault(); S.fx('good'); r(i.value.trim().slice(0, 24)); }; });

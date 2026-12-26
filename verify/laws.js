@@ -13,7 +13,7 @@
   // One line for each kind of breach: how many cases, and the first one found. Searches go breadth first, so the first is a shortest one.
   const tally = () => { const by = new Map(); return { hit(what, eg) { const b = by.get(what); if (b) b.n++; else by.set(what, { n: 1, eg: typeof eg === 'function' ? eg() : eg }); }, by, tell(fail, only) { for (const [w, b] of by) if (!only || only.includes(w)) fail(`${w}: ${b.n} cases. Shortest: ${b.eg}`); } }; };
   // A small made-up world in place of the real packs, for as long as `f` runs.
-  const tiny = (f, worlds = []) => { const old = [KV.packs, KV.extras, KV.worlds, KV.loadWords]; KV.extras = []; KV.worlds = [{ id: 'home', name: 'Keyworld' }, ...worlds]; KV.loadWords = () => { }; try { return f(packs => { KV.packs = packs; return KV.load('sv'); }); } finally { [KV.packs, KV.extras, KV.worlds, KV.loadWords] = old; KV.load('sv'); } };
+  const tiny = (f, worlds = []) => { const old = [KV.packs, KV.extras, KV.worlds, KV.loadWords]; KV.extras = []; KV.worlds = [{ id: 'home', name: 'Home' }, ...worlds]; KV.loadWords = () => { }; try { return f(packs => { KV.packs = packs; return KV.load('sv'); }); } finally { [KV.packs, KV.extras, KV.worlds, KV.loadWords] = old; KV.load('sv'); } };
   const isle = (id, needs, o = {}) => ({ id, name: id, icon: id, age: 5, needs, steps: [{ b: 1, g: 'fair', rep: 'see' }, { b: 3, g: 'share', rep: 'do' }], ...o }), pack = (id, nodes, o = {}) => ({ id, name: id, colour: '#888888', biome: 'meadow', icon: id, nodes, ...o });
 
   // 1. ------------------------------------------------------------------------------------------------------------------------------------
