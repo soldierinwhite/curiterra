@@ -113,7 +113,7 @@
     for (const [i, k] of T.entries()) { stones(2, i, [true]); if (k.type === 'pop') { await one(k, 'demo', token); if (token.dead) return; await S.say(t('Now you!')); if (token.dead) return; } if (!await one(k, '', token) || token.dead) return; } Play.close(); };
   // Finding the starting place: a short, quiet walk through the whole map.
   Play.place = async eng => { const token = begin(), asked = [], R = KV.rng(Date.now() & 0xffffff), max = eng.age < 5 ? 8 : 12; openPanel('hub', '#0e5f6e'); el('qKey').innerHTML = '';
-    for (; ;) { const id = eng.placeNext(asked); if (!id) break; stones(max, asked.length, asked.map(() => true)); const st = KV.nodes[id].steps, i = [2, 1, 0].find(j => st[j] && st[j].g !== 'trace') ?? 0, r = await one(KV.puzzle(st[i], .3, R), 'place', token); if (!r || token.dead) return null; eng.placeAnswer(id, { ...r, b: st[i].b, rep: st[i].rep }); asked.push({ id, ok: r.ok }); }
+    for (; ;) { const id = eng.placeNext(asked); if (!id) break; stones(max, asked.length, asked.map(() => true)); const st = eng.placeStep(id), r = await one(KV.puzzle(st, .3, R), 'place', token); if (!r || token.dead) return null; eng.placeAnswer(id, { ...r, b: st.b, rep: st.rep }); asked.push({ id, ok: r.ok }); }
     Play.close(); return eng.placeDone(); };
 
   // The key an island holds. Its six gems are the six levels of Bloom's taxonomy, remember to create.

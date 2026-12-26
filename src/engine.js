@@ -75,9 +75,15 @@
     }
 
     // ---- finding the starting place -------------------------------------------------------
+    // The question that asks about an island before anything has been earned: only listening and tapping, never a way of
+    // answering that needs a key. Sums that are typed later are asked with choices here. Null: this island cannot be asked.
+    placeStep(id) {
+      for (const s of KV.nodes[id].steps.slice(0, 3).reverse()) { if (s.g === 'trace') continue; const q = s.typed ? { ...s, typed: false } : s; if (!KV.toolOf(q)) return q; }
+      return null;
+    }
     // Ask the question whose answer tells us most about the whole map, varying the subject.
     placeNext(asked) {
-      const list = this.playable();
+      const list = this.playable().filter(id => this.placeStep(id));
       if (!asked.length) // a warm start: something the child very probably can do
         return list.filter(id => KV.nodes[id].pack.warm !== false).sort((a, b) => Math.abs(this.st(a).p - .88) - Math.abs(this.st(b).p - .88))[0];
       const max = this.age < 5 ? 8 : 12, tail = asked.slice(-3);
@@ -115,7 +121,7 @@
     placeDone() {
       const got = [];
       for (const id of this.playable()) { const s = this.st(id);
-        if (!s.k && s.p >= .74 && KV.nodes[id].needs.every(q => this.hasKey(q))) { s.k = 1; got.push(id); this.write(id, { ok: 1 }, 's'); } }
+        if (!s.k && s.p >= .74 && this.placeStep(id) && KV.nodes[id].needs.every(q => this.hasKey(q))) { s.k = 1; got.push(id); this.write(id, { ok: 1 }, 's'); } }
       this.s.placed = true; this.asked = null; return got;
     }
 
