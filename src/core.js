@@ -95,9 +95,11 @@ window.KV = {
         return null;
       }).filter((q, i, l) => q && l.indexOf(q) === i);
       // Steps whose way of answering cannot be earned in this language are left out.
-      if (n.steps) { n.steps = n.steps.filter(s => { const t = KV.toolOf?.(s); return !t || KV.toolFrom(t); }); if (!n.steps.length) n.outline = true; }
+      const usableStep = s => { const t = KV.toolOf?.(s); return !t || KV.toolFrom(t); };
+      if (n.more) n.more = n.more.filter(s => n.steps?.[s.to] && usableStep(s) || (n.steps?.[s.to] || errs.push(`${n.id}: extra step ${s.g} leads up to no step`), 0)).map(s => ({ ...s, to: Math.min(n.steps.slice(0, s.to).filter(usableStep).length, n.steps.filter(usableStep).length - 1) }));
+      if (n.steps) { n.steps = n.steps.filter(usableStep); if (!n.steps.length) n.outline = true; } if (n.more && !n.more.length) delete n.more;
       n.needs.forEach(q => KV.nodes[q].kids.push(n.id));
-      for (const s of n.steps || []) if (!KV.gen[s.g]) errs.push(n.id + ' uses unknown generator ' + s.g);
+      for (const s of [...n.steps || [], ...n.more || []]) if (!KV.gen[s.g]) errs.push(n.id + ' uses unknown generator ' + s.g);
     }
     // An island waits in the mist while a key it needs cannot be earned anywhere.
     const seen = new Set(), here = Object.values(KV.nodes), dead = q => KV.earn[q].every(i => KV.nodes[i].outline); let grew = true;

@@ -13,6 +13,9 @@
   F.film = (id, beats) => { F.of[id] = beats; };
   const cast = n => { let i = 0; const step = [1, 11, 13, 17], at = L => n * step[i++ % 4] % L.length; return { n, one: (...L) => { L = L.flat(); return L[at(L)]; }, some: (k, L) => { const a = at(L); return [...Array(k)].map((_, j) => L[(a + j) % L.length]); } }; };
   F.beats = (id, n = 0) => (typeof F.of[id] === 'function' ? F.of[id](cast(n % F.VERSIONS)) : F.of[id]).flat();
+  // An island may have a second film, 'num.bond10~2'. It belongs to the island before the wave.
+  F.isle = id => id.split('~')[0];
+  F.all = () => KV.order.flatMap(id => [id, id + '~2']).filter(id => F.of[id]);
   F.versions = id => typeof F.of[id] === 'function' ? F.VERSIONS : 1;
   // put: { name: [look, x, y, size, {r, w, h, o, fx}] }. x and y are percent of the stage, size is percent of its width.
   // Leave out what does not change ([0, 70, 50] just moves it); null takes it away. opts: at, fresh, bg, o, en.
@@ -51,7 +54,7 @@
   F.words = b => { if (b.n !== undefined) return { say: String(b.n), cap: '' }; const o = b.o || {}, s = KV.t(b.text).replace(/([.!?] )?\{(\w+)\}/g, (m, stop = '', k, at) => !(k in o) ? m : stop + (stop || !at ? KV.cap(slot(o[k])) : slot(o[k]))), f = b.en && (KV.W[b.en] ? KV.lex(b.en, 'en').sg : b.en); return f ? { say: [{ s: s + ' ' }, { s: f, lang: 'en' }], cap: s + ' ' + f } : { say: s, cap: s }; };
   // Every line that lessons speak in one language, for recording: [{ s, name }].
   // `id` is the island a line belongs to; a line that several islands share belongs to 'common'.
-  F.lines = l => { KV.load(l); const seen = new Map(), out = []; for (const id of KV.order) for (let n = 0; F.of[id] && n < F.versions(id); n++) for (const b of F.beats(id, n)) { const w = F.words(b).say; for (const p of Array.isArray(w) ? w : [{ s: w }]) { const s = p.s.trim(); if ((p.lang || l) !== l) continue; const o = seen.get(s); if (o) { if (o.id !== id) o.id = 'common'; } else { const o = { s, id, name: KV.t(KV.nodes[id].name) }; seen.set(s, o); out.push(o); } } } return out; };
+  F.lines = l => { KV.load(l); const seen = new Map(), out = []; for (const f of F.all()) for (let n = 0, id = F.isle(f); n < F.versions(f); n++) for (const b of F.beats(f, n)) { const w = F.words(b).say; for (const p of Array.isArray(w) ? w : [{ s: w }]) { const s = p.s.trim(); if ((p.lang || l) !== l) continue; const o = seen.get(s); if (o) { if (o.id !== id) o.id = 'common'; } else { const o = { s, id, name: KV.t(KV.nodes[id].name) }; seen.set(s, o); out.push(o); } } } return out; };
   // The whole stage after each beat, as plain data: used to draw, to test and to look at a film as still pictures.
   F.frames = (id, n) => { let on = {}; return F.beats(id, n).map(b => { if (b.fresh) on = {}; on = { ...on }; for (const k in on) on[k] = { ...on[k], fx: undefined }; for (const [k, v] of Object.entries(b.put || {})) { if (!v) { delete on[k]; continue; } const [l, x, y, s, o] = v, was = on[k] || {}; on[k] = { ...was, ...o, look: l || was.look, x: x ?? was.x, y: y ?? was.y, s: s ?? was.s, fx: o?.fx }; } return { on, beat: b }; }); };
   F.paint = (stage, f) => { const has = {}; stage.querySelectorAll('.act').forEach(a => { if (!a.classList.contains('bye')) has[a.dataset.k] = a; });
@@ -65,7 +68,7 @@
   F.LYSA = LYSA;
   // Play a film from start to end. Resolves true when it was watched or skipped, false when the player left.
   let run = 0; F.close = () => { run++; const h = el('film'); if (h && !h.hidden) { h.hidden = true; h.innerHTML = ''; S.stop(); } };
-  F.play = async (id, version = 0) => { if (!F.of[id]) return true; F.close(); const me = ++run, h = el('film'), n = KV.nodes[id], fr = F.frames(id, version); let skip, again; await Promise.race([KV.voicesFor(id), wait(1500)]); if (me !== run) return false; h.style.setProperty('--c', n.pack.colour);
+  F.play = async (id, version = 0) => { if (!F.of[id]) return true; F.close(); const me = ++run, h = el('film'), n = KV.nodes[F.isle(id)], fr = F.frames(id, version); let skip, again; await Promise.race([KV.voicesFor(n.id), wait(1500)]); if (me !== run) return false; h.style.setProperty('--c', n.pack.colour);
     h.innerHTML = `<div class="cinema"><div class="stage3"><div class="hill a"></div><div class="hill b"></div><i class="cloud"></i><i class="cloud two"></i><div class="lysa">${LYSA}</div></div><p class="cap" aria-live="polite"></p><div class="reel"><button type="button" class="round" data-a="again" aria-label="${e(KV.t('Listen again'))}">${KV.icon('undo')}</button><div class="bar3"><i></i></div><button type="button" class="go" data-a="skip" aria-label="${e(KV.t('Continue'))}">${KV.icon('right')}</button></div></div>`; h.hidden = false;
     const stage = h.querySelector('.stage3'), cap = h.querySelector('.cap'), bar = h.querySelector('.bar3 i'), ly = h.querySelector('.lysa'), done = new Promise(r => { skip = () => r(true); }); h.querySelector('[data-a=skip]').onclick = () => { S.fx('tap'); skip(); }; h.querySelector('[data-a=again]').onclick = () => { S.fx('tap'); again = 1; S.stop(); };
     const roll = async () => { for (let i = 0; i < fr.length; i++) { if (me !== run) return false; const w = F.words(fr[i].beat); F.paint(stage, fr[i]); cap.textContent = w.cap; bar.style.width = (i + 1) / fr.length * 100 + '%'; ly.classList.add('talk'); if (fr[i].beat.n !== undefined) S.fx('pop', fr[i].beat.n - 1); await wait(180);

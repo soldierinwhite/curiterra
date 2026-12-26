@@ -17,6 +17,8 @@
     // `any` looks at them all.
     voiceFor(l, any) { load(); const code = (KV.L[l]?.speech || l).toLowerCase(), base = code.split('-')[0], rank = v => (/natural|online|premium|enhanced|siri/i.test(v.name) ? 4 : 0) + (v.lang.toLowerCase().replace('_', '-') === code ? 1 : 0); return voices.filter(v => v.lang.toLowerCase().split(/[-_]/)[0] === base && (any || v.localService !== false || KV.may('voice'))).sort((a, b) => rank(b) - rank(a))[0] || null; },
     hasVoice(l) { return !!this.voiceFor(l) || !!claude && KV.may('voice'); },
+    // Will a child hear what is said? No when the sound is off, when there is no voice, or when the voice has turned out to be silent. Then the words are shown, for whoever sits beside.
+    dumb: false, audible(l) { return !this.mute && !this.dumb && (this.hasVoice(l) || !!Object.keys(this.lines[l] || {}).length); },
     // Is there a better voice that would need the internet?
     better(l) { const best = this.voiceFor(l, 1); return !!best && best.localService === false && !KV.may('voice') || !best && !!claude && !KV.may('voice'); },
     // The music steps back while Lysa speaks. It returns a little later, so that it does not swell between two sentences.
@@ -34,7 +36,7 @@
       if (me === seq) this.level(.5, 1.2, .6); return me === seq; },
     one(s, l) { const ms = 500 + s.length * 85, wait = t => new Promise(r => setTimeout(r, t)); if (this.mute) return wait(Math.min(ms, 1500)); const rec = this.lines[l]?.[s.trim()], v = this.voiceFor(l);
       if (rec) return this.play1(rec).catch(() => { delete this.lines[l][s.trim()]; return this.one(s, l); });
-      if (v) return Promise.race([new Promise(r => { const u = this.u = new SpeechSynthesisUtterance(s); u.voice = v; u.lang = v.lang; u.rate = .9; u.pitch = 1.08; u.onend = u.onerror = () => r(); speechSynthesis.speak(u); }), wait(ms * 2.2 + 2500)]);
+      if (v) return Promise.race([new Promise(r => { const u = this.u = new SpeechSynthesisUtterance(s); u.voice = v; u.lang = v.lang; u.rate = .9; u.pitch = 1.08; u.onstart = () => { S.dumb = false; }; u.onend = () => r(); u.onerror = ev => { if (!/cancel|interrupt/.test(ev.error || '')) S.dumb = true; r(); }; speechSynthesis.speak(u); }), wait(ms * 2.2 + 2500).then(() => { if (!speechSynthesis.speaking || speechSynthesis.pending) S.dumb = true; })]);
       if (claude && KV.may('voice')) return Promise.race([claude.speak(s, { language: l, rate: .9 }).catch(() => wait(ms)), wait(ms * 2.5 + 5000)]);
       return wait(ms); },
   };

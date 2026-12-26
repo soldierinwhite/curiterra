@@ -8,8 +8,8 @@ dependencies and no build step while developing.
 | What | How |
 |---|---|
 | Play | open `index.html`, or `python -m http.server 8417` and visit `http://localhost:8417` |
-| Tests | open `tests.html` (add `#graph`, `#hidden`, `#puzzles`, `#texts`, `#lessons`, `#saves`, `#merge`, `#masters`, `#tunes`, `#worlds`, `#world` or `#learners` for one part; `#world,sv` for one language) |
-| Verifiers | open `verify.html` (`#answers,sv`, `#laws`, `#laws,dust` for one part) |
+| Tests | open `tests.html` (add `#graph`, `#hidden`, `#puzzles`, `#extra`, `#texts`, `#lessons`, `#saves`, `#merge`, `#masters`, `#tunes`, `#worlds`, `#world` or `#learners` for one part; `#world,sv` for one language) |
+| Verifiers | open `verify.html` (`#answers,sv`, `#help`, `#wrong`, `#visits`, `#laws`, `#laws,dust` for one part) |
 | Look at every puzzle as a sheet of pictures | `verify/sheet.html#sv,0` |
 | Missing translations | `python build.py --check` |
 | One-file game | `python build.py` writes `dist/curiterra.html` |
@@ -21,7 +21,7 @@ dependencies and no build step while developing.
 | Redraw the letters | `python tools/font.py` (needs numpy) after changing a stroke in it |
 | Let the computer play | load `autoplay.js` in the console, then `autoplay.quest('num.add5', .9)` |
 
-Run all twelve test parts and `verify.html` before you hand anything over. Why things are built as they are, and what comes next: `docs/ARCHITECTURE.md`.
+Run all thirteen test parts and `verify.html` before you hand anything over. Why things are built as they are, and what comes next: `docs/ARCHITECTURE.md`.
 
 ## Rules that must hold
 
@@ -32,7 +32,8 @@ Run all twelve test parts and `verify.html` before you hand anything over. Why t
    lines, letter tiles and arrows are listed in `KV.TOOLS` with the key they need. New input tools go there too.
    Voice is an extra way in: a misheard answer is never a mistake, and there is no microphone when the instruction
    already says the answer.
-3. **Nothing has to be read** before the reading keys. Every instruction is spoken; pictures carry the meaning.
+3. **Nothing has to be read** before the reading keys. Every instruction is spoken by itself; pictures carry the meaning. Words that would give the answer away are
+   not shown (`hide`), but when nobody can hear them they are. A new way of answering is shown by Lysa the first time. `verify.html#visits` enforces this.
 4. **A key is earned by making or doing**, not only by recognising. Give each island at least one step from `MAKES`
    in `generators.js`, or `typed: true`.
 5. **Mistakes cost nothing.** No timers, lives, lost keys or streaks. Rewards follow learning. Repeated mistakes can make a key dusty (`dusty` in `engine.js`):
@@ -63,6 +64,7 @@ Run all twelve test parts and `verify.html` before you hand anything over. Why t
 | `src/words.js`, `src/locales/*.js` | picture words; everything that differs between languages |
 | `src/packs/*.js` | the knowledge itself. `atlas.js` holds islands that are charted but not built |
 | `src/generators.js` | puzzle generators, `KV.puzzle`, `KV.TOOLS` |
+| `src/puzzles/*.js` | puzzle types in files of their own; `steps.js` holds the smaller steps for whoever gets stuck |
 | `src/engine.js` | what the learner knows, what comes next, placement, detours, review |
 | `src/play.js`, `src/visuals.js`, `src/glyphs.js` | puzzles you touch, their pictures, strokes for tracing |
 | `src/film.js`, `src/lessons/*.js` | spoken lessons with moving pictures |
@@ -97,6 +99,12 @@ Add an object to a pack's `nodes` (or `KV.extend('num', [...])` from a new file 
 - `wonder: 'pond'` chooses what grows there. Without it, the island's id decides.
 - An island without `steps` belongs in `atlas.js` and shows up in mist.
 
+**Extra steps.** `more: [...]` is a second list for whoever gets stuck, in the same format plus `to`: the usual step it leads up to (0 is the first). They open by themselves
+after two misses in a row or three among five, and close after two right answers. Nobody is told: it is simply the next puzzle. They never give gold, never move the learner to
+another usual step, and quick children do not meet them. An island with `more` also gets practice that varies (at most three of a kind in a row), an end for today, and gold only when the last
+three answers were right. Such an island needs an extra step before the first usual one that everybody can use, six kinds of exercise in all, and a second film. `free: true` marks a step
+where nothing can go wrong, so that it says nothing about what is known. `tests.html#extra` holds the promises; `docs/DEPTH.md` says why and which islands come next.
+
 An island with `key: 'other.id'` is one more place to earn a key that exists already. Progress is saved under the key.
 
 A whole archipelago is `KV.pack({ id, name, colour, biome, icon, nodes })`, with `langs: ['sv']` or `not: ['en']` when
@@ -111,12 +119,13 @@ branch a world of its own, reached by balloon. What must stay the same everywher
 
 ## Verifiers: more than tests
 
-A test tries an example that somebody thought of. `verify.html` does two other things:
+A test tries an example that somebody thought of. `verify.html` does three other things:
 
 - **Answers.** The solvers in `verify/solve-*.js` get only what a child sees and hears (`KV.Eyes.see`), work out the answer in their own way, and are
   compared with the game. They find wrong keys, two right answers, and instructions that do not fit the picture. Add a rule there for each new puzzle type or
   new wording. **Whoever writes the solver should not read the generator**: give the task to another person or agent, and let them ask about unclear puzzles
   instead of guessing what was meant. If the two disagree, ask first whether the child could be right.
+- **Visits.** `verify/visits.js` plays whole visits in the real game, 25 times as fast: what is said and shown, when Lysa steps in, what the engine hears, and following Lysa.
 - **Laws.** `verify/laws*.js` goes through every case within a stated limit: no dead ends, every island can be won, a key is never lost, an undo gives everything back.
   A broken law prints the shortest story that breaks it. A new rule in `engine.js` needs a law. Laws marked OPEN wait for syncing, see `docs/ACCOUNTS.md`.
 
@@ -139,10 +148,10 @@ out of the way (give them `sway`). Plants are kinds in `KV.Build.KINDS`, made on
 
 `KV.puzzleType('name', (p, d, R) => task, { makes, tool })`, in a file in `src/puzzles/`, where `p` is the step, `d` the difficulty 0–1 and `R` the seeded random source.
 `makes: true` if the learner makes something, and `tool` if it needs a way of answering from `KV.TOOLS`.
-Task types: `pick`, `give`, `build`, `sort`, `path`, `trace`, `line`, `clap`, `type`, `pairs`, and `pop` (warm-up only). Give every task `say`
+Task types: `pick`, `give`, `build`, `sort`, `path`, `trace`, `line`, `clap`, `type`, `pairs`, `spot` (put somebody in a glowing place), and `pop` (warm-up only). Give every task `say`
 and `guess` (the chance of being right by luck), plus `hint`, `help` and `after` where they fit. Wrong answers should be
 mistakes a learner would really make. A new task type needs a widget `KV.UI.name = (k, box, api) => ({ next })`, as in `play.js`, whose `next()` returns the
-element to touch next; Lysa uses it to demonstrate and to help.
+element to touch next; Lysa uses it to demonstrate, to help, and to do one together with somebody who is stuck.
 
 ## Adding a language
 
@@ -213,6 +222,9 @@ film('num.add5', v => { const w = v.one('groda', 'anka', 'katt'), [a, b] = v.one
 first choice everywhere, so put the clearest example first. There are 12 versions of each recipe, and the tests play all of
 them. Slots in `o`: `'katt'` cat, `'katt.a'` a cat, `'katt.the'` the cat, `'katt.s'` cats, `[3, 'katt']` three cats, `3`
 three. Only cast words with which the sentence is right in every language, and keep fixed what the story depends on.
+
+**A second film** is called `film('num.add5~2', ...)`. It explains the same idea with another picture, and plays the second time extra help opens on that island; from then on the film
+button shows the two in turn. Never say in it that it is easier or that somebody was stuck.
 
 A good lesson teaches the idea, not the buttons. Five to eight sentences of at most twelve words, 20 to 45 seconds. Start
 with real things, then a picture of the idea, then the symbol only if this island teaches it. Show a second example or

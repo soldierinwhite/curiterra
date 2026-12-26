@@ -19,7 +19,7 @@ h1,h2,h3{font-family:var(--big);font-weight:800;line-height:1.05;margin:0;text-w
 #world,#labels{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}#labels{pointer-events:none;overflow:hidden}.flat #world{background:linear-gradient(#8fc9d8,#fbdcae 45%,#0e5f6e 46%)}
 .ico{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
 .round,#hud>button{width:62px;height:62px;border-radius:50%;background:#fff;color:var(--sea);box-shadow:0 5px 0 #0b46532e,0 5px 0 #b9d3d6;display:grid;place-items:center}.round:active,#hud>button:active{transform:translateY(4px);box-shadow:0 1px 0 #b9d3d6}
-#hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto;position:absolute}#home{left:16px;top:16px}#mute{left:92px;top:16px}#adultBtn{right:16px;top:16px;width:52px!important;height:52px!important;opacity:.82;overflow:hidden}#adultBtn,.holdit{touch-action:manipulation;user-select:none;-webkit-user-select:none}.holdit{position:relative;overflow:hidden}.holdit::after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:#ffc53188}.holdit.hold::after{width:100%;transition:width 1.4s linear}#adultBtn::after{content:"";position:absolute;inset:auto 0 0;height:0;background:#ffc53199}#adultBtn.hold::after{height:100%;transition:height 1.4s linear}
+#hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto;position:absolute}#home{left:16px;top:16px}#mute{left:92px;top:16px}#follow{left:168px;top:16px;opacity:.75}.questing #follow{display:none}#follow[aria-pressed=true]{opacity:1;background:#fff3b8;box-shadow:0 5px 0 #e0ab1c,0 0 0 4px #ffc531}#adultBtn{right:16px;top:16px;width:52px!important;height:52px!important;opacity:.82;overflow:hidden}#adultBtn,.holdit{touch-action:manipulation;user-select:none;-webkit-user-select:none}.holdit{position:relative;overflow:hidden}.holdit::after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:#ffc53188}.holdit.hold::after{width:100%;transition:width 1.4s linear}#adultBtn::after{content:"";position:absolute;inset:auto 0 0;height:0;background:#ffc53199}#adultBtn.hold::after{height:100%;transition:height 1.4s linear}
 #map{right:20px;bottom:22px;width:88px!important;height:88px!important;background:var(--sun)!important;color:#5b3900!important;box-shadow:0 6px 0 #c98f0c!important}#map .meface{position:absolute;width:40px;left:-10px;top:-10px}
 #shells{left:16px;bottom:22px;display:flex;align-items:center;gap:8px;font:800 28px var(--big);text-shadow:0 2px 6px #06303acc}#shells svg{width:42px}
 #place{left:50%;top:22px;transform:translateX(-50%);font:800 clamp(24px,4vw,40px)/1.05 var(--big);text-shadow:0 3px 14px #06303a,0 1px 3px #06303a;text-align:center;pointer-events:none;width:min(60vw,700px);animation:in .4s}
@@ -41,7 +41,7 @@ h1,h2,h3{font-family:var(--big);font-weight:800;line-height:1.05;margin:0;text-w
 .qtop{display:flex;align-items:center;gap:14px;z-index:1}.qtop .round{width:54px;height:54px;flex:none}#qSteps{flex:1;display:flex;gap:9px;justify-content:center}#qSteps i{width:21px;height:21px;border-radius:50%;background:#0003;transition:.3s}#qSteps .now{background:#fff;box-shadow:0 0 0 6px #ffffff55}#qSteps .ok{background:var(--sun)}#qSteps .tried{background:#fff9}
 #qKey{display:flex;align-items:center;gap:4px;height:54px}#qKey .key{height:54px}.leafy{position:relative;display:inline-flex}.grown .bigkey{animation:none}.win.grown .key{height:min(30vh,190px)}.grown p{max-width:26em;margin-inline:auto}.leaves i{position:absolute;top:calc(48% + var(--i)*8.5%);width:26%;height:13%;background:#5fbf4a;border:1px solid #2f7a2a66;border-radius:0 100% 0 100%}.leaves .l{right:56%;transform:scaleX(-1)}.leaves .r{left:58%}.leaves .new{animation:leaf .9s .25s both cubic-bezier(.3,1.5,.6,1)}@keyframes leaf{from{scale:0}}.gems{display:grid;grid-template-columns:1fr 1fr;gap:4px}.gems i{width:12px;height:12px;border-radius:3px;transform:rotate(45deg);background:#0003}.gems .on{background:#fff;box-shadow:0 0 9px #fff}.pulse{animation:pls .9s}@keyframes pls{40%{transform:scale(1.5) rotate(-6deg)}}
 #qAsk{margin:0;text-align:center;font-size:clamp(20px,2.7vw,32px);line-height:1.25;font-weight:700;text-wrap:balance;min-height:1.25em;padding:0 10px}
-.stage{display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0;overflow:auto;padding:6px 4px 10px}#qShow{align-self:center;background:#fff;color:#24323a;border-radius:32px;padding:16px 26px;max-width:100%;display:grid;place-items:center;box-shadow:0 8px 0 #0000001f;flex:0 1 auto}#qShow:has(.ear){background:none;box-shadow:none;padding:0}#qHelp{align-self:center;background:#fff6d6;color:#24323a;border-radius:24px;padding:12px 20px;animation:in .3s}
+.stage{display:flex;flex-direction:column;gap:14px;justify-content:safe center;min-height:0;overflow:auto;padding:6px 4px 10px}#qShow{align-self:center;background:#fff;color:#24323a;border-radius:32px;padding:16px 26px;max-width:100%;display:grid;place-items:center;box-shadow:0 8px 0 #0000001f;flex:0 1 auto}#qShow:has(.ear){background:none;box-shadow:none;padding:0}#qHelp{align-self:center;background:#fff6d6;color:#24323a;border-radius:24px;padding:12px 20px;animation:in .3s}
 .do{display:flex;flex-direction:column;align-items:center;gap:16px}.opts,.pairs{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;width:100%}
 .card,.tile,.bin,.slot{background:#fff;color:#24323a;border-radius:28px;box-shadow:0 8px 0 #0000002b;display:grid;place-items:center;transition:transform .15s,opacity .3s}.card{width:clamp(104px,17vw,180px);min-height:clamp(104px,16vw,164px);padding:10px}.card.wide{width:auto;min-width:150px;padding:10px 26px}.card:active,.tile:active,.bin:active{transform:translateY(5px)}.card:disabled{opacity:.25;transform:scale(.86)}.card.right,.slot.right{background:#fff3b8;transform:scale(1.07)}.card.sel{outline:7px solid var(--sun);transform:scale(1.06)}.card.gone{opacity:.28;transform:scale(.8);pointer-events:none}.card.hear{outline:7px solid #fff;transform:scale(1.1)}
 .glow{animation:glw .7s infinite alternate!important;outline:8px solid var(--sun);outline-offset:3px;position:relative;z-index:2}@keyframes glw{to{outline-color:#fff}}.shake{animation:shk .45s}@keyframes shk{20%,60%{transform:translateX(-11px)}40%,80%{transform:translateX(11px)}}
@@ -50,6 +50,7 @@ h1,h2,h3{font-family:var(--big);font-weight:800;line-height:1.05;margin:0;text-w
 .eq{display:flex;align-items:center;gap:.22em;font:800 clamp(36px,5.6vw,72px)/1 var(--font);white-space:nowrap}.card .eq{font-size:clamp(23px,3vw,38px);flex-wrap:wrap;justify-content:center;row-gap:.3em}.card:has(.eq){width:auto;min-width:clamp(104px,17vw,180px);max-width:100%;padding:12px 20px}.gap{display:inline-grid;place-items:center;min-width:1.15em;height:1.25em;border:4px dashed var(--c);border-radius:.25em;color:var(--c);font:800 .9em/1 var(--font)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}.row .pic,.row .txt{font-size:clamp(34px,5vw,60px)}.row .shape{width:clamp(38px,5.6vw,66px)}.row .gap{font-size:clamp(34px,5vw,56px)}
 .dots{display:grid;grid-template-columns:repeat(5,auto);gap:8px;justify-content:center;align-items:center}.dots.nfew{grid-template-columns:repeat(3,auto)}.dots .pic,.grp .pic{font-size:clamp(34px,5.2vw,62px)}.dots.nfew .pic{font-size:clamp(46px,7vw,80px)}.card .dots,.card .grp{gap:3px;grid-template-columns:repeat(3,auto)}.card .dots .pic{font-size:clamp(22px,3.1vw,34px)}.it{display:grid;place-items:center;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg));position:relative;border-radius:50%;transition:.2s}.it.cnt{background:#ffe48a;scale:1.12}.it.x,.ten .x{opacity:.32}.it.x::after,.ten .x::after{content:"";position:absolute;inset:44% 4%;height:6px;background:#d9452f;border-radius:3px;transform:rotate(-38deg)}/* the one who comes along stands apart, in a ring, so that it is plain who is new */.dots.plus{display:flex;flex-wrap:wrap}.it.come{margin-left:.5em;padding:6px;border:4px dashed var(--c);animation:bob .6s infinite alternate}.op{font:800 clamp(30px,4.4vw,54px)/1 var(--font)}
+.yard{position:relative;display:block;width:clamp(180px,24vw,260px);aspect-ratio:1}.yard .it{position:absolute;translate:-50% -50%}.yard .pic{font-size:clamp(34px,5vw,58px)}.card .yard{width:clamp(98px,14vw,152px)}.card .yard .pic{font-size:clamp(22px,3.1vw,34px)}
 .dot{display:block;width:clamp(18px,2.4vw,28px);aspect-ratio:1;border-radius:50%;background:var(--c)}.dice{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.dice>span{width:clamp(20px,2.6vw,30px);aspect-ratio:1;display:grid;place-items:center}.tens{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.ten{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border:4px solid var(--c);border-radius:14px;padding:6px;background:#fff}.ten>span{width:clamp(24px,3vw,36px);aspect-ratio:1;border-radius:8px;background:#0000000f;display:grid;place-items:center;position:relative}.ten .alt .dot{background:#f0a71c}.card:has(.ten){width:auto;padding:10px}.card .ten{padding:4px}
 .groups{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}.grp{display:grid;grid-template-columns:repeat(3,auto);gap:4px}.grp.bag{border:5px solid #d79a58;border-top-style:dashed;border-radius:14px 14px 34px 34px;padding:12px;background:#fff7ea}.grp.bag .pic{font-size:clamp(26px,3.6vw,42px)}.cloak{width:clamp(100px,14vw,150px)}.scene{display:block;width:clamp(130px,17vw,190px);aspect-ratio:100/98}.scene text{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.card:has(.scene){width:auto}
 .claps{display:flex;gap:6px}.claps svg{width:clamp(24px,3.4vw,40px);fill:var(--c)}.claps.big{height:62px;gap:12px}.claps.big svg{width:56px;fill:var(--sun)}.drum{width:min(300px,62%)}.drum:active{transform:scale(.95)}
@@ -61,7 +62,8 @@ h1,h2,h3{font-family:var(--big);font-weight:800;line-height:1.05;margin:0;text-w
 .numline{position:relative;width:88%;height:210px;margin:20px auto;background:linear-gradient(#fff,#fff) 0 118px/100% 10px no-repeat}.tick{position:absolute;top:40px;height:170px;translate:-50% 0}.tick i{position:absolute;left:50%;top:66px;width:8px;height:34px;margin-left:-4px;border-radius:4px;background:#fff}.tick.lab i{height:44px;top:61px}.tick b{position:absolute;left:50%;top:116px;translate:-50% 0;font:800 clamp(22px,3vw,36px)/1 var(--font)}.frog{position:absolute;top:26px;translate:-50% 0;transition:left .5s;pointer-events:none}.frog .pic{font-size:72px}.frog.hop .pic{animation:hop .5s}@keyframes hop{50%{transform:translateY(-58px)}}
 .typed{background:#fff;color:#24323a;border-radius:26px;min-width:150px;padding:6px 28px;text-align:center;font:800 64px/1.2 var(--font)}.typed.none{color:#b9c6ca}.pad{display:grid;grid-template-columns:repeat(3,minmax(70px,108px));gap:11px}.num{height:clamp(56px,8.4vh,78px);border-radius:22px;background:#fff;color:#24323a;font:800 34px var(--font);box-shadow:0 6px 0 #0000002b}.num .ico{width:36px;height:36px}.num:active{transform:translateY(4px)}.okk{background:var(--sun);color:#5b3900}
 .traceBox{margin:0 auto;background:#fff;border-radius:40px;padding:10px;width:min(100%,56vh,460px)}svg.trace{width:100%;display:block;touch-action:none;cursor:crosshair}svg.trace path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:13}.road{stroke:#d9e5e7}.road.faint{stroke:#eff4f5}.ink{stroke:var(--c)}.dot0{fill:var(--sun);stroke:#fff;stroke-width:2;animation:pul3 .8s infinite alternate}@keyframes pul3{to{r:8px}}
-.pairs .card{width:clamp(88px,13vw,140px);min-height:clamp(92px,13vw,132px)}.pairs .txt{font-size:clamp(44px,6.4vw,74px)}#hand{position:absolute;left:0;top:0;width:86px;margin:-8px 0 0 -26px;transition:transform .5s;z-index:5;pointer-events:none;filter:drop-shadow(0 5px 8px #0006)}
+.do.spot{flex-direction:row;justify-content:center;gap:22px}.spotBox{position:relative;width:min(66%,42vh,400px);background:#fff;border-radius:32px;box-shadow:0 8px 0 #0000001f;touch-action:none}.spotBox .scene{width:100%}.spotBox .place{position:absolute;translate:-50% -50%;width:29%;aspect-ratio:1;border-radius:50%;border:5px dashed #f0a30a;background:#ffe48a66;animation:beckon 1.5s infinite alternate}@keyframes beckon{to{background:#ffe48acc;border-color:#ffc531}}.spotBox.done .place{visibility:hidden}.spotWho{font-size:clamp(58px,8.4vw,92px);line-height:1;touch-action:none;cursor:grab;filter:drop-shadow(0 6px 6px #0004);z-index:3;position:relative}.spotWho.hold{cursor:grabbing;scale:1.1}.spotWho.gone{opacity:0}
+.pairs .card{width:clamp(88px,13vw,140px);min-height:clamp(92px,13vw,132px)}.pairs .card:has(.ten),.pairs .card:has(.word){width:auto;padding:10px 12px}.pairs .ten>span{width:clamp(18px,2.2vw,27px)}.pairs .ten .dot{width:clamp(14px,1.7vw,21px)}.pairs .txt{font-size:clamp(44px,6.4vw,74px)}#hand{position:absolute;left:0;top:0;width:86px;margin:-8px 0 0 -26px;transition:transform .5s;z-index:5;pointer-events:none;filter:drop-shadow(0 5px 8px #0006)}
 .spark{position:fixed;width:16px;height:16px;border-radius:4px;z-index:60;pointer-events:none;animation:spk .8s ease-out forwards}@keyframes spk{to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(0)}}
 #reward{position:fixed;inset:0;background:#08323dd9;display:grid;place-items:center;overflow:hidden;z-index:40}.rays{position:absolute;width:200vmax;aspect-ratio:1;background:repeating-conic-gradient(#ffc53138 0 12deg,#0000 0 24deg);animation:spin 40s linear infinite;-webkit-mask:radial-gradient(#000,#0000 62%);mask:radial-gradient(#000,#0000 62%)}@keyframes spin{to{rotate:1turn}}.win{position:relative;text-align:center;display:grid;justify-items:center;gap:14px;padding:20px}.bigkey{display:flex;align-items:center;gap:20px;animation:drop .9s cubic-bezier(.2,1.7,.4,1)}.bigkey .key{height:min(38vh,280px)}.bigkey .gems{gap:16px}.bigkey .gems i{width:34px;height:34px;border-radius:9px;background:#fff3}.bigkey .gems .on{background:#ffe48a;box-shadow:0 0 24px #ffd95c}@keyframes drop{from{transform:translateY(-80vh) rotate(-60deg)}}.win h2{font-size:clamp(38px,7vw,72px)}.win p{margin:0;font-size:clamp(19px,2.6vw,27px)}.opens{display:flex;gap:12px}.opens span{background:var(--c);border:5px solid #fff;border-radius:20px;padding:10px 18px;font:800 26px var(--big);animation:in .5s .6s backwards}
 /* map */
@@ -73,7 +75,10 @@ h1,h2,h3{font-family:var(--big);font-weight:800;line-height:1.05;margin:0;text-w
 .bar{display:grid;grid-template-columns:132px minmax(0,1fr) auto auto;gap:12px;align-items:center;min-height:44px}.bar>div{height:20px;background:#e8eff0;border-radius:10px;position:relative;overflow:hidden}.bar i{position:absolute;inset:0 auto 0 0;background:#9fcfd3;border-radius:10px}.bar .ok{background:var(--sea)}#adult .txtb{color:#0b5563;text-shadow:none;margin:0}.hist p{display:grid;grid-template-columns:80px 130px minmax(0,1fr) 20px;gap:14px;align-items:center;margin:0;padding:9px 0;border-top:1px solid #dbe7e9}.hist .key{height:28px}.set label{display:inline-grid;gap:4px;margin:0 18px 14px 0;font-weight:700;min-width:190px}#aMsg{min-height:1.5em;font-weight:700;color:#176b3a}dialog{border:0;border-radius:24px;padding:26px;max-width:440px;color:#1c2f36;font:17px/1.45 var(--font)}dialog::backdrop{background:#08323dbb}
 @media(max-aspect-ratio:21/20){#quest{inset:36% 0 0;border-radius:48px 48px 0 0;padding:14px 14px 14px;animation-name:up}#quest::before{inset:9px 9px 0;border:3px dashed #ffffff40;border-bottom:0;border-radius:40px 40px 0 0}@keyframes up{from{transform:translateY(100%)}}.title{margin:auto;width:94vw;text-align:center;margin-bottom:5vh}.title.pickone{margin:auto}.who{justify-content:center}.baskets{margin-top:44px}.grid{width:min(100%,calc(var(--w)*70px),calc(24vh*var(--w)/var(--h)))}.traceBox{width:min(100%,40vh)}.numline{height:170px}}
 @media(max-width:760px){.three,.two,.figs{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:104px minmax(0,1fr) auto}.bar .txtb{grid-column:2/4;justify-self:end;padding:0}.hist p{grid-template-columns:70px minmax(0,1fr) 20px}.hist span:nth-of-type(2){grid-column:1/3}.who button{width:112px;min-height:132px}.who .face{width:72px}.stage{gap:10px}.card{min-height:88px}#bubble{max-width:calc(100vw - 32px);bottom:124px}.opts{gap:10px}.pickone{padding:18px 12px;border-radius:28px}.who{gap:11px}.qtop{gap:8px}#qSteps{gap:6px}#qSteps i{width:15px;height:15px}}
+@media(max-aspect-ratio:21/20){.spotBox{width:min(62%,25vh)}#qShow:has(.scene) .scene{width:min(17vw,12vh)}}
 @media(max-width:760px) and (max-aspect-ratio:21/20){#place{top:88px;width:92vw}.num{height:min(6.2vh,54px);font-size:28px;border-radius:17px}.pad{gap:8px}.typed{font-size:36px;padding:0 24px;border-radius:18px}.grid{width:min(100%,calc(24vh*var(--w)/var(--h)))}.step{width:34px;height:34px;border-radius:10px}.prog{gap:5px;min-height:34px}.arr{width:48px;height:48px;border-radius:15px}.arrows{gap:6px;flex-wrap:nowrap}.arrows .go{width:60px;height:60px}.do{gap:10px}}
+/* a small phone held upright: everything has to be seen at once, because a small child does not think of scrolling */
+@media(max-aspect-ratio:21/20) and (max-height:760px){#quest{inset:27% 0 0}.stage>div:empty{display:none}.drum{width:min(170px,42%)}.do.clap{gap:6px}.bin{min-height:118px}.do.sort .single{padding:6px}.do.sort .single .scene{width:92px}.tile,.slot{width:54px;height:58px;border-radius:17px}.tiles{gap:8px;margin-top:4px}.stage .yard{zoom:.72}.do.pairs .card,.do.pick .card{min-height:74px}.spotBox{width:min(56%,22vh)}.stage .ear{width:76px;height:76px}.stage .ear svg{width:44px}.do.give .go{width:62px;height:62px}.do.give .baskets{margin-top:18px}.do.give{gap:6px}.stage:has(.do.give)>div:not(.do){zoom:.62}.do.pick .card .scene{width:96px}.do.pick .card:has(.scene){padding:6px}}
 @media(max-height:560px){#qAsk{font-size:19px}.go{width:66px;height:66px}.stage{gap:8px;justify-content:flex-start}.numline{height:180px;margin:0}.num{height:46px}.pad{gap:7px}.typed{font-size:40px}.title h1{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 
@@ -106,6 +111,7 @@ h1,h2,h3{font-family:var(--big);font-weight:800;line-height:1.05;margin:0;text-w
 <div id="hud" hidden>
   <button type="button" id="home"><svg class="ico" viewBox="0 0 50 50"><path d="M30 8L14 25l16 17"/></svg></button>
   <button type="button" id="mute"></button>
+  <button type="button" id="follow"><svg class="ico" viewBox="0 0 50 50"><circle cx="36" cy="13" r="7" fill="#ffd24a"/><path d="M36 1v2M48 13h-2M44.500 4.500L43 6M27.500 4.500L29 6"/><path d="M6 44q2-12 12-13t9-10" stroke-dasharray="5 7"/></svg></button>
   <button type="button" id="adultBtn"><svg class="ico" viewBox="0 0 50 50"><path d="M25 8a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM9 43q2-14 16-14t16 14"/></svg></button><span id="adultHint"></span>
   <button type="button" id="map"><svg class="ico" viewBox="0 0 50 50"><path d="M4 12l14-6 14 6 14-6v32l-14 6-14-6-14 6zM18 6v32M32 12v32"/></svg><span class="meface"></span></button>
   <div id="shells"></div><div id="place" hidden></div><div id="bubble" role="status" hidden></div>
@@ -220,9 +226,11 @@ window.KV = {
         return null;
       }).filter((q, i, l) => q && l.indexOf(q) === i);
       // Steps whose way of answering cannot be earned in this language are left out.
-      if (n.steps) { n.steps = n.steps.filter(s => { const t = KV.toolOf?.(s); return !t || KV.toolFrom(t); }); if (!n.steps.length) n.outline = true; }
+      const usableStep = s => { const t = KV.toolOf?.(s); return !t || KV.toolFrom(t); };
+      if (n.more) n.more = n.more.filter(s => n.steps?.[s.to] && usableStep(s) || (n.steps?.[s.to] || errs.push(`${n.id}: extra step ${s.g} leads up to no step`), 0)).map(s => ({ ...s, to: Math.min(n.steps.slice(0, s.to).filter(usableStep).length, n.steps.filter(usableStep).length - 1) }));
+      if (n.steps) { n.steps = n.steps.filter(usableStep); if (!n.steps.length) n.outline = true; } if (n.more && !n.more.length) delete n.more;
       n.needs.forEach(q => KV.nodes[q].kids.push(n.id));
-      for (const s of n.steps || []) if (!KV.gen[s.g]) errs.push(n.id + ' uses unknown generator ' + s.g);
+      for (const s of [...n.steps || [], ...n.more || []]) if (!KV.gen[s.g]) errs.push(n.id + ' uses unknown generator ' + s.g);
     }
     // An island waits in the mist while a key it needs cannot be earned anywhere.
     const seen = new Set(), here = Object.values(KV.nodes), dead = q => KV.earn[q].every(i => KV.nodes[i].outline); let grew = true;
@@ -382,7 +390,10 @@ KV.locale('sv', {
   count: (n, w) => n === 1 ? w.art + ' ' + w.sg : n + ' ' + w.pl,
   nums: 'noll ett två tre fyra fem sex sju åtta nio tio elva tolv tretton fjorton femton sexton sjutton arton nitton tjugo'.split(' '), hear: { yes: ['ja', 'rätt', 'japp'], no: ['nej', 'fel', 'nä'] }, // for spoken answers
   // Letter sets for free word building, and the words that count.
-  wordplay: { sets: ['SOLBK', 'MUSHR', 'BILSP', 'BOKRS', 'HUSML'], ok: 'SOL KOL LOK SKO BOK HUS MUS SUR HUR RUM BIL SIL PIL KOR ROS KRO BOR ROK LUS MUL'.split(' ') },
+  wordplay: { sets: ['SOLBK', 'MUSHR', 'BILSP', 'BOKRS', 'HUSML'], ok: 'SOL KOL LOK SKO BOK HUS MUS SUR HUR RUM BIL SIL PIL KOR ROS KRO BOR ROK LUS MUL'.split(' '),
+    // Words that differ in one letter, for hearing and changing sounds. A Swedish teacher should read them through.
+    families: 'BIL SIL MIL FIL|HAL BAL MAL SAL TAL|MAT FAT|HUS MUS LUS BUS|BEN SEN REN LEN|SUR HUR TUR LUR KUR BUR MUR|ROT BOT FOT SOT MOT|LOK BOK|TAK SAK|RAM KAM|RIS RAS ROS|SIL SAL SOL|MIL MAL MUL|KUL FUL|MUN MAN|HEL HAL|BAR BUR BOR|LEK LOK|MER MUR MOR|HAR HUR'.split('|').map(f => f.split(' ')),
+    words: 'MOL KIL HAT KOK LAM KOS TAM'.split(' ') /* real words, but not for this: another sound, another length or not for children */ },
   // id|word|plural|the word|article|clean first sound|syllables|rhyme group
   lex: `
 sol|sol|solar|solen|en|S|1|ol
@@ -486,7 +497,7 @@ låda|låda|lådor|lådan|en|L|2|`,
     'How many {things} do you see?': 'Hur många {things} ser du?',
     'Touch each one and count.': 'Peka på dem en i taget och räkna.',
     'I need some things! Put {things} in the basket.': 'Jag behöver några saker! Lägg {things} i korgen.',
-    'Count out loud. Stop at {n}.': 'Räkna högt när du lägger. Sluta vid {n}.',
+    'Count out loud. Stop at {n}.': 'Räkna högt. Sluta vid {n}.',
     '{n}! Thank you!': '{n}! Tack!',
     'Find the number {n}.': 'Hitta talet {n}.',
     '{n} is this many.': '{n} ser ut så här många.',
@@ -624,7 +635,7 @@ låda|låda|lådor|lådan|en|L|2|`,
     'Find the small friend of the big letter.': 'Hitta den stora bokstavens lilla kompis.',
     'Does the word start with {a} or {b}?': 'Börjar ordet på {a} eller {b}?',
     'Read the word. Which picture is it?': 'Läs ordet. Vilken bild är det?',
-    'The first letter is {L}. Sound out one letter at a time.': 'Första bokstaven är {L}. Ljuda en bokstav i taget.',
+    'The first letter is {L}. Slide on to the next sound without stopping.': 'Första bokstaven är {L}. Glid vidare till nästa ljud utan att stanna.',
     'Which word goes with the picture?': 'Vilket ord hör till bilden?',
     '{word}. Which letter does it start with?': '{word}. Vilken bokstav börjar det på?',
     'Build the word {word}.': 'Bygg ordet {word}.',
@@ -677,6 +688,41 @@ låda|låda|lådor|lådan|en|L|2|`,
     'Continue': 'Fortsätt',
     'Listen! A gate is opening.': 'Lyssna! En grind öppnas.',
     'It will hang in the tree at home.': 'Den får hänga i trädet hemma.',
+    // smaller steps for whoever gets stuck
+    'Find the group with just as many.': 'Hitta gruppen med lika många.',
+    'Count here first. Then count the groups.': 'Räkna här först. Räkna sedan grupperna.',
+    'There were {n}. Then they ran about. Perhaps one more came, or one went home. Are there still {n}?': 'Det var {n}. Sedan sprang de omkring. Kanske kom någon till, eller så gick någon hem. Är det fortfarande {n}?',
+    'The box has room for ten. How many places are empty?': 'Lådan har plats för tio. Hur många platser är tomma?',
+    'Count the empty places.': 'Räkna de tomma platserna.',
+    'You see {a}. Drum the rest, so that it makes {n}.': 'Du ser {a}. Trumma resten, så att det blir {n}.',
+    'You have {a} already. Say {b} on the first beat. Stop at {n}.': 'Du har redan {a}. Säg {b} när du slår första slaget. Sluta vid {n}.',
+    'Find the friends that make {n} together.': 'Hitta kompisarna som blir {n} tillsammans.',
+    'Take one card. How many more to make {n}?': 'Ta ett kort. Hur många fler behövs för att det ska bli {n}?',
+    '{a} plus something is {n}. What is hiding?': '{a} plus någonting är {n}. Vad är det som gömmer sig?',
+    '{a} … {b}. Do they start the same?': '{a} … {b}. Börjar de likadant?',
+    '{a} and {b} do not start the same.': '{a} och {b} börjar inte likadant.',
+    'Who starts like {a}, and who starts like {b}? Listen and sort.': 'Vem börjar som {a}, och vem börjar som {b}? Lyssna och sortera.',
+    'Which one does not start like the others?': 'Vilken börjar inte som de andra?',
+    'Pack the bag! Everything must start like {a}.': 'Packa väskan! Allt ska börja som {a}.',
+    'Say it slowly: {word}. What does your mouth do first?': 'Säg det långsamt: {word}. Vad gör munnen först?',
+    'Which one says {word}?': 'Var står det {word}?',
+    'Hold on to the first sound until the next one comes: {word}.': 'Håll kvar det första ljudet tills nästa kommer: {word}.',
+    '{word}. Which letter is missing?': '{word}. Vilken bokstav saknas?',
+    'Say it slowly and listen: {word}.': 'Säg det långsamt och lyssna: {word}.',
+    'This says {a}. Change one letter so that it says {b}!': 'Här står det {a}. Byt en bokstav så att det står {b}!',
+    'Listen: {a}, {b}. Which sound is new?': 'Lyssna: {a}, {b}. Vilket ljud är nytt?',
+    'Match each word with its picture.': 'Para ihop varje ord med sin bild.',
+    'Take one word. Join the sounds without stopping.': 'Ta ett ord. Dra ihop ljuden utan att stanna.',
+    'Look at {a}. Put {c} in the same place!': 'Titta på {a}. Sätt {c} på samma ställe!',
+    'Put {a} on {b}!': 'Sätt {a} på {b}!',
+    'Put {a} wherever you like! Then I will say where it is.': 'Sätt {a} var du vill! Sedan säger jag var.',
+    '{s} Is that right?': '{s} Stämmer det?',
+    'Look closely. Where is {a}?': 'Titta noga. Var är {a}?',
+    'Here are two stars. Put each picture with the star in the same place!': 'Här är två stjärnor. Lägg varje bild hos stjärnan som är på samma ställe!',
+    'Take one picture at a time. Which star is in the same place?': 'Ta en bild i taget. Vilken stjärna är på samma ställe?',
+    'We do this one together!': 'Den här gör vi tillsammans!',
+    'We have practised well today. The key will wait here for you. Come, let us find something else!': 'Nu har vi övat bra i dag. Nyckeln finns kvar här och väntar på dig. Kom, så hittar vi på något annat!',
+    'We are practising {name}. Many ideas need several days.': 'Vi övar på {name}. Många idéer behöver flera dagar.',
     'Yes!': 'Ja!',
     'Well done!': 'Bra jobbat!',
     'Exactly!': 'Precis!',
@@ -1618,6 +1664,66 @@ låda|låda|lådor|lådan|en|L|2|`,
     'Not built yet in this language.': 'Inte byggt än på det här språket.',
     'Remembered after {days} days': 'Minns efter {days} dagar',
     'Used in another subject': 'Använd i ett annat ämne',
+    'Here are some stairs. {m} wants to climb up.': 'Här är en trappa. {m} vill klättra upp.',
+    'One {w}, one step. Now we count!': 'En {w}, ett trappsteg. Nu räknar vi!',
+    '{m} got to {n}. So there are {all}!': '{m} kom till {n}. Då är det {all}!',
+    'Oops, we forgot one {w}! Its step does not shine.': 'Hoppsan, vi glömde en {w}! Där lyser inte trappsteget.',
+    '{m} cannot go on. So we count {one} too.': '{m} kommer inte vidare. Då räknar vi den {one} också.',
+    'And if we count one {w} twice?': 'Och om vi räknar en {w} två gånger?',
+    'Oops, one step too many! There is no {w} there.': 'Hoppsan, ett trappsteg för mycket! Där finns ingen {w}.',
+    'One step for every {w}. Now it is right: {all}!': 'Ett trappsteg för varje {w}. Nu stämmer det: {all}!',
+    'Here comes a train with ten carriages.': 'Här kommer ett tåg med tio vagnar.',
+    'Into the tunnel! One carriage is inside, and nine are outside.': 'In i tunneln! En vagn är inne och nio är ute.',
+    'One more goes in. {a} inside and {b} outside.': 'En till åker in. {a} inne och {b} ute.',
+    'And one more. {a} inside and {b} outside. Still ten!': 'Och en till. {a} inne och {b} ute. Fortfarande tio!',
+    'It becomes a staircase! One more inside, one fewer outside.': 'Det blir en trappa! En till inne, en färre ute.',
+    'Now you see {b} carriages outside. How many are in the tunnel?': 'Nu ser du {b} vagnar ute. Hur många är i tunneln?',
+    'Is it {x}? No, {x} and {b} make only {s}.': 'Är det {x}? Nej, {x} och {b} blir bara {s}.',
+    '{a}! {a} and {b} make ten. Out comes the whole train!': '{a}! {a} och {b} blir tio. Ut kommer hela tåget!',
+    '{a} has a hat. The hat is on its head.': '{a} har en hatt. Hatten är på huvudet.',
+    'And here? {b} is on {h}.': 'Och här? {b} är på {h}.',
+    '{b} is on {h}. On means on top!': '{b} är på {h}. På betyder ovanpå!',
+    'Look here, under {p}! Who is coming?': 'Titta här, under {p}! Vem kommer?',
+    '{m} runs there. Now it is under {p}!': '{m} springer dit. Nu är den under {p}!',
+    'And {f} is under {b}.': 'Och {f} är under {b}.',
+    'Is {k} under the chair? No, it is next to it.': 'Är {k} under stolen? Nej, den är bredvid.',
+    'Now it creeps in. Now {k} is under the chair!': 'Nu kryper den in. Nu är {k} under stolen!',
+    'Put a finger on your lips and say {a}: {b}.': 'Lägg ett finger på läpparna och säg {a}: {b}.',
+    'Your lips are shut when you start! {b}.': 'Läpparna är stängda när du börjar! {b}.',
+    'Say {c}: {b}. Shut lips again! It starts the same.': 'Säg {c}: {b}. Stängda läppar igen! Det börjar likadant.',
+    'Hold your hand by your mouth. Say {s}: {b}.': 'Håll handen framför munnen. Säg {s}: {b}.',
+    'Now the lips are open. Do you feel the air?': 'Nu är läpparna öppna. Känner du hur det blåser?',
+    '{a}, {s}. Do they start the same? No!': '{a}, {s}. Börjar de likadant? Nej!',
+    'Now say {x}: {b}. What does your mouth do?': 'Säg nu {x}: {b}. Hur gör munnen?',
+    'The lips are shut! {x} starts just like {a}.': 'Läpparna är stängda! {x} börjar precis som {a}.',
+    'The air streams out! {x} starts just like {a}.': 'Det blåser ur munnen! {x} börjar precis som {a}.',
+    'Here is a slide with three letters on it.': 'Här är en rutschkana med tre bokstäver på.',
+    'We start at the top: {s}.': 'Vi börjar högst upp: {s}.',
+    'Do not let go of the sound! On we slide: {s}.': 'Släpp inte ljudet! Vi åker vidare: {s}.',
+    'All the way down: {s}. {a}!': 'Hela vägen ner: {s}. {a}!',
+    'What if we stop at every letter: {s}. Thud!': 'Tänk om vi stannar vid varje bokstav: {s}. Duns!',
+    'Then the word breaks, and nobody hears what it is.': 'Då går ordet sönder, och ingen hör vad det är.',
+    'Hold on to the sound all the way down: {s}. {a}!': 'Håll kvar ljudet hela vägen ner: {s}. {a}!',
+    'And now this word: {s}. {a}!': 'Och nu det här ordet: {s}. {a}!',
+    'You have {a} already. Only one is missing.': 'Du har redan {a}. Det fattas bara en.',
+    'You have {a} already. How many more to make {n}?': 'Du har redan {a}. Hur många fler behövs för att det ska bli {n}?',
+    'Say them slowly: {list}. What does your mouth do first?': 'Säg dem långsamt: {list}. Vad gör munnen först?',
+    'Put {a} under {b}!': 'Sätt {a} under {b}!',
+    'Put {a} next to {b}!': 'Sätt {a} bredvid {b}!',
+    'Put {a} in {b}!': 'Sätt {a} i {b}!',
+    'Listen once more: {s}': 'Lyssna en gång till: {s}',
+    'Listen and choose!': 'Lyssna och välj!',
+    'Now we go together. I will show the way!': 'Nu går vi tillsammans. Jag visar vägen!',
+    'Now you lead the way. Tap where you want to go!': 'Nu bestämmer du vägen. Tryck dit du vill gå!',
+    'Follow Lysa without steering': 'Gå efter Lysa utan att styra',
+    'The Machine Isles': 'Maskinöarna',
+    'Point and click': 'Peka och klicka',
+    'Drag and drop': 'Dra och släpp',
+    'Scroll to see more': 'Rulla för att se mer',
+    'Find the letters on the keyboard': 'Hitta bokstäverna på tangentbordet',
+    'Write and mend a word': 'Skriv och rätta ett ord',
+    'Save it and find it again': 'Spara och hitta igen',
+    'Safe on the net: when to ask': 'Trygg på nätet: när du ska fråga',
   },
 });
 
@@ -1956,7 +2062,7 @@ låda|boks|bokse|die boks||B|1|`,
     'Find the small friend of the big letter.': 'Soek die klein maatjie van die groot letter.',
     'Does the word start with {a} or {b}?': 'Begin die woord met {a} of {b}?',
     'Read the word. Which picture is it?': 'Lees die woord. Watter prentjie is dit?',
-    'The first letter is {L}. Sound out one letter at a time.': 'Die eerste letter is {L}. Klank die letters een vir een.',
+    'The first letter is {L}. Slide on to the next sound without stopping.': 'Die eerste letter is {L}. Gly verder na die volgende klank sonder om te stop.',
     'Which word goes with the picture?': 'Watter woord pas by die prentjie?',
     '{word}. Which letter does it start with?': '{word}. Met watter letter begin dit?',
     'Build the word {word}.': 'Bou die woord {word}.',
@@ -2015,6 +2121,27 @@ låda|boks|bokse|die boks||B|1|`,
     'Continue': 'Gaan voort',
     'Listen! A gate is opening.': 'Luister! \'n Hek gaan oop.',
     'It will hang in the tree at home.': 'Die sleutel gaan by die huis in die boom hang.',
+    // smaller steps for whoever gets stuck
+    'Find the group with just as many.': 'Kry die groep met net soveel.',
+    'Count here first. Then count the groups.': 'Tel eers hier. Tel dan die groepe.',
+    'There were {n}. Then they ran about. Perhaps one more came, or one went home. Are there still {n}?': 'Daar was {n}. Toe hardloop hulle rond. Miskien het een bygekom, of een het huis toe gegaan. Is daar nog steeds {n}?',
+    'The box has room for ten. How many places are empty?': 'Die boks het plek vir tien. Hoeveel plekke is leeg?',
+    'Count the empty places.': 'Tel die leë plekke.',
+    'You see {a}. Drum the rest, so that it makes {n}.': 'Jy sien {a}. Trommel die res, sodat dit {n} maak.',
+    'You have {a} already. Say {b} on the first beat. Stop at {n}.': 'Jy het reeds {a}. Sê {b} by die eerste slag. Stop by {n}.',
+    'Find the friends that make {n} together.': 'Kry die maats wat saam {n} maak.',
+    'Take one card. How many more to make {n}?': 'Vat een kaart. Hoeveel nog om {n} te maak?',
+    '{a} plus something is {n}. What is hiding?': '{a} plus iets is {n}. Wat kruip weg?',
+    'Look at {a}. Put {c} in the same place!': 'Kyk na {a}. Sit {c} op dieselfde plek!',
+    'Put {a} on {b}!': 'Sit {a} op {b}!',
+    'Put {a} wherever you like! Then I will say where it is.': 'Sit {a} waar jy wil! Dan sê ek waar dit is.',
+    '{s} Is that right?': '{s} Is dit reg?',
+    'Look closely. Where is {a}?': 'Kyk mooi. Waar is {a}?',
+    'Here are two stars. Put each picture with the star in the same place!': 'Hier is twee sterre. Sit elke prent by die ster wat op dieselfde plek is!',
+    'Take one picture at a time. Which star is in the same place?': 'Vat een prent op \'n slag. Watter ster is op dieselfde plek?',
+    'We do this one together!': 'Hierdie een doen ons saam!',
+    'We have practised well today. The key will wait here for you. Come, let us find something else!': 'Ons het vandag goed geoefen. Die sleutel wag hier vir jou. Kom, ons vind iets anders!',
+    'We are practising {name}. Many ideas need several days.': 'Ons oefen {name}. Baie idees het ’n paar dae nodig.',
     'Yes!': 'Ja!',
     'Well done!': 'Mooi so!',
     'Exactly!': 'Presies!',
@@ -2872,6 +2999,48 @@ låda|boks|bokse|die boks||B|1|`,
     'Not built yet in this language.': 'Nog nie in hierdie taal gebou nie.',
     'Remembered after {days} days': 'Onthou ná {days} dae',
     'Used in another subject': 'In \'n ander vak gebruik',
+    'Here are some stairs. {m} wants to climb up.': 'Hier is \'n trap. {m} wil boontoe klim.',
+    'One {w}, one step. Now we count!': 'Een {w}, een trappie. Nou tel ons!',
+    '{m} got to {n}. So there are {all}!': '{m} het tot by {n} gekom. Daar is dus {all}!',
+    'Oops, we forgot one {w}! Its step does not shine.': 'Oeps, ons het een {w} vergeet! Daardie trappie skyn nie.',
+    '{m} cannot go on. So we count {one} too.': '{m} kan nie verder nie. Dan tel ons {one} ook.',
+    'And if we count one {w} twice?': 'En as ons een {w} twee keer tel?',
+    'Oops, one step too many! There is no {w} there.': 'Oeps, een trappie te veel! Daar is geen {w} nie.',
+    'One step for every {w}. Now it is right: {all}!': 'Een trappie vir elke {w}. Nou is dit reg: {all}!',
+    'Here comes a train with ten carriages.': 'Hier kom \'n trein met tien waens.',
+    'Into the tunnel! One carriage is inside, and nine are outside.': 'In by die tonnel! Een wa is binne, en nege is buite.',
+    'One more goes in. {a} inside and {b} outside.': 'Nog een ry in. {a} binne en {b} buite.',
+    'And one more. {a} inside and {b} outside. Still ten!': 'En nog een. {a} binne en {b} buite. Nog steeds tien!',
+    'It becomes a staircase! One more inside, one fewer outside.': 'Dit word \'n trap! Een meer binne, een minder buite.',
+    'Now you see {b} carriages outside. How many are in the tunnel?': 'Nou sien jy {b} waens buite. Hoeveel is in die tonnel?',
+    'Is it {x}? No, {x} and {b} make only {s}.': 'Is dit {x}? Nee, {x} en {b} maak net {s}.',
+    '{a}! {a} and {b} make ten. Out comes the whole train!': '{a}! {a} en {b} maak tien. Daar kom die hele trein uit!',
+    '{a} has a hat. The hat is on its head.': '{a} het \'n hoed. Die hoed is op sy kop.',
+    'And here? {b} is on {h}.': 'En hier? {b} is op {h}.',
+    '{b} is on {h}. On means on top!': '{b} is op {h}. Op beteken bo-op!',
+    'Look here, under {p}! Who is coming?': 'Kyk hier, onder {p}! Wie kom daar?',
+    '{m} runs there. Now it is under {p}!': '{m} hardloop soontoe. Nou is hy onder {p}!',
+    'And {f} is under {b}.': 'En {f} is onder {b}.',
+    'Is {k} under the chair? No, it is next to it.': 'Is {k} onder die stoel? Nee, hy is langs die stoel.',
+    'Now it creeps in. Now {k} is under the chair!': 'Nou kruip hy in. Nou is {k} onder die stoel!',
+    'You have {a} already. Only one is missing.': 'Jy het reeds {a}. Daar kort net een.',
+    'You have {a} already. How many more to make {n}?': 'Jy het reeds {a}. Hoeveel meer het jy nodig om {n} te maak?',
+    'Put {a} under {b}!': 'Sit {a} onder {b}!',
+    'Put {a} next to {b}!': 'Sit {a} langs {b}!',
+    'Put {a} in {b}!': 'Sit {a} in {b}!',
+    'Listen once more: {s}': 'Luister nog een keer: {s}',
+    'Listen and choose!': 'Luister en kies!',
+    'Now we go together. I will show the way!': 'Nou gaan ons saam. Ek wys die pad!',
+    'Now you lead the way. Tap where you want to go!': 'Nou kies jy die pad. Tik waar jy wil gaan!',
+    'Follow Lysa without steering': 'Volg Lysa sonder om te stuur',
+    'The Machine Isles': 'Die Masjien-eilande',
+    'Point and click': 'Wys en klik',
+    'Drag and drop': 'Sleep en los',
+    'Scroll to see more': 'Rol om meer te sien',
+    'Find the letters on the keyboard': 'Vind die letters op die sleutelbord',
+    'Write and mend a word': 'Skryf en maak ’n woord reg',
+    'Save it and find it again': 'Stoor dit en vind dit weer',
+    'Safe on the net: when to ask': 'Veilig op die net: wanneer om te vra',
   },
 });
 
@@ -2928,9 +3097,11 @@ låda|boks|bokse|die boks||B|1|`,
   G.add = (p, d, R) => { const s = Math.max(p.min || 2, upto(3, p.max, d, R)), a = R.int(Math.max(1, s - 10), Math.min(10, s - 1)), b = s - a, it = thing(R);
     const show = p.see ? { t: 'groups', g: [a, b], op: '+', item: it, tap: true } : eq(a, '+', b, '=', '?');
     return numPick(p.see ? t('{things} and {b} more. How many?', { things: KV.cnt(a, it), b }) : t('What is {a} plus {b}?', { a, b }), show, s, 1, p.max, d, R, { must: [Math.max(a, b), s - 1], why: { [a]: p.why, [b]: p.why }, hint: t('Start at {x} and count on {x2}.', { x: Math.max(a, b), x2: Math.min(a, b) }), help: { t: 'groups', g: [a, b], op: '+', item: 'dot' }, after: t('{a} plus {b} is {s}.', { a, b, s }) }); };
+  // Typical wrong answers and the idea they point at. The right answer never points anywhere.
+  const slip = (r, why, ...l) => Object.fromEntries(l.filter(x => x !== r).map(x => [x, why]));
   G.sub = (p, d, R) => { const a = upto(Math.max(3, (p.min || 2)), p.max, d, R), b = R.int(1, Math.min(a - 1, 9)), r = a - b, it = thing(R);
     const show = p.see ? dots(a, it, 'line', { cross: b, tap: true }) : eq(a, '−', b, '=', '?');
-    return numPick(p.see ? t('There were {a}. {b} went away. How many are left?', { a, b }) : t('What is {a} minus {b}?', { a, b }), show, r, 0, p.max, d, R, { must: [b, r + 1], hint: t('Start at {a} and step back {b}.', { a, b }), help: dots(a, 'dot', 'ten', { cross: b }), after: t('{a} minus {b} is {r}.', { a, b, r }) }); };
+    return numPick(p.see ? t('There were {a}. {b} went away. How many are left?', { a, b }) : t('What is {a} minus {b}?', { a, b }), show, r, 0, p.max, d, R, { must: [b, r + 1], why: slip(r, p.why, b, r + 1), hint: t('Start at {a} and step back {b}.', { a, b }), help: dots(a, 'dot', 'ten', { cross: b }), after: t('{a} minus {b} is {r}.', { a, b, r }) }); };
   // One off, but never beyond the numbers this island knows.
   const wrongBy = (r, R, max) => r >= max ? r - 1 : Math.max(0, r + R.pick([-1, 1])) || r + 1;
   // Evaluate: a forest friend claims something. Is it true?
@@ -2952,11 +3123,11 @@ låda|boks|bokse|die boks||B|1|`,
   // ---- groups, multiplying, sharing -------------------------------------------------------------
   G.groups = (p, d, R) => { const a = R.pick(p.tables), b = R.int(2, d > .5 ? 5 : 3), it = thing(R), r = a * b;
     return numPick(p.see ? t('{b} bags with {a} in each. How many altogether?', { b, a }) : t('What is {b} times {a}?', { b, a }), p.see ? { t: 'groups', g: Array(b).fill(a), item: it, bag: true, tap: true } : eq(b, '×', a, '=', '?'), r, 1, 5 * Math.max(...p.tables), d, R,
-      { must: [a + b, r - a, r + a], why: { [a + b]: p.why }, hint: t('Jump by {a}: {x}.', { a, x: [...Array(b)].map((_, i) => a * (i + 1)).join(', ') }), help: { t: 'groups', g: Array(b).fill(a), item: 'dot', bag: true }, after: t('{b} times {a} is {r}.', { b, a, r }) }); };
+      { must: [a + b, r - a, r + a], why: slip(r, p.why, a + b), hint: t('Jump by {a}: {x}.', { a, x: [...Array(b)].map((_, i) => a * (i + 1)).join(', ') }), help: { t: 'groups', g: Array(b).fill(a), item: 'dot', bag: true }, after: t('{b} times {a} is {r}.', { b, a, r }) }); };
   G.sameadd = (p, d, R) => { const a = R.pick(p.tables), b = R.int(a === 2 ? 3 : 2, 4); return pick(t('Which makes just as many?'), eq(b, '×', a), eq(...Array(b).fill(a).flatMap((x, i) => i ? ['+', x] : [x])), [eq(b, '+', a), eq(...Array(b + 1).fill(a).flatMap((x, i) => i ? ['+', x] : [x]))], R, { hint: t('{b} lots of {a}.', { b, a }) }); };
   G.share = (p, d, R) => { const k = d > .5 ? R.int(2, 3) : 2, e = R.int(1, Math.max(2, Math.floor(p.max / k))), it = thing(R), n = k * e;
     return { type: 'give', share: true, say: t('Share out {things} so everyone gets the same. Nothing may be left over.', { things: KV.cnt(n, it) }), item: it, pool: n, baskets: Array(k).fill(0).map(() => ({ want: e })), guess: .1, hint: t('Give one to each, then one more each.'), after: t('{n} shared by {k} is {e}.', { n, k, e }) }; };
-  G.div = (p, d, R) => { const b = R.pick(p.by || [2]), r = R.int(1, d > .5 ? 5 : 4), a = b * r; return numPick(t('What is {a} divided by {b}?', { a, b }), eq(a, '÷', b, '=', '?'), r, 1, 10, d, R, { must: [b, a - b], hint: t('Split {a} into {b} equal piles.', { a, b }), help: { t: 'groups', g: Array(b).fill(r), item: 'dot', bag: true }, after: t('{a} divided by {b} is {r}.', { a, b, r }) }); };
+  G.div = (p, d, R) => { const b = R.pick(p.by || [2]), r = R.int(1, d > .5 ? 5 : 4), a = b * r; return numPick(t('What is {a} divided by {b}?', { a, b }), eq(a, '÷', b, '=', '?'), r, 1, 10, d, R, { must: [b, a - b], why: slip(r, p.why, b, a - b), hint: t('Split {a} into {b} equal piles.', { a, b }), help: { t: 'groups', g: Array(b).fill(r), item: 'dot', bag: true }, after: t('{a} divided by {b} is {r}.', { a, b, r }) }); };
   G.fair = (p, d, R) => { const truth = R.f() < .5, k = R.int(2, 3), e = R.int(2, 4), g = Array(k).fill(e); if (!truth) g[R.int(0, k - 1)] += R.pick([-1, 1]); return yes(t('Is this shared fairly?'), { t: 'groups', g, item: thing(R), bag: true, tap: true }, truth, R, { hint: t('Count each bag.') }); };
 
   // ---- shape, pattern, order, code ----------------------------------------------------------------
@@ -2968,7 +3139,7 @@ låda|boks|bokse|die boks||B|1|`,
   G.shapename = (p, d, R) => { const set = d > .4 ? sk : ['circle', 'square', 'triangle', 'star'], k = R.sample(set, d > .3 ? 4 : 3), c = R.pick(ck); if (k[0] === 'rect') k.splice(1, 9, ...R.sample(set.filter(x => x !== 'rect' && x !== 'square'), k.length - 1)); /* a square is a rectangle too */ return pick(t(SH[k[0]]), { t: 'ear' }, shape(k[0], c, { r: d > .5 ? R.int(-25, 25) : 0 }), k.slice(1).map(x => shape(x, d > .5 ? c : R.pick(ck))), R, { hint: { circle: t('A circle is perfectly round.'), square: t('A square has four equal sides.'), triangle: t('A triangle has three corners.'), rect: t('A rectangle has two long and two short sides.'), star: t('A star has points.'), heart: t('A heart has two bumps.') }[k[0]] }); };
   // The same shape after a turn, a resize or a new colour.
   G.turned = (p, d, R) => { const [k, ...o] = R.sample(['square', 'triangle', 'rect', 'star', 'heart', 'circle'], d > .5 ? 4 : 3), cs = R.shuffle(ck), r = () => R.pick([-35, -20, 20, 35]); return pick(t('Find the same shape. It may have turned or changed colour!'), shape(k, cs[0]), shape(k, cs[1], { r: r() }), o.map((x, i) => shape(x, cs[(i + (d > .4 ? 0 : 2)) % 4], { r: r() })), R, { hint: t('Look at the edges, not the colour.') }); };
-  G.odd = (p, d, R) => { if (p.words) { const [a, b] = R.sample(['mat', 'fordon', 'kropp', 'kläder', 'djur'], 2), x = R.sample(KV.tag(a).filter(w => !w.tags.includes(b)), 3), y = R.pick(KV.tag(b).filter(w => !w.tags.includes(a)));
+  G.odd = (p, d, R) => { if (p.words) { const [a, b] = R.sample(['mat', 'fordon', 'kropp', 'kläder', 'djur'], 2), food = a === 'mat' || b === 'mat', own = (q, no) => KV.tag(q).filter(w => !w.tags.includes(no) && !(food && w.id === 'fisk')) /* a fish is food too */, x = R.sample(own(a, b), 3), y = R.pick(own(b, a));
       return pick(t('Which one does not belong?'), null, pic(y.id), x.map(w => pic(w.id)), R, { hint: t('Three of them are the same kind of thing.') }); }
     const [k1, k2] = R.sample(sk, 2), [c1, c2] = R.sample(ck, 2), byC = R.f() < .5; return pick(t('Which one is different?'), null, byC ? shape(k1, c2) : shape(k2, c1), Array(3).fill(0).map(() => shape(k1, c1)), R, { hint: t('Look closely at shape and colour.') }); };
   G.sortshape = (p, d, R) => { const by = p.by || 'colour', [c1, c2] = R.sample(ck, 2), [k1, k2] = R.sample(sk, 2), items = [...Array(6)].map((_, i) => ({ v: shape(by === 'colour' ? R.pick(sk) : (i % 2 ? k2 : k1), by === 'colour' ? (i % 2 ? c2 : c1) : R.pick(ck)), bin: i % 2 }));
@@ -2984,7 +3155,7 @@ låda|boks|bokse|die boks||B|1|`,
   const relOf = (r, a, b) => cap(t({ on: '{a} is on {b}.', under: '{a} is under {b}.', beside: '{a} is next to {b}.', in: '{a} is in {b}.' }[r], { a: KV.def(a), b: KV.def(b) }));
   G.where = (p, d, R) => { const a = R.pick(['katt', 'mus', 'hund', 'groda', 'boll', 'uggla']), box = R.f() < .5, b = box ? 'låda' : 'stol', rs = box ? ['on', 'in', 'beside'] : ['on', 'under', 'beside'], r = R.pick(rs), s = relOf(r, a, b);
     if (p.read) return pick(t('Read the sentence. Which picture fits?'), { t: 'word', s }, { t: 'scene', r, a, b }, rs.filter(x => x !== r).slice(0, 2).map(x => ({ t: 'scene', r: x, a, b })), R, { hint: s, after: s });
-    return pick(t('Find the picture. {s}', { s }), { t: 'ear' }, { t: 'scene', r, a, b }, rs.filter(x => x !== r).map(x => ({ t: 'scene', r: x, a, b })), R, { hint: s, hide: true }); };
+    return pick(t('Find the picture. {s}', { s }), { t: 'ear' }, { t: 'scene', r, a, b }, rs.filter(x => x !== r).map(x => ({ t: 'scene', r: x, a, b })), R, { hint: s }); };
 
   // Algorithmic thinking: plan a route. "fix" starts from a plan with one wrong step.
   G.path = (p, d, R) => { const w = p.w || 4, h = p.h || 3, want = Math.round(p.min + (p.max - p.min) * d), D = [[1, 0], [0, 1], [-1, 0], [0, -1]];
@@ -3001,7 +3172,7 @@ låda|boks|bokse|die boks||B|1|`,
   // These work for any alphabetic language: words, sounds and rhymes come from the locale's lexicon.
   const letters = p => [...p.letters], starts = L => KV.words(w => w.s === L), written = L => starts(L).filter(w => up(w.sg[0]) === L), up = s => s.toLocaleUpperCase(KV.lang), say2 = (s, f) => [{ s: t('Find:') + ' ' }, { s, lang: f }];
   G.hear = (p, d, R) => { const all = p.tag ? KV.tag(...p.tag.split(' ')) : KV.words(), w = R.pick(all), ws = [w, ...R.sample(all.filter(x => KV.unlike(w.id)(x.id)), d > .4 ? 3 : 2)], f = p.foreign, name = f ? KV.lex(w.id, f).sg : w.sg;
-    return pick(f ? say2(name, f) : t('Find {thing}.', { thing: w.def }), { t: 'ear' }, pic(w.id), ws.slice(1).map(x => pic(x.id)), R, { hide: !f, hint: [{ s: name, lang: f }], after: [{ s: cap(name) + '!', lang: f }] }); };
+    return pick(f ? say2(name, f) : t('Find {thing}.', { thing: w.def }), { t: 'ear' }, pic(w.id), ws.slice(1).map(x => pic(x.id)), R, { hint: [{ s: name, lang: f }], after: [{ s: cap(name) + '!', lang: f }] }); };
   G.hearnum = (p, d, R) => { const n = R.int(1, p.max), f = p.foreign; return pick(say2(String(n), f), { t: 'ear' }, txt(n), near(n, 1, p.max, d < .4 ? 2 : 3, R).map(txt), R, { quiet: true, hint: [{ s: [...Array(n)].map((_, i) => i + 1).join(', '), lang: f }], help: dots(n, 'dot', 'ten') }); };
   G.hearcolour = (p, d, R) => { const c = R.sample(ck, d > .4 ? 4 : 3), k = R.pick(sk), f = p.foreign, s = t(CO[c[0]], null, f); return pick([{ s, lang: f }], { t: 'ear' }, shape(k, c[0]), c.slice(1).map(x => shape(k, x)), R, { hint: [{ s, lang: f }] }); };
   G.sayit = (p, d, R) => { const all = KV.tag(...p.tag.split(' ')), w = R.pick(all), truth = R.f() < .5, x = truth ? w : R.pick(all.filter(q => KV.unlike(w.id)(q.id))), f = p.foreign, s = KV.lex(x.id, f).sg;
@@ -3021,7 +3192,7 @@ låda|boks|bokse|die boks||B|1|`,
   const readable = p => KV.words(w => w.sg.length >= p.min && w.sg.length <= p.max && /^\p{L}+$/u.test(w.sg) && (!p.letters || [...up(w.sg)].every(c => p.letters.includes(c))));
   const others = (w, all, near, R) => { const o = R.shuffle(all.filter(x => x !== w && x.sg !== w.sg)); return (near ? o.sort((a, b) => (b.sg[0] === w.sg[0]) - (a.sg[0] === w.sg[0])) : o).slice(0, 2); };
   const decoys = (s, n, R, p) => R.sample([...KV.L[KV.lang].tiles].filter(c => !s.includes(c) && (!p.letters || p.letters.includes(c))), n);
-  G.readpic = (p, d, R) => { const all = readable(p), w = R.pick(all); return pick(t('Read the word. Which picture is it?'), { t: 'word', s: up(w.sg) }, pic(w.id), others(w, all, d > .5, R).map(x => pic(x.id)), R, { hint: t('The first letter is {L}. Sound out one letter at a time.', { L: up(w.sg[0]) }), after: cap(w.sg) + '!' }); };
+  G.readpic = (p, d, R) => { const all = readable(p), w = R.pick(all); return pick(t('Read the word. Which picture is it?'), { t: 'word', s: up(w.sg) }, pic(w.id), others(w, all, d > .5, R).map(x => pic(x.id)), R, { hint: t('The first letter is {L}. Slide on to the next sound without stopping.', { L: up(w.sg[0]) }), after: cap(w.sg) + '!' }); };
   G.picread = (p, d, R) => { const all = readable(p), w = R.pick(all); return pick(t('Which word goes with the picture?'), pic(w.id), { t: 'word', s: p.caps ? up(w.sg) : w.sg }, others(w, all, d > .4, R).map(x => ({ t: 'word', s: p.caps ? up(x.sg) : x.sg })), R, { quiet: true, hint: t('{word}. Which letter does it start with?', { word: cap(w.sg) }), after: cap(w.sg) + '!' }); };
   G.spell = (p, d, R) => { const w = R.pick(readable(p)), s = [...up(w.sg)]; return { type: 'build', say: t('Build the word {word}.', { word: w.sg }), show: pic(w.id), slots: s.map(txt), tiles: R.shuffle([...s, ...(d > .3 ? decoys(s, 2, R, p) : [])].map(txt)), guess: .04, hint: t('It starts with {L}.', { L: s[0] }), help: { t: 'word', s: s.join('') }, after: cap(w.sg) + '!' }; };
   G.misspell = (p, d, R) => { const w = R.pick(readable(p)), truth = R.f() < .5, s = [...up(w.sg)]; if (!truth) s[R.int(0, s.length - 1)] = decoys(s, 1, R, p)[0]; return yes(t('I wrote {word}. Did I get it right?', { word: w.sg }), row(pic(w.id), { t: 'word', s: s.join('') }), truth, R, { hint: t('Sound out one letter at a time.'), after: t('This is how it is spelled: {letters}.', { letters: [...up(w.sg)].join(', ') }) }); };
@@ -3050,12 +3221,19 @@ låda|boks|bokse|die boks||B|1|`,
   G.group = (p, d, R) => { const k = p.k || 3; return { type: 'sort', say: t(p.say), bins: p.bins.map(vis), items: R.shuffle([0, 1].flatMap(b => R.sample(p.sets[b], k).map(x => ({ v: vis(x), bin: b })))), guess: .1, after: p.after && t(p.after) }; };
   G.sequence = (p, d, R) => { const s = R.pick(p.seqs); return { type: 'build', say: t(p.say), slots: s.map(vis), tiles: R.shuffle(s.map(vis)), guess: 1 / [1, 1, 2, 6, 24][Math.min(4, s.length)], hint: t(p.hint) }; };
 
+  // One kind of exercise: what the learner does, and with what. Bigger numbers or other animals do not make another kind.
+  KV.kindOf = s => [s.g, s.typed && 'type', s.see === true && 'see', s.read && 'read', s.judge && 'judge', s.kind, s.op && s.op !== 'n' && s.op, typeof s.by === 'string' && s.by, s.mid && 'mid', s.fix && 'fix', s.words && 'words', s.from, s.sym && 'sym'].filter(Boolean).join(':');
+  // What a puzzle is about, as a short name: another animal or another order of the cards does not make it another puzzle.
+  KV.sig = k => { const bare = v => Array.isArray(v) ? v.map(bare) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([q]) => q !== 'item' && q !== 'tap' && (q !== 'r' || v.t === 'scene')).map(([q, x]) => [q, bare(x)])) : v, j = v => JSON.stringify(bare(v ?? null)), all = l => l.map(j).sort().join();
+    const s = k.type + (k.show?.t === 'ear' ? '' : j(k.show)) + (k.opts ? j(k.opts.find(o => o.ok).v) + (k.opts.length < 3 ? j(k.say) : '') : k.type === 'spot' ? k.on + k.want + k.who : k.want !== undefined ? k.want : k.baskets ? j(k.baskets) : k.glyph || (k.n !== undefined ? k.n : k.free ? j(k.say) + all(k.tiles) : k.slots ? j(k.slots) : k.items ? all(k.items.map(x => x.v)) : k.pairs ? all(k.pairs.map(p => all(p.map(x => x.v)))) : k.best ? j([k.start, k.goal, k.walls]) : ''));
+    let h = 5381; for (let i = 0; i < s.length; i++) h = h * 33 + s.charCodeAt(i) >>> 0; return h.toString(36); };
+
   // One door into all puzzles. `typed: true` on any number puzzle swaps the choices for a number pad.
-  const HANDS = new Set('give build sort path trace line clap type pairs'.split(' '));
+  const HANDS = new Set('give build sort path trace line clap type pairs spot'.split(' '));
   // `tools` are the ways of answering this learner has earned; with them, number choices sometimes become typing.
   KV.puzzle = (step, d, R, tools = []) => { const k = G[step.g](step, d, R), num = o => o.v.t === 'text' && /^\d+$/.test(o.v.s), want = k.type === 'pick' && k.opts.find(o => o.ok).v.s;
     const extra = !step.typed && !step.foreign && step.b > 1 && d > .5 && want && k.opts.every(num) && tools.includes('pad') && R.f() < .5;
-    if ((step.typed || extra) && k.type === 'pick') { k.type = 'type'; k.want = k.opts.find(o => o.ok).v.s; k.why = null; delete k.opts; k.guess = .04; k.pad = step.pad || 9; }
+    if ((step.typed || extra) && k.type === 'pick') { k.type = 'type'; k.want = k.opts.find(o => o.ok).v.s; delete k.opts; k.guess = .04; k.pad = step.pad || 9; }
     return k; };
   // Ways of answering are keys too. Listening, tapping, sorting, drumming and tracing are there from the start; the rest
   // is earned. An island may use the tool it teaches. The engine never offers a step whose tool is still locked.
@@ -3069,6 +3247,63 @@ låda|boks|bokse|die boks||B|1|`,
   // Does this step ask the learner to make or do something, rather than recognise it?
   const MAKES = new Set('give match ordernum fillup makesplit share sortshape patternbuild patternmake sizeorder path syllsort lettersort spell anyword story trace place clapword clapnum pairs group sequence'.split(' '));
   KV.makes = step => !!step.typed || MAKES.has(step.g) || !!G[step.g]?.makes; KV.isHands = k => HANDS.has(k.type);
+})();
+
+</script><script>
+// Smaller steps for whoever gets stuck: the puzzles that islands list under `more` (docs/DEPTH.md), and two that log.where uses on its usual road.
+'use strict';
+(() => {
+  const t = KV.t, cap = KV.cap, G = KV.puzzleType, txt = s => ({ t: 'text', s: String(s) }), pic = id => ({ t: 'pic', id }), word = s => ({ t: 'word', s }), eq = (...p) => ({ t: 'eq', p: p.map(String) }), row = (...items) => ({ t: 'row', items });
+  const dots = (n, item, arr = 'line', o) => ({ t: 'dots', n, item, arr, ...o }), low = s => s.toLocaleLowerCase(KV.lang), up = s => s.toLocaleUpperCase(KV.lang), make = { makes: true };
+  const upto = (lo, hi, d, R) => R.int(lo, Math.max(lo, Math.round(lo + (hi - lo) * Math.min(1, .45 + d * .6))));
+  const near = (n, lo, hi, k, R) => { const l = []; for (let i = lo; i <= hi; i++) if (i !== n) l.push([Math.abs(i - n) + R.f(), i]); return l.sort((a, b) => a[0] - b[0]).slice(0, k).map(x => x[1]); };
+  const pick = (say, show, right, wrong, R, o) => { const opts = R.shuffle([{ v: right, ok: true }, ...wrong.map(v => ({ v }))]); return { type: 'pick', say, show, opts, guess: 1 / opts.length, ...o }; };
+  const yes = (say, show, truth, R, o) => ({ type: 'pick', say, show, guess: .5, opts: [{ v: { t: 'yes' }, ok: truth, say: t('Right') }, { v: { t: 'no' }, ok: !truth, say: t('Wrong') }], ...o });
+
+  const RUN = ['groda', 'anka', 'katt', 'hund', 'mus', 'kanin']; // who can run about
+
+  // ---- counting ------------------------------------------------------------------------------
+  // As many, in other clothes. The groups lie close or far apart, so that the room they take says nothing.
+  G('sameas', (p, d, R) => { const n = upto(p.min || 2, p.max, d, R), [a, b] = R.sample(KV.COUNT, 2), lie = R.shuffle(['ring', 'spread', 'scatter']); return pick(t('Find the group with just as many.'), dots(n, a, 'line', { tap: true }), dots(n, b, lie[0]), near(n, 1, p.max, 2, R).map((x, i) => dots(x, b, lie[i + 1])), R, { hint: t('Count here first. Then count the groups.'), after: String(n) }); });
+  G('still', (p, d, R) => { const n = upto(p.min || 2, p.max, d, R), it = R.pick(RUN), truth = R.f() < .5, m = truth ? n : n >= p.max ? n - 1 : n + R.pick([-1, 1]); return yes(t('There were {n}. Then they ran about. Perhaps one more came, or one went home. Are there still {n}?', { n }), dots(m, it, R.pick(['ring', 'spread']), { tap: true }), truth, R, { hint: t('Touch each one and count.'), after: String(m) }); });
+
+  // ---- numbers that belong together ------------------------------------------------------------
+  G('empty', (p, d, R) => { const a = R.int(1, 9), r = 10 - a; return pick(t('The box has room for ten. How many places are empty?'), dots(a, 'dot', 'ten'), txt(r), near(r, 1, 9, 2, R).map(txt), R, { hint: t('Count the empty places.'), after: t('{a} plus {b} is {s}.', { a, b: r, s: 10 }) }); });
+  G('rest', (p, d, R) => { const n = p.n || R.int(p.min, p.max), a = R.int(Math.max(1, n - 6), n - 1); return { type: 'clap', n: n - a, show: dots(a, 'dot', 'ten', { room: n }), say: t('You see {a}. Drum the rest, so that it makes {n}.', { a, n }), guess: .12, hint: a + 1 === n ? t('You have {a} already. Only one is missing.', { a }) : t('You have {a} already. Say {b} on the first beat. Stop at {n}.', { a, b: a + 1, n }), after: t('{a} plus {b} is {s}.', { a, b: n - a, s: n }) }; }, make);
+  G('friends', (p, d, R) => { const n = p.n || R.pick([7, 8, 9]), v = x => ({ v: p.sym ? txt(x) : dots(x, 'dot', 'ten', { room: n }) }), all = []; for (let a = 1; a < n - a; a++) all.push(a); return { type: 'pairs', guess: .12, say: t('Find the friends that make {n} together.', { n }), pairs: R.sample(all, 3).map(a => [v(a), v(n - a)]), hint: t('Take one card. How many more to make {n}?', { n }) }; }, make);
+  G('gapsum', (p, d, R) => { const n = p.n || R.int(p.min, p.max), a = R.int(1, n - 1), r = n - a; return pick(t('{a} plus something is {n}. What is hiding?', { a, n }), eq(a, '+', '?', '=', n), txt(r), near(r, 1, n, 2, R).map(txt), R, { hint: t('You have {a} already. How many more to make {n}?', { a, n }), after: t('{a} plus {b} is {s}.', { a, b: r, s: n }) }); });
+
+  // ---- first sounds: only heard, no letters ------------------------------------------------------
+  // `plain`: one consonant and then a vowel, so that nothing hides the first sound.
+  const starts = (L, plain) => KV.words(w => w.s === L && (!plain || /^[^aeiouyåäö][aeiouyåäö]/i.test(w.sg))), able = (p, k) => [...p.letters].filter(L => starts(L, p.plain).length >= k), two = (a, b) => t('Listen to the start: {a}, {b}.', { a, b });
+  G('samestart', (p, d, R) => { const [L, M] = R.sample(able(p, 2), 2), truth = R.f() < .5, [a, b] = R.sample(starts(L, p.plain), 2), x = truth ? b : R.pick(starts(M, p.plain)); return yes(t('{a} … {b}. Do they start the same?', { a: cap(a.sg), b: x.sg }), row(pic(a.id), pic(x.id)), truth, R, { hint: two(a.sg, x.sg), after: truth ? t('{a} and {b} start the same!', { a: cap(a.sg), b: x.sg }) : t('{a} and {b} do not start the same.', { a: cap(a.sg), b: x.sg }) }); });
+  G('soundsort', (p, d, R) => { const bins = R.sample(able(p, 4), 2).map(L => R.sample(starts(L, p.plain), 4)); return { type: 'sort', say: t('Who starts like {a}, and who starts like {b}? Listen and sort.', { a: bins[0][0].sg, b: bins[1][0].sg }), bins: bins.map(l => pic(l[0].id)), items: R.shuffle(bins.flatMap((l, bin) => l.slice(1).map(w => ({ v: pic(w.id), bin, say: w.sg })))), guess: .1, hint: two(bins[0][0].sg, bins[1][0].sg) }; }, make);
+  G('oddstart', (p, d, R) => { const L = R.pick(able(p, 3)), M = R.pick([...p.letters].filter(x => x !== L && starts(x, p.plain).length)), good = R.sample(starts(L, p.plain), d > .4 ? 3 : 2); const q = pick(t('Which one does not start like the others?'), null, pic(R.pick(starts(M, p.plain)).id), good.map(w => pic(w.id)), R, { names: true, after: t('{a} and {b} start the same!', { a: cap(good[0].sg), b: good[1].sg }) }); q.hint = t('Say them slowly: {list}. What does your mouth do first?', { list: q.opts.map(o => KV.sg(o.v.id)).join(', ') }); return q; });
+  G('soundbag', (p, d, R) => { const L = R.pick(able(p, 4)), [head, ...good] = R.sample(starts(L, p.plain), 4), all = R.shuffle([...good, ...R.sample(KV.words(w => w.s && w.s !== L), 2)]); return { type: 'build', free: true, once: true, names: true, say: t('Pack the bag! Everything must start like {a}.', { a: head.sg }), show: pic(head.id), slots: Array(3).fill(null), tiles: all.map(w => pic(w.id)), guess: .1, check: s => s.every(i => all[i].s === L), hint: t('Say it slowly: {word}. What does your mouth do first?', { word: head.sg }), after: s => cap(s.map(i => all[i].sg).join(', ')) + '!' }; }, make);
+
+  // ---- joining sounds. The word families stand in the locale: words that differ in one letter -----------------
+  const fam = () => KV.L[KV.lang].wordplay?.families || [], real = () => new Set([...fam().flat(), ...KV.L[KV.lang].wordplay?.words || []]), byVowel = f => f.every(w => w[0] === f[0][0]), pics = p => KV.words(w => w.sg.length >= p.min && w.sg.length <= p.max && [...up(w.sg)].every(c => p.letters.includes(c)));
+  G('saysit', (p, d, R) => { let right, wrong; if (p.from === 'word') { const vowel = R.f() < .6; [right, ...wrong] = R.sample(R.pick(fam().filter(f => f.length > 2 && byVowel(f) === vowel)), 3); }
+    else { const C = [...'SLMRNF'], V = [...'OAIEU'], c = R.pick(C), v = R.pick(V), c2 = R.pick(C.filter(x => x !== c)), v2 = R.pick(V.filter(x => x !== v)); right = c + v; wrong = [c2 + v, c + v2]; } // neither letter is enough on its own: the sounds have to be joined
+    return pick(t('Which one says {word}?', { word: low(right) }), { t: 'ear' }, word(right), wrong.map(word), R, { hide: true, hint: /^[BDGKPT]/.test(right) /* over at once: nothing to hold on to */ ? t('Say it slowly and listen: {word}.', { word: low(right) }) : t('Hold on to the first sound until the next one comes: {word}.', { word: low(right) }), after: cap(low(right)) + '!' }); });
+  G('gapletter', (p, d, R) => { const w = R.pick(pics(p)), s = [...up(w.sg)], h = R.int(0, s.length - 1), other = new Set([...real(), ...KV.words(() => true).map(x => up(x.sg))]), o = R.sample([...p.letters].filter(c => c !== s[h] && !other.has(s.map((q, i) => i === h ? c : q).join(''))), 2);
+    return pick(t('{word}. Which letter is missing?', { word: cap(w.sg) }), row(pic(w.id), ...s.map((c, i) => i === h ? { t: 'gap' } : txt(c))), txt(s[h]), o.map(txt), R, { hint: t('Say it slowly and listen: {word}.', { word: w.sg }), after: cap(w.sg) + '!' }); });
+  // The first word lies there already: one letter is taken away and another one put in its place.
+  G('swap', (p, d, R) => { const f = R.pick(fam()), a = R.pick(f), b = R.pick(f.filter(x => x !== a)), i = [...a].findIndex((c, j) => c !== b[j]), o = R.sample([...p.letters].filter(c => !b.includes(c) && c !== a[i]), d > .4 ? 2 : 1), tiles = R.shuffle([...b, a[i], ...o]), used = new Set(), start = [...a].map(c => { const j = tiles.findIndex((x, j) => x === c && !used.has(j)); used.add(j); return j; }); return { type: 'build', start, say: t('This says {a}. Change one letter so that it says {b}!', { a: low(a), b: low(b) }), show: word(a), slots: [...b].map(txt), tiles: tiles.map(txt), guess: .1, hint: t('Listen: {a}, {b}. Which sound is new?', { a: low(a), b: low(b) }), after: cap(low(b)) + '!' }; }, { makes: true, tool: 'letters' });
+  G('wordpairs', (p, d, R) => ({ type: 'pairs', guess: .12, say: t('Match each word with its picture.'), pairs: R.sample(pics(p), 3).map(w => [{ v: pic(w.id) }, { v: word(up(w.sg)) }]), hint: t('Take one word. Join the sounds without stopping.') }), make);
+
+  // ---- where things are ----------------------------------------------------------------------------
+  // 'spot': one picture with places that glow, and somebody who is to be moved to one of them.
+  const WHO = ['katt', 'mus', 'hund', 'groda', 'boll', 'uggla'], AT = { 'låda': ['on', 'in', 'beside'], stol: ['on', 'under', 'beside'] }, STAR = 'stjärna';
+  const told = (r, a, b) => cap(t({ on: '{a} is on {b}.', under: '{a} is under {b}.', beside: '{a} is next to {b}.', in: '{a} is in {b}.' }[r], { a: KV.def(a), b: KV.def(b) })), scene = (r, a, b) => ({ t: 'scene', r, a, b });
+  const spot = (say, who, on, want, R, o) => ({ type: 'spot', say, who, on, places: AT[on], want, guess: 1 / 3, ...o }), any = R => { const b = R.pick(Object.keys(AT)); return [b, R.pick(AT[b])]; };
+  G('copywhere', (p, d, R) => { const [b, r] = any(R), [a, c] = R.sample(WHO, 2); return spot(t('Look at {a}. Put {c} in the same place!', { a: KV.def(a), c: KV.def(c) }), c, b, r, R, { show: scene(r, a, b), hint: told(r, a, b), after: told(r, c, b) }); }, make);
+  G('putwhere', (p, d, R) => { const [b, r] = any(R), a = R.pick(WHO), s = t({ on: 'Put {a} on {b}!', under: 'Put {a} under {b}!', beside: 'Put {a} next to {b}!', in: 'Put {a} in {b}!' }[r], { a: KV.def(a), b: KV.def(b) }); return spot(s, a, b, r, R, { hint: t('Listen once more: {s}', { s }), after: told(r, a, b) }); }, make);
+  G('hideit', (p, d, R) => { const [b] = any(R), a = R.pick(WHO); return spot(t('Put {a} wherever you like! Then I will say where it is.', { a: KV.def(a) }), a, b, null, R, { guess: .5, after: r => told(r, a, b) }); }, make);
+  G('iswhere', (p, d, R) => { const [b, r] = any(R), a = R.pick(WHO), truth = R.f() < .5, c = truth ? r : R.pick(AT[b].filter(x => x !== r)); return yes(t('{s} Is that right?', { s: told(c, a, b) }), scene(r, a, b), truth, R, { hint: t('Look closely. Where is {a}?', { a: KV.def(a) }), after: told(r, a, b) }); });
+  // Different animals, and both a chair and a box to be at. The two stars are at the same thing, so that nobody can sort by chair and box instead.
+  G('sortwhere', (p, d, R) => { const [x, y] = R.shuffle(R.pick([['on', 'under'], ['on', 'in'], ['on', 'beside'], ['under', 'beside'], ['in', 'beside']])), at = R.pick(Object.keys(AT).filter(b => AT[b].includes(x) && AT[b].includes(y))), box = r => r === 'in' ? 'låda' : r === 'under' ? 'stol' : R.pick(['låda', 'stol']), f = (r, bin) => R.sample(WHO, 3).map(a => { const b = box(r); return { v: scene(r, a, b), bin, say: told(r, a, b) }; });
+    return { type: 'sort', say: t('Here are two stars. Put each picture with the star in the same place!'), bins: [x, y].map(r => scene(r, STAR, at)), items: R.shuffle([...f(x, 0), ...f(y, 1)]), guess: .1, hint: t('Take one picture at a time. Which star is in the same place?') }; }, make);
 })();
 
 </script>
@@ -3131,7 +3366,8 @@ KV.pack({
       steps: [{ b: 1, g: 'howmany', rep: 'see', max: 3, as: 'dots' }, { b: 2, g: 'howmany', rep: 'see', max: 4, as: 'dots', arr: 'line' }, { b: 3, g: 'clapnum', rep: 'do', max: 4 }, { b: 5, g: 'judge', rep: 'hear', op: 'n', max: 4 }] },
     { id: 'num.count5', name: 'Count to 5', icon: '5', age: 3.8, needs: ['num.see3'],
       home: 'Count the stairs together. One number for each step.',
-      steps: [{ b: 1, g: 'howmany', rep: 'see', max: 5, as: 'dots' }, { b: 2, g: 'give', rep: 'do', max: 5 }, { b: 3, g: 'give', rep: 'do', max: 5, min: 3 }, { b: 5, g: 'judge', rep: 'hear', op: 'n', min: 3, max: 5 }] },
+      steps: [{ b: 1, g: 'howmany', rep: 'see', max: 5, as: 'dots' }, { b: 2, g: 'give', rep: 'do', max: 5 }, { b: 3, g: 'give', rep: 'do', max: 5, min: 3 }, { b: 5, g: 'judge', rep: 'hear', op: 'n', min: 3, max: 5 }],
+      more: [{ b: 2, g: 'match', rep: 'do', max: 4, to: 0 }, { b: 1, g: 'clapnum', rep: 'do', min: 1, max: 4, to: 0 }, { b: 2, g: 'sameas', rep: 'see', max: 5, to: 1 }, { b: 2, g: 'still', rep: 'hear', min: 3, max: 5, to: 1 }] },
     { id: 'num.digit5', name: 'Numerals 1 to 5', icon: '1·5', age: 4.2, needs: ['num.count5'],
       home: 'Hunt for numerals on houses and buses.',
       steps: [{ b: 1, g: 'findnum', rep: 'hear', max: 5 }, { b: 2, g: 'numdots', rep: 'symbol', max: 5 }, { b: 3, g: 'trace', rep: 'do', set: '12345' }, { b: 3, g: 'howmany', rep: 'see', max: 5, typed: true, pad: 5 }, { b: 4, g: 'ordernum', rep: 'symbol', max: 5, k: 4 }] },
@@ -3158,7 +3394,8 @@ KV.pack({
       steps: [{ b: 1, g: 'sub', rep: 'see', max: 5, see: true }, { b: 2, g: 'onemore', rep: 'see', max: 6, less: true }, { b: 3, g: 'sub', rep: 'symbol', max: 5, typed: true, why: 'num.onemore' }, { b: 5, g: 'judge', rep: 'hear', op: '-', max: 5 }] },
     { id: 'num.bond10', name: 'Friends of 10', icon: '7∙3', age: 6.3, needs: ['num.bond5'],
       home: 'Hold up some fingers. How many more to make 10?',
-      steps: [{ b: 1, g: 'bond', rep: 'see', n: 10 }, { b: 2, g: 'fillup', rep: 'do', n: 10 }, { b: 3, g: 'whicheq', rep: 'symbol', n: 10 }, { b: 6, g: 'makesplit', rep: 'do', n: 10 }] },
+      steps: [{ b: 1, g: 'bond', rep: 'see', n: 10 }, { b: 2, g: 'fillup', rep: 'do', n: 10 }, { b: 3, g: 'whicheq', rep: 'symbol', n: 10 }, { b: 6, g: 'makesplit', rep: 'do', n: 10 }],
+      more: [{ b: 1, g: 'empty', rep: 'see', to: 0 }, { b: 2, g: 'rest', rep: 'do', min: 6, max: 7, to: 0 }, { b: 2, g: 'friends', rep: 'do', to: 1 }, { b: 3, g: 'gapsum', rep: 'symbol', min: 6, max: 9, to: 2 }, { b: 2, g: 'rest', rep: 'do', n: 10, to: 2 }, { b: 2, g: 'friends', rep: 'do', n: 10, sym: true, to: 3 }] },
     { id: 'num.add10', master: 'number', name: 'Adding to 10', icon: '4+5', age: 6.3, needs: ['num.add5', 'num.order'],
       home: 'Roll two dice and add them.',
       steps: [{ b: 1, g: 'add', rep: 'see', min: 5, max: 10, see: true, why: 'num.count10' }, { b: 2, g: 'fillup', rep: 'do', max: 10 }, { b: 3, g: 'add', rep: 'symbol', min: 4, max: 10, typed: true, why: 'num.add5' }, { b: 4, g: 'whicheq', rep: 'symbol', max: 10 }, { b: 5, g: 'judge', rep: 'hear', op: '+', max: 10 }, { b: 6, g: 'makesplit', rep: 'do', max: 10 }] },
@@ -3213,7 +3450,8 @@ KV.pack({
       steps: [{ b: 1, g: 'clapword', rep: 'do' }, { b: 2, g: 'syll', rep: 'hear' }, { b: 3, g: 'syllsort', rep: 'do' }] },
     { id: 'sv.first', name: 'First sounds', icon: '🔊', age: 5, needs: ['sv.rhyme', 'sv.syll'],
       home: 'Find three things that start with the same sound as your name.',
-      steps: [{ b: 1, g: 'firstsound', rep: 'hear', letters: 'SMLRF' }, { b: 2, g: 'firstsound', rep: 'hear', letters: 'SMLRFBKHT' }, { b: 3, g: 'pairs', rep: 'do', kind: 'sound', letters: 'SMLRFBKHTPGDN' }] },
+      steps: [{ b: 1, g: 'firstsound', rep: 'hear', letters: 'SMLRF' }, { b: 2, g: 'firstsound', rep: 'hear', letters: 'SMLRFBKHT' }, { b: 3, g: 'pairs', rep: 'do', kind: 'sound', letters: 'SMLRFBKHTPGDN' }],
+      more: [{ b: 1, g: 'samestart', rep: 'hear', letters: 'SMLRF', plain: true, to: 0 }, { b: 2, g: 'soundsort', rep: 'do', letters: 'SMLRFB', to: 1 }, { b: 4, g: 'oddstart', rep: 'hear', letters: 'SMLRFBKH', to: 1 }, { b: 6, g: 'soundbag', rep: 'do', letters: 'SMLRFBKHTG', to: 2 }] },
     { id: 'sv.abc1', master: 'read', is: 'read.letters', name: 'Letters: S O L A M I R', icon: 'S', age: 4.6, needs: ['sv.hear'],
       home: 'Bake letters from dough, or write them in sand.',
       steps: [{ b: 1, g: 'findletter', rep: 'hear', letters: 'SOLAMIR' }, { b: 2, g: 'pairs', rep: 'symbol', kind: 'twin', letters: 'SOLAMIR' }, { b: 3, g: 'trace', rep: 'do', set: 'SOLAMIR' }] },
@@ -3228,7 +3466,8 @@ KV.pack({
       steps: [{ b: 1, g: 'casepair', rep: 'symbol', letters: 'SOKUVCXZPJÅÄÖ' }, { b: 2, g: 'casepair', rep: 'symbol', letters: 'ABDEFGHILMNRTY' }, { b: 3, g: 'pairs', rep: 'do', kind: 'case', letters: 'ABDEFGHLMNRTY' }, { b: 4, g: 'findletter', rep: 'hear', letters: 'ABDEFGHILMNRTY', low: true }] },
     { id: 'sv.blend', master: 'read', name: 'Blending sounds', icon: 'SOL', age: 5.8, needs: ['sv.abc2'],
       home: 'Say "s-o-l" slowly. Can your child guess the word?',
-      steps: [{ b: 1, g: 'readpic', rep: 'symbol', min: 2, max: 4, letters: 'SOLAMIREBTKNUHF' }, { b: 2, g: 'spell', rep: 'do', min: 2, max: 3, letters: 'SOLAMIREBTKNUHF' }, { b: 3, g: 'picread', rep: 'symbol', min: 2, max: 4, caps: true, letters: 'SOLAMIREBTKNUHF' }, { b: 5, g: 'misspell', rep: 'symbol', min: 2, max: 4, letters: 'SOLAMIREBTKNUHF' }, { b: 6, g: 'anyword', rep: 'do', letters: 'SOLAMIREBTKNUHF' }] },
+      steps: [{ b: 1, g: 'readpic', rep: 'symbol', min: 2, max: 4, letters: 'SOLAMIREBTKNUHF' }, { b: 2, g: 'spell', rep: 'do', min: 2, max: 3, letters: 'SOLAMIREBTKNUHF' }, { b: 3, g: 'picread', rep: 'symbol', min: 2, max: 4, caps: true, letters: 'SOLAMIREBTKNUHF' }, { b: 5, g: 'misspell', rep: 'symbol', min: 2, max: 4, letters: 'SOLAMIREBTKNUHF' }, { b: 6, g: 'anyword', rep: 'do', letters: 'SOLAMIREBTKNUHF' }],
+      more: [{ b: 1, g: 'saysit', rep: 'hear', letters: 'SOLAMIREBTKNUHF', to: 0 }, { b: 2, g: 'gapletter', rep: 'symbol', min: 3, max: 4, letters: 'SOLAMIREBTKNUHF', to: 1 }, { b: 2, g: 'wordpairs', rep: 'do', min: 2, max: 4, letters: 'SOLAMIREBTKNUHF', to: 2 }, { b: 3, g: 'swap', rep: 'do', letters: 'SOLAMIREBTKNUHF', to: 2 }, { b: 4, g: 'saysit', rep: 'hear', from: 'word', letters: 'SOLAMIREBTKNUHF', to: 3 }] },
     { id: 'sv.read4', master: 'read', is: 'read.words', name: 'Reading short words', icon: 'boll', age: 6.4, needs: ['sv.blend', 'sv.small'],
       home: 'Put word labels on the furniture.',
       steps: [{ b: 1, g: 'readpic', rep: 'symbol', min: 3, max: 4 }, { b: 2, g: 'picread', rep: 'symbol', min: 3, max: 5 }, { b: 3, g: 'spell', rep: 'do', min: 4, max: 4 }, { b: 5, g: 'misspell', rep: 'symbol', min: 3, max: 5 }, { b: 6, g: 'anyword', rep: 'do' }] },
@@ -3256,7 +3495,8 @@ KV.pack({
     { id: 'log.size', name: 'Small and big', icon: '▂▅█', age: 3.6, needs: ['log.same'], home: 'Line up all the shoes, smallest to biggest.',
       steps: [{ b: 2, g: 'sizeorder', rep: 'do' }, { b: 3, g: 'sizeorder', rep: 'do' }] },
     { id: 'log.where', name: 'On, under, beside', icon: '↧', age: 3.6, needs: ['log.same'], home: 'Hide a teddy and give clues: under, behind, next to.',
-      steps: [{ b: 1, g: 'where', rep: 'hear' }, { b: 2, g: 'where', rep: 'hear' }, { b: 3, g: 'where', rep: 'hear' }] },
+      steps: [{ b: 1, g: 'where', rep: 'hear' }, { b: 2, g: 'putwhere', rep: 'do' }, { b: 3, g: 'sortwhere', rep: 'see' }],
+      more: [{ b: 1, g: 'copywhere', rep: 'see', to: 0 }, { b: 2, g: 'iswhere', rep: 'hear', to: 1 }, { b: 6, g: 'hideit', rep: 'do', free: true, to: 1 }] },
     { id: 'log.pattern', master: 'logic', name: 'Patterns', icon: '●▲●', age: 4.3, needs: ['log.sort'], home: 'Thread beads: red, blue, red, blue. What next?',
       steps: [{ b: 1, g: 'pattern', rep: 'see', forms: ['AB'] }, { b: 2, g: 'patternbuild', rep: 'do' }, { b: 3, g: 'pattern', rep: 'see' }, { b: 4, g: 'pattern', rep: 'see', mid: true, see: 'pic' }, { b: 6, g: 'patternmake', rep: 'do' }] },
     { id: 'log.pattern2', name: 'Tricky patterns', icon: '●▲▲', age: 5.6, needs: ['log.pattern', 'log.shapes'], home: 'Clap rhythms: clap, stomp, stomp. Let your child go on.',
@@ -3408,6 +3648,16 @@ KV.pack({
     hist.stone|The Stone Age|8|hist.map
     hist.viking|The Viking Age|9|hist.stone
     hist.modern|The modern world|13|hist.viking`);
+  // Using a computer. What the hands do comes first and needs no reading. Which tool a child has is seen from what they do (touch, a pointer, keys); a browser
+  // cannot tell a mouse from a touchpad, so there a grown-up or the child touches a picture of it.
+  isle('dig', 'The Machine Isles', '#5b7c99', '↖', `
+    dig.point|Point and click|4|
+    dig.drag|Drag and drop|4|dig.point
+    dig.scroll|Scroll to see more|5|dig.point
+    dig.keys|Find the letters on the keyboard|6|dig.point read.letters
+    dig.write|Write and mend a word|7|dig.keys read.words
+    dig.save|Save it and find it again|7|dig.drag read.words
+    dig.safe|Safe on the net: when to ask|7|dig.point`);
 })();
 
 </script>
@@ -3423,9 +3673,14 @@ KV.pack({
 'use strict';
 (() => {
   const DAY = 864e5, IV = [1, 3, 7, 16, 35, 90], MASTER = .93, SLIP = .08, DUSTY = 3, CAKED = 5, BRIGHT = 2 / 3;
+  const ROW = 3, MANY = 5, SEEN = 40, FLAT = 3, REST = 7; // limits that keep practice varied and short, see docs/DEPTH.md
+  const EXPLAIN = ['with', 'film', 'start'];
+  const HELP = 'h hr hm helped w day t days mark flat rest c kk seen'.split(' '); // what is kept about extra help, see `helped`
   const sig = x => 1 / (1 + Math.exp(-x)), H = p => -(p * Math.log2(p) + (1 - p) * Math.log2(1 - p));
   // Two records of one key made into one: the better key counts, and nothing that was shown is forgotten.
-  const both = (p, q) => { if (!p || !q) return p || q; const first = p.k !== q.k ? p.k > q.k : p.last !== q.last ? p.last > q.last : p.n > q.n; return { ...(first ? p : q), b: p.b | q.b, ...(p.m || q.m ? { m: 1 } : {}), ...(p.up || q.up ? { up: p.up | q.up } : {}), r: Math.max(p.r, q.r) }; };
+  // What was tried on either side counts: how often each kind was met, how often help was needed, and that it was enough for today.
+  const tried = (p, q) => { const o = {}, top = k => Math.max(p[k] || 0, q[k] || 0); for (const k of ['helped', 'days', ...Math.max(p.k, q.k) < 2 ? ['rest'] : []]) if (top(k)) o[k] = top(k); if (p.day && p.day === q.day) o.t = top('t'); if (p.c || q.c) { o.c = { ...p.c }; for (const k in q.c) o.c[k] = Math.max(o.c[k] || 0, q.c[k]); } return o; };
+  const both = (p, q) => { if (!p || !q) return p || q; const first = p.k !== q.k ? p.k > q.k : p.last !== q.last ? p.last > q.last : p.n > q.n; return { ...(first ? p : q), b: p.b | q.b, ...tried(p, q), ...(p.m || q.m ? { m: 1 } : {}), ...(p.up || q.up ? { up: p.up | q.up } : {}), r: Math.max(p.r, q.r) }; };
   // A detour is of use while the key it set out from is not won, or has gone dusty, and the way to the helper key is open.
   const useful = (d, n) => { const f = d && n[keyOf(d.from)]; return !!d && KV.nodes[d.from]?.outline === false && !!KV.nodes[d.to]?.needs.every(q => n[q]?.k) && !(f?.k === 2 && !(f.g >= DUSTY)); };
   // A key goes with the archipelago it is named after, wherever it was earned.
@@ -3456,7 +3711,7 @@ KV.pack({
       const heard = s => { const news = k => (s.since[k] || 0) < live(k) ? live(k) : 0, all = news('*'), cut = id => Math.max(all, news(packOf(id))), log = s.log.filter(r => r[0] > cut(r[1])), n = {};
         // What was won before a restart that this side had not heard of is gone; what was won after it stays.
         for (const id in s.n) { if (!cut(id)) { n[id] = s.n[id]; continue; } const mine = log.filter(r => keyOf(r[1]) === id), won = src => mine.some(r => r[5] === src); if (!mine.length) continue;
-          n[id] = won('k') ? s.n[id] : { ...s.n[id], k: won('s') ? 1 : 0, p: .15, d: .15, r: 0, b: 0, m: 0, up: 0, g: 0, iv: 0, due: 0 }; }
+          const was = { ...s.n[id] }; for (const x of HELP) delete was[x]; n[id] = won('k') ? s.n[id] : { ...was, k: won('s') ? 1 : 0, p: .15, d: .15, r: 0, b: 0, m: 0, up: 0, g: 0, iv: 0, due: 0 }; }
         return { ...s, n, log, ...(all ? { placed: false, shells: {}, lv: null, world: 'home' } : {}), ...(all || Object.keys(since).some(news) ? { detour: null } : {}) }; }, x = heard(old), y = heard(now), n = { ...y.n };
       for (const id in x.n) n[id] = both(x.n[id], n[id]);
       const rows = new Map([...x.log, ...y.log].map(r => [JSON.stringify(r), r]));
@@ -3590,10 +3845,31 @@ KV.pack({
     // Ways of answering this learner has earned so far.
     tools() { return KV.TOOLS.filter(t => { const n = KV.toolFrom(t.id); return n && this.hasKey(n); }).map(t => t.id); }
     canUse(id, step) { const t = KV.toolOf(step), n = t && KV.toolFrom(t); return !t || !!n && (this.key(n) === this.key(id) || this.hasKey(n)); }
+    // -> { step, i, d, more }: `more` is there for an extra step, counted from 1, and `i` is then the usual step it leads up to.
     nextStep(id) {
+      const base = this.road(id), n = KV.nodes[id]; if (!n.more) return base;
+      const s = this.st(id), K = KV.kindOf, met = q => s.c?.[K(q)] || 0, tail = s.kk || [], can = q => this.canUse(id, q);
+      const extra = n.more.map((step, j) => ({ step, i: step.to, d: Math.min(s.d, .3), more: j + 1, at: j })).filter(x => can(x.step)), usual = n.steps.map((step, i) => ({ step, i, d: s.d, at: Math.abs(i - base.i) })).filter(x => can(x.step));
+      // The kind met least, and not the one that came last.
+      const least = l => l.sort((a, b) => (tail.at(-1) === K(a.step)) - (tail.at(-1) === K(b.step)) || met(a.step) - met(b.step) || a.at - b.at)[0], out = x => x && { step: x.step, i: x.i, d: x.d, ...(x.more ? { more: x.more } : {}) };
+      if (s.k === 2) return s.due && s.due < this.now() ? out(least([...usual, ...extra.filter(x => !x.step.free)])) : base; // a review: whatever has been met least
+      // At most three of a kind in a row. At most five in all while another kind within reach has been met less, but what gold still lacks may always be asked.
+      const row = q => tail.length >= ROW && tail.every(x => x === K(q)), low = Math.min(...[...usual.filter(x => x.i <= s.r + 1), ...extra].filter(x => !row(x.step)).map(x => met(x.step))), tired = q => s.p <= .85 && met(q) >= Math.max(MANY, low + 1) || row(q), fit = l => l.filter(x => !tired(x.step));
+      if (s.h) { const l = fit(extra), x = least(l.filter(x => x.i <= base.i + 1)) || least(l); if (x) return out(x); }
+      return tired(base.step) ? out(least(fit(usual).filter(x => x.i <= s.r + 1)) || least(fit(extra))) || base : base;
+    }
+    // A puzzle for that step that this learner has not met lately, or else the one that was longest ago.
+    draw(id, { step, d }, R) {
+      const s = this.st(id), seen = s.seen || []; let best, age = 99; for (let i = 0; i < 12 && age >= 0; i++) { const k = KV.puzzle(step, d, R, this.tools()); if (!KV.nodes[id].more) return k; k.sig = KV.sig(k); const at = seen.indexOf(k.sig); if (at < age) { best = k; age = at; } }
+      return best;
+    }
+    // A puzzle that was shown or done together has been met, but says nothing about what is known.
+    met(id, sig) { const s = this.st(id); if (sig) s.seen = [...(s.seen || []).filter(x => x !== sig), sig].slice(-SEEN); }
+    // The usual road: only `steps`.
+    road(id) {
       const steps = KV.nodes[id].steps, s = this.st(id); let i = Math.min(s.r, steps.length - 1);
       if (s.missRep) { // just missed: show the same idea through another medium, no harder than now
-        const alt = steps.map((_, j) => j).filter(j => j <= i && steps[j].rep !== s.missRep);
+        const alt = steps.map((_, j) => j).filter(j => j <= i && steps[j].rep !== s.missRep && this.canUse(id, steps[j]));
         if (alt.length) i = alt[alt.length - 1]; else i = Math.max(0, i - 1);
       }
       // A key is earned by doing, not by recognising: if only that is missing, ask for it.
@@ -3607,7 +3883,7 @@ KV.pack({
     // A quest is a handful of puzzles, with an older idea mixed in when one is due (interleaving).
     questPlan(id) {
       const len = this.s.len || (this.age < 5 ? 4 : this.age < 8 ? 5 : 7), plan = Array(len).fill(id);
-      const old = [...this.dust().map(o => o.id), ...this.due()].filter(q => this.key(q) !== this.key(id));
+      const old = [...this.dust().map(o => o.id), ...this.due()].filter(q => this.key(q) !== this.key(id) && !this.resting(q));
       if (old.length && len > 3) plan[Math.floor(len / 2)] = old[0];
       return plan;
     }
@@ -3620,20 +3896,66 @@ KV.pack({
     leaves(id) { id = this.key(id); let u = KV.nodes[id].master ? this.st(id).up || 0 : 0, c = 0; for (; u; u >>= 1) c += u & 1; return c; }
 
     // ---- learning from an answer --------------------------------------------------------------
-    // res: {ok: right on the first try, guess, rep, b: Bloom level, i: step index, why: prerequisite a wrong option pointed at}
+    // res: {ok: right on the first try, guess, rep, b: Bloom level, i: step index, why: prerequisite a wrong option pointed at,
+    //       more: which extra step it was, sig: which puzzle}
     answer(id, res) {
-      const s = this.st(id), n = KV.nodes[id], ev = { id, ok: res.ok }, higher = s.k === 2 && res.ok && !(s.b >> res.b - 1 & 1);
+      const s = this.st(id), n = KV.nodes[id], deep = n.more && s.k < 2;
+      if (n.more) { const K = KV.kindOf(this.stepOf(id, res)); (s.c ||= {})[K] = (s.c[K] || 0) + 1; s.kk = [...s.kk || [], K].slice(-ROW);
+        this.met(id, res.sig); }
+      if (!deep) return this.weigh(id, res);
+      this.count(s); const ev = res.more ? this.helped(id, res) : this.weigh(id, res); if (s.t === this.cap && s.k < 2) this.growth(s); return ev;
+    }
+
+    stepOf(id, { more, i }) { const n = KV.nodes[id]; return more ? n.more[more - 1] : n.steps[i]; }
+    // ---- extra help ----------------------------------------------------------------------------
+    // Islands may have `more`: extra steps for whoever gets stuck. They open after two misses in a row, or three among five, and close again after two
+    // right answers. The child is never told: it is simply the next puzzle. An extra step counts as evidence and practice, but the learner stays on the
+    // same usual step, and gold is only won on the usual road.
+    //   h: help is open   hr, hm: right in a row and misses there   helped: times opened   w: an explanation that waits (see EXPLAIN)
+    //   c: how often each kind was met   kk: the last three kinds   seen: puzzles met lately   day, t: today, puzzles today
+    //   days: days tried   mark, flat: how far it had grown, and days without growth   rest: leave it in peace until then
+    helped(id, res) {
+      const s = this.st(id), ev = { id, ok: res.ok }, own = this.own(id, res);
+      this.write(id, res, 'q'); s.n++; s.last = this.now(); if (this.stepOf(id, res).free) return ev; // nothing could go wrong, so it says nothing about what is known
+      this.believe(id, res.ok, res.guess, true); s.rec = [...s.rec, res.ok ? 1 : 0].slice(-5); if (res.ok) { s.ok++; if (own) s.b |= 1 << res.b - 1; }
+      if (res.ok && s.g) this.polish(id, -1, ev);
+      if (!s.h) { if (!res.ok && this.stuck(s)) this.openHelp(s); return ev; } // it came for the sake of variety; now help may be needed
+      s.hr = res.ok ? (s.hr || 0) + 1 : 0; s.hm = (s.hm || 0) + (res.ok ? 0 : 1);
+      if (s.hr >= 2) Object.assign(s, { h: 0, hr: 0, hm: 0, missRep: null, d: Math.min(s.d, .25) });
+      else if (!res.ok && (s.hm >= 3 || s.rec.filter(x => !x).length >= 4)) this.under(id, ev); // it did not help: look underneath
+      return ev;
+    }
+    // Kinds of thinking that the usual road never asks for do not light a gem.
+    own(id, res) { return !res.more || KV.nodes[id].steps.some(q => q.b === res.b); }
+    under(id, ev) { const s = this.st(id); if (this.s.detour) return; s.hm = s.hr = 0; ev.detour = this.startDetour(id); s.h = ev.detour ? 0 : 1; }
+    stuck(s) { return s.rec.slice(-2).join('') === '00' || s.rec.filter(x => !x).length >= 3; }
+    openHelp(s) { if (s.h) return; s.h = 1; s.hr = 0; s.helped = (s.helped || 0) + 1; s.w ||= EXPLAIN[s.helped - 1]; }
+    // What waits to be explained, if anything: 'with' do one together, 'film' another film, 'start' one together where only the first move is shown,
+    // 'again' the first film once more, when the week of rest is over. Asking for it takes it away.
+    explain(id) { const s = this.st(id), w = s.w; if (w === 'again' && this.paused(s)) return; delete s.w; return w; }
+    // Short and often beats long: after so many puzzles without the key, an island waits until tomorrow. It never closes; only the lights lead elsewhere.
+    get cap() { return this.age < 5 ? 8 : 10; }
+    count(s) { const d = this.today; if (s.day !== d) { if (s.day && s.t < this.cap) this.growth(s); s.day = d; s.t = 0; s.days = (s.days || 0) + 1; } s.t++; }
+    get today() { const d = new Date(this.now()); return d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate(); }
+    // Three days in which nothing grew: more of the same is no cure, so it rests for a week and then starts from the first film.
+    growth(s) { let b = s.b, g = (s.m ? 1 : 0) + s.r + Math.floor(s.p * 4); for (; b; b >>= 1) g += b & 1; if (g > (s.mark || 0)) { s.mark = g; s.flat = 0; } else if ((s.flat = (s.flat || 0) + 1) >= FLAT) Object.assign(s, { flat: 0, mark: 0, rest: this.now() + REST * DAY, w: 'again' }); }
+    resting(id) { const s = this.s.n[this.key(id)]; return !!s && s.k < 2 && (this.paused(s) && !this.isShaky(id) || s.day === this.today && s.t >= this.cap); }
+    paused(s) { return s.rest > this.now() && s.rest <= this.now() + REST * DAY; } // never longer than that, also when a clock has been wrong
+
+    polish(id, by, ev) { const s = this.st(id), was = this.dusty(id); s.g = KV.clamp((s.g || 0) + by, 0, CAKED); if (was && !this.dusty(id)) { ev.shine = this.key(id); if (this.s.detour && this.key(this.s.detour.from) === ev.shine) this.s.detour = null; } }
+    weigh(id, res) {
+      const s = this.st(id), n = KV.nodes[id], ev = { id, ok: res.ok }, deep = n.more && s.k < 2, own = this.own(id, res), higher = own && s.k === 2 && res.ok && !(s.b >> res.b - 1 & 1);
       this.believe(id, res.ok, res.guess, true); this.write(id, res, 'q');
       s.n++; s.last = this.now(); s.rec = [...s.rec, res.ok ? 1 : 0].slice(-5);
       if (res.ok) {
-        s.ok++; s.b |= 1 << (res.b - 1); if (KV.makes(n.steps[res.i])) s.m = 1; s.d = Math.min(1, s.d + .13); s.missRep = null;
-        s.run++; if (s.run >= (s.d > .5 ? 1 : 2) && s.r < n.steps.length - 1 && res.i >= s.r) { s.r++; s.run = 0; s.d = Math.max(.1, s.d - .15); }
+        s.ok++; if (own) s.b |= 1 << (res.b - 1); if (KV.makes(n.steps[res.i]) && !res.more) s.m = 1; s.d = Math.min(1, s.d + .13); s.missRep = null;
+        s.run++; if (s.run >= (s.d > .5 ? 1 : 2) && s.r < n.steps.length - 1 && res.i >= s.r && !res.more) { s.r++; s.run = 0; s.d = Math.max(.1, s.d - .15); }
       } else {
         s.run = 0; s.d = Math.max(0, s.d - .45); s.missRep = res.rep;
         const w = res.why && this.key(res.why); if (w && n.above.has(w)) s.why[w] = (s.why[w] || 0) + 1;
-        if (s.rec.slice(-2).join('') === '00') s.r = Math.max(0, s.r - 1);
+        if (s.rec.slice(-2).join('') === '00' && !res.more) s.r = Math.max(0, s.r - 1);
       }
-      if (s.k) { const was = this.dusty(id); s.g = KV.clamp((s.g || 0) + (res.ok ? -1 : 1), 0, CAKED); if (was && !this.dusty(id)) { ev.shine = this.key(id); if (this.s.detour && this.key(this.s.detour.from) === ev.shine) this.s.detour = null; } }
+      if (s.k) this.polish(id, res.ok ? -1 : 1, ev);
       if (higher) this.better(id, 1 << res.b - 1, ev);
       if (s.k === 2 && s.due && s.due < this.now()) { // a spaced review
         if (res.ok && s.iv >= 2) this.better(id, 1 << s.iv + 4, ev);
@@ -3641,18 +3963,20 @@ KV.pack({
         s.due = this.now() + IV[s.iv] * DAY; ev.review = true;
       }
       const need = n.steps.slice(0, 3).reduce((m, q) => m | 1 << (q.b - 1), 0);
-      const solid = s.p >= MASTER && s.rec.slice(-3).join('').endsWith('11');
-      if (s.k < 2 && solid && s.n >= 4 && (s.b & need) === need && (s.m || !n.steps.some(KV.makes))) { s.k = 2; s.g = 0; s.iv = 0; s.due = this.now() + IV[0] * DAY; ev.key = true; this.write(id, { ok: 1 }, 'k'); for (const q of n.needs) if (KV.nodes[q].pack.id !== n.pack.id && this.st(q).k === 2) this.better(q, 1024, ev); if (this.s.detour && this.key(this.s.detour.from) === this.key(id)) this.s.detour = null; } // no helper needed any more
+      const solid = s.p >= MASTER && s.rec.slice(-3).join('').endsWith('11') && (!deep || s.rec.slice(-3).every(x => x) && s.rec.filter(x => !x).length < 2);
+      if (s.k < 2 && solid && s.n >= 4 && (s.b & need) === need && (s.m || !n.steps.some(KV.makes))) { s.k = 2; s.g = 0; s.iv = 0; for (const x of ['w', 'rest', 'h', 'hr', 'hm', 'flat', 'mark']) delete s[x]; s.due = this.now() + IV[0] * DAY; ev.key = true; this.write(id, { ok: 1 }, 'k'); for (const q of n.needs) if (KV.nodes[q].pack.id !== n.pack.id && this.st(q).k === 2) this.better(q, 1024, ev); if (this.s.detour && this.key(this.s.detour.from) === this.key(id)) this.s.detour = null; } // no helper needed any more
       const det = this.s.detour;
-      if (det && this.isShaky(id) && solid && --det.left <= 0) { ev.back = det.from; this.s.detour = null; Object.assign(this.st(det.from), { rec: [], d: .1, r: 0, missRep: null }); }
-      else if (!det && (s.k < 2 || this.dusty(id)) && s.rec.length >= 4 && s.rec.filter(x => !x).length >= 3) ev.detour = this.startDetour(id);
+      if (det && this.isShaky(id) && solid && --det.left <= 0) { ev.back = det.from; this.s.detour = null; Object.assign(this.st(det.from), { rec: [], d: .1, r: 0, missRep: null }, KV.nodes[det.from].more ? { h: 0, hr: 0, hm: 0 } : {}); }
+      // With extra help there is something to try first, unless wrong answers have pointed twice at the same idea underneath.
+      else if (deep && s.k < 2) { const w = !res.ok && res.why && this.key(res.why); if (w && s.why[w] >= 2 && !det) this.under(id, ev); else if (!res.ok && this.stuck(s)) this.openHelp(s); }
+      else if (!res.ok && !det && (s.k < 2 || this.dusty(id)) && s.rec.length >= 4 && s.rec.filter(x => !x).length >= 3) ev.detour = this.startDetour(id);
       return ev;
     }
 
     // Struggling? Look underneath for the idea most likely to be missing.
     startDetour(id) {
       const n = KV.nodes[id], s = this.st(id); let best = null, top = -1;
-      for (const [a, dist] of n.above) { const q = this.where(a); if (!q || !this.isOpen(q)) continue; const t = this.st(q), v = (1 - t.p) * (t.k === 1 ? 1.6 : 1) + .15 * Math.min(3, s.why[a] || 0) + .12 / dist; if (v > top) { top = v; best = q; } }
+      for (const [a, dist] of n.above) { const q = this.where(a); if (!q || !this.isOpen(q) || this.resting(q)) continue; const t = this.st(q), v = (1 - t.p) * (t.k === 1 ? 1.6 : 1) + .15 * Math.min(3, s.why[a] || 0) + .12 / dist; if (v > top) { top = v; best = q; } }
       s.rec = []; s.why = {};
       if (!best) { s.d = 0; s.r = 0; return null; }
       const t = this.st(best); t.p = Math.min(t.p, .6); t.rec = []; t.d = .1;
@@ -3662,7 +3986,7 @@ KV.pack({
 
     // ---- where should the lights lead? ---------------------------------------------------------
     recommend() {
-      const out = [], add = (id, why) => { if (id && !out.some(o => o.id === id)) out.push({ id, why }); };
+      const out = [], add = (id, why) => { if (id && !this.resting(id) && !out.some(o => o.id === id)) out.push({ id, why }); };
       if (this.s.detour) add(this.s.detour.to, 'detour');
       const dust = this.dust(); if (dust[0]?.shut) add(dust[0].id, 'dust');
       const due = this.due(); if (due.length > 2) add(due[0], 'due');
@@ -3822,6 +4146,8 @@ KV.pack({
     // `any` looks at them all.
     voiceFor(l, any) { load(); const code = (KV.L[l]?.speech || l).toLowerCase(), base = code.split('-')[0], rank = v => (/natural|online|premium|enhanced|siri/i.test(v.name) ? 4 : 0) + (v.lang.toLowerCase().replace('_', '-') === code ? 1 : 0); return voices.filter(v => v.lang.toLowerCase().split(/[-_]/)[0] === base && (any || v.localService !== false || KV.may('voice'))).sort((a, b) => rank(b) - rank(a))[0] || null; },
     hasVoice(l) { return !!this.voiceFor(l) || !!claude && KV.may('voice'); },
+    // Will a child hear what is said? No when the sound is off, when there is no voice, or when the voice has turned out to be silent. Then the words are shown, for whoever sits beside.
+    dumb: false, audible(l) { return !this.mute && !this.dumb && (this.hasVoice(l) || !!Object.keys(this.lines[l] || {}).length); },
     // Is there a better voice that would need the internet?
     better(l) { const best = this.voiceFor(l, 1); return !!best && best.localService === false && !KV.may('voice') || !best && !!claude && !KV.may('voice'); },
     // The music steps back while Lysa speaks. It returns a little later, so that it does not swell between two sentences.
@@ -3839,7 +4165,7 @@ KV.pack({
       if (me === seq) this.level(.5, 1.2, .6); return me === seq; },
     one(s, l) { const ms = 500 + s.length * 85, wait = t => new Promise(r => setTimeout(r, t)); if (this.mute) return wait(Math.min(ms, 1500)); const rec = this.lines[l]?.[s.trim()], v = this.voiceFor(l);
       if (rec) return this.play1(rec).catch(() => { delete this.lines[l][s.trim()]; return this.one(s, l); });
-      if (v) return Promise.race([new Promise(r => { const u = this.u = new SpeechSynthesisUtterance(s); u.voice = v; u.lang = v.lang; u.rate = .9; u.pitch = 1.08; u.onend = u.onerror = () => r(); speechSynthesis.speak(u); }), wait(ms * 2.2 + 2500)]);
+      if (v) return Promise.race([new Promise(r => { const u = this.u = new SpeechSynthesisUtterance(s); u.voice = v; u.lang = v.lang; u.rate = .9; u.pitch = 1.08; u.onstart = () => { S.dumb = false; }; u.onend = () => r(); u.onerror = ev => { if (!/cancel|interrupt/.test(ev.error || '')) S.dumb = true; r(); }; speechSynthesis.speak(u); }), wait(ms * 2.2 + 2500).then(() => { if (!speechSynthesis.speaking || speechSynthesis.pending) S.dumb = true; })]);
       if (claude && KV.may('voice')) return Promise.race([claude.speak(s, { language: l, rate: .9 }).catch(() => wait(ms)), wait(ms * 2.5 + 5000)]);
       return wait(ms); },
   };
@@ -3877,14 +4203,20 @@ KV.voices = {};
     hide: v => `<span class="groups"><span class="grp">${`<span class="it">${one(v.item)}</span>`.repeat(v.a)}</span><b class="op">+</b><svg class="cloak" viewBox="0 0 120 90"><path d="M14 80Q6 20 60 12q54 8 46 68-14-12-23 0-12-13-23 0-12-13-23 0-10-12-23 0z" fill="#5a55d6"/><circle cx="46" cy="44" r="7" fill="#fff"/><circle cx="74" cy="44" r="7" fill="#fff"/></svg></span>`,
     // Where somebody is. It must be plain at a glance: on = standing on a closed box or on the seat, in = deep down in an open box
     // with only the head above the edge, under = below the seat, beside = on the ground with air between them.
-    scene: v => { const chair = v.b === 'stol', off = v.r === 'beside' ? 20 : 0, [x, foot, k] = { on: [50, chair ? 47 : 53, 42], in: [50, 72, 42], under: [50, 95, 36], beside: [19, 95, 38] }[v.r], who = `<text x="${x}" y="${foot - k * .11}" font-size="${k}" text-anchor="middle">${e(KV.W[v.a].pic)}</text>`, g = d => `<g transform="translate(${off} 0)">${d}</g>`;
+    // Without `r` nobody is there yet. `wide` keeps the box or chair where it stands when somebody is beside it.
+    scene: v => { const chair = v.b === 'stol', off = v.wide || v.r === 'beside' ? 20 : 0, [x, foot, k] = KV.placeIn(v.b, v.r), who = v.r ? `<text x="${x + (v.r === 'beside' ? 0 : off)}" y="${foot - k * .11}" font-size="${k}" text-anchor="middle">${e(KV.W[v.a].pic)}</text>` : '', g = d => `<g transform="translate(${off} 0)">${d}</g>`;
       const lid = '<path d="M27 56h46v38H27z" fill="#d9a066"/><path d="M23 49h54v10H23z" fill="#c98d50"/><path d="M46 59h8v13h-8z" fill="#f0cf9c"/>', back = '<path d="M27 48h46v20H27z" fill="#8a5c33"/>', front = '<path d="M27 60h46v34H27z" fill="#d9a066"/><path d="M27 60l-11 9 4 5 7-5zM73 60l11 9-4 5-7-5z" fill="#c98d50"/><path d="M46 60h8v11h-8z" fill="#f0cf9c"/>', seat = '<path d="M72 8h7v40h-7z" fill="#9c5f2e"/><path d="M26 46h53v9H26z" fill="#b5703c"/><path d="M29 55h7v39h-7zM69 55h7v39h-7z" fill="#a4652f"/>';
-      return `<svg class="scene" viewBox="0 0 100 98"><ellipse cx="${50 + off}" cy="94" rx="34" ry="3.5" fill="#0002"/>${chair ? g(seat) + who : v.r === 'in' ? back + who + front : g(lid) + who}</svg>`; },
+      return `<svg class="scene" viewBox="0 0 100 98"><ellipse cx="${50 + off}" cy="94" rx="34" ry="3.5" fill="#0002"/>${chair ? g(seat) + who : v.r === 'in' ? g(back) + who + g(front) : g(lid) + who}</svg>`; },
     dots: v => { const it = one(v.item); if (v.arr === 'dice' && v.n <= 6) return `<span class="dice">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<span>${DICE[v.n].includes(i) ? it : ''}</span>`).join('')}</span>`;
-      if (v.arr === 'ten' || v.arr === 'dice') { const f = Math.max(1, Math.ceil(v.n / 10)); let h = ''; for (let k = 0; k < f; k++) h += `<span class="ten">${[...Array(10)].map((_, i) => { const q = k * 10 + i; return `<span class="${v.split && q >= v.split ? 'alt' : ''}${v.cross && q >= v.n - v.cross ? ' x' : ''}">${q < v.n ? it : ''}</span>`; }).join('')}</span>`; return `<span class="tens">${h}</span>`; }
+      if (v.arr === 'ten' || v.arr === 'dice') { const f = Math.max(1, Math.ceil(v.n / 10)); let h = ''; for (let k = 0; k < f; k++) h += `<span class="ten">${[...Array(v.room || 10)].map((_, i) => { const q = k * 10 + i; return `<span class="${v.split && q >= v.split ? 'alt' : ''}${v.cross && q < v.n && q >= v.n - v.cross ? ' x' : ''}">${q < v.n ? it : ''}</span>`; }).join('')}</span>`; return `<span class="tens">${h}</span>`; }
+      // A ring has no first and no last, and things far apart have no rows: whoever counts them has to keep track of what has been counted.
+      if (v.arr === 'ring' || v.arr === 'spread') { const R = KV.rng(v.n * 13 + v.arr.length), turn = R.f() * 6.28, at = v.arr === 'ring' ? [...Array(v.n)].map((_, i) => [50 + (v.n > 1 ? 33 : 0) * Math.cos(turn + i * 6.283 / v.n), 50 + (v.n > 1 ? 33 : 0) * Math.sin(turn + i * 6.283 / v.n)]) : R.shuffle([[17, 20], [52, 15], [84, 26], [22, 78], [55, 51], [83, 80], [50, 86]]).slice(0, v.n).map(([x, y]) => [x + R.int(-4, 4), y + R.int(-4, 4)]);
+        return `<span class="yard">${at.map(([x, y]) => `<span class="it" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${it}</span>`).join('')}</span>`; }
       const R = KV.rng(v.n * 7 + (v.item || '').length * 31), cell = i => `<span class="it${v.cross && i >= v.n - v.cross ? ' x' : ''}" style="${v.arr === 'scatter' ? `--dx:${R.int(-14, 14)}%;--dy:${R.int(-16, 16)}%;--r:${R.int(-14, 14)}deg` : ''}">${it}</span>`;
       return `<span class="dots${v.plus ? ' plus' : ''} n${v.n > 6 ? 'many' : v.n > 3 ? 'mid' : 'few'}">${[...Array(v.n)].map((_, i) => cell(i)).join('')}${v.plus ? `<span class="it come">${it}</span>` : ''}</span>`; },
   };
+  // Where somebody stands in such a picture: the middle, the feet and the size, on a sheet of 100 by 98.
+  KV.placeIn = (b, r) => ({ on: [50, b === 'stol' ? 47 : 53, 42], in: [50, 72, 42], under: [50, 95, 36], beside: [19, 95, 38] }[r] || [50, 95, 38]);
   KV.vis = v => v ? (S[v.t] || S.text)(v) : '';
   // Little heads for profiles and the map; also the four key shapes.
   const EAR = { fox: '<path d="M14 40L18 6l24 18zM86 40L82 6 58 24z" fill="#e8772e"/><path d="M20 28l2-14 11 10zM80 28l-2-14-11 10z" fill="#4a2f2a"/>', hare: '<ellipse cx="36" cy="20" rx="9" ry="24" fill="#b9aa9c"/><ellipse cx="64" cy="20" rx="9" ry="24" fill="#b9aa9c"/><ellipse cx="36" cy="20" rx="4" ry="17" fill="#f0b7a8"/><ellipse cx="64" cy="20" rx="4" ry="17" fill="#f0b7a8"/>', bear: '<circle cx="24" cy="28" r="14" fill="#8a5a3c"/><circle cx="76" cy="28" r="14" fill="#8a5a3c"/><circle cx="24" cy="28" r="7" fill="#e7c9a4"/><circle cx="76" cy="28" r="7" fill="#e7c9a4"/>', moose: '<path d="M36 34C10 34 2 20 4 6q9 4 10 12 2-11 8-13 1 10 2 15 3-7 8-9 2 14 8 21zM64 34C90 34 98 20 96 6q-9 4-10 12-2-11-8-13-1 10-2 15-3-7-8-9-2 14-8 21z" fill="#e6cfa4"/>' };
@@ -3914,6 +4246,9 @@ KV.voices = {};
   F.film = (id, beats) => { F.of[id] = beats; };
   const cast = n => { let i = 0; const step = [1, 11, 13, 17], at = L => n * step[i++ % 4] % L.length; return { n, one: (...L) => { L = L.flat(); return L[at(L)]; }, some: (k, L) => { const a = at(L); return [...Array(k)].map((_, j) => L[(a + j) % L.length]); } }; };
   F.beats = (id, n = 0) => (typeof F.of[id] === 'function' ? F.of[id](cast(n % F.VERSIONS)) : F.of[id]).flat();
+  // An island may have a second film, 'num.bond10~2'. It belongs to the island before the wave.
+  F.isle = id => id.split('~')[0];
+  F.all = () => KV.order.flatMap(id => [id, id + '~2']).filter(id => F.of[id]);
   F.versions = id => typeof F.of[id] === 'function' ? F.VERSIONS : 1;
   // put: { name: [look, x, y, size, {r, w, h, o, fx}] }. x and y are percent of the stage, size is percent of its width.
   // Leave out what does not change ([0, 70, 50] just moves it); null takes it away. opts: at, fresh, bg, o, en.
@@ -3952,7 +4287,7 @@ KV.voices = {};
   F.words = b => { if (b.n !== undefined) return { say: String(b.n), cap: '' }; const o = b.o || {}, s = KV.t(b.text).replace(/([.!?] )?\{(\w+)\}/g, (m, stop = '', k, at) => !(k in o) ? m : stop + (stop || !at ? KV.cap(slot(o[k])) : slot(o[k]))), f = b.en && (KV.W[b.en] ? KV.lex(b.en, 'en').sg : b.en); return f ? { say: [{ s: s + ' ' }, { s: f, lang: 'en' }], cap: s + ' ' + f } : { say: s, cap: s }; };
   // Every line that lessons speak in one language, for recording: [{ s, name }].
   // `id` is the island a line belongs to; a line that several islands share belongs to 'common'.
-  F.lines = l => { KV.load(l); const seen = new Map(), out = []; for (const id of KV.order) for (let n = 0; F.of[id] && n < F.versions(id); n++) for (const b of F.beats(id, n)) { const w = F.words(b).say; for (const p of Array.isArray(w) ? w : [{ s: w }]) { const s = p.s.trim(); if ((p.lang || l) !== l) continue; const o = seen.get(s); if (o) { if (o.id !== id) o.id = 'common'; } else { const o = { s, id, name: KV.t(KV.nodes[id].name) }; seen.set(s, o); out.push(o); } } } return out; };
+  F.lines = l => { KV.load(l); const seen = new Map(), out = []; for (const f of F.all()) for (let n = 0, id = F.isle(f); n < F.versions(f); n++) for (const b of F.beats(f, n)) { const w = F.words(b).say; for (const p of Array.isArray(w) ? w : [{ s: w }]) { const s = p.s.trim(); if ((p.lang || l) !== l) continue; const o = seen.get(s); if (o) { if (o.id !== id) o.id = 'common'; } else { const o = { s, id, name: KV.t(KV.nodes[id].name) }; seen.set(s, o); out.push(o); } } } return out; };
   // The whole stage after each beat, as plain data: used to draw, to test and to look at a film as still pictures.
   F.frames = (id, n) => { let on = {}; return F.beats(id, n).map(b => { if (b.fresh) on = {}; on = { ...on }; for (const k in on) on[k] = { ...on[k], fx: undefined }; for (const [k, v] of Object.entries(b.put || {})) { if (!v) { delete on[k]; continue; } const [l, x, y, s, o] = v, was = on[k] || {}; on[k] = { ...was, ...o, look: l || was.look, x: x ?? was.x, y: y ?? was.y, s: s ?? was.s, fx: o?.fx }; } return { on, beat: b }; }); };
   F.paint = (stage, f) => { const has = {}; stage.querySelectorAll('.act').forEach(a => { if (!a.classList.contains('bye')) has[a.dataset.k] = a; });
@@ -3966,7 +4301,7 @@ KV.voices = {};
   F.LYSA = LYSA;
   // Play a film from start to end. Resolves true when it was watched or skipped, false when the player left.
   let run = 0; F.close = () => { run++; const h = el('film'); if (h && !h.hidden) { h.hidden = true; h.innerHTML = ''; S.stop(); } };
-  F.play = async (id, version = 0) => { if (!F.of[id]) return true; F.close(); const me = ++run, h = el('film'), n = KV.nodes[id], fr = F.frames(id, version); let skip, again; await Promise.race([KV.voicesFor(id), wait(1500)]); if (me !== run) return false; h.style.setProperty('--c', n.pack.colour);
+  F.play = async (id, version = 0) => { if (!F.of[id]) return true; F.close(); const me = ++run, h = el('film'), n = KV.nodes[F.isle(id)], fr = F.frames(id, version); let skip, again; await Promise.race([KV.voicesFor(n.id), wait(1500)]); if (me !== run) return false; h.style.setProperty('--c', n.pack.colour);
     h.innerHTML = `<div class="cinema"><div class="stage3"><div class="hill a"></div><div class="hill b"></div><i class="cloud"></i><i class="cloud two"></i><div class="lysa">${LYSA}</div></div><p class="cap" aria-live="polite"></p><div class="reel"><button type="button" class="round" data-a="again" aria-label="${e(KV.t('Listen again'))}">${KV.icon('undo')}</button><div class="bar3"><i></i></div><button type="button" class="go" data-a="skip" aria-label="${e(KV.t('Continue'))}">${KV.icon('right')}</button></div></div>`; h.hidden = false;
     const stage = h.querySelector('.stage3'), cap = h.querySelector('.cap'), bar = h.querySelector('.bar3 i'), ly = h.querySelector('.lysa'), done = new Promise(r => { skip = () => r(true); }); h.querySelector('[data-a=skip]').onclick = () => { S.fx('tap'); skip(); }; h.querySelector('[data-a=again]').onclick = () => { S.fx('tap'); again = 1; S.stop(); };
     const roll = async () => { for (let i = 0; i < fr.length; i++) { if (me !== run) return false; const w = F.words(fr[i].beat); F.paint(stage, fr[i]); cap.textContent = w.cap; bar.style.width = (i + 1) / fr.length * 100 + '%'; ly.classList.add('talk'); if (fr[i].beat.n !== undefined) S.fx('pop', fr[i].beat.n - 1); await wait(180);
@@ -4944,6 +5279,112 @@ KV.voices = {};
 
 </script>
 <script>
+// Second films: the same idea in another picture, for a child who has seen the first film and wants to see more.
+// Calmer and in smaller steps, with one "not this one". Registered under the island's id with ~2 after it.
+// Each is a recipe like the others (see AGENTS.md); version 0 is the clearest.
+'use strict';
+(() => {
+  const { film, say } = KV.Film, J = { fx: 'jump' }, shake = { fx: 'shake' }, r2 = n => +n.toFixed(2);
+  const list = (n, f) => [...Array(n)].map((_, i) => f(i)), each = (n, f) => Object.fromEntries(list(n, f).flat(1)); // each(3, i => [[name, thing], ...])
+
+  // Counting is climbing: one thing, one step, one number. A thing left out or counted twice shows in the stairs.
+  film('num.count5~2', v => {
+    const [m, w] = v.one([['mus', 'kaka'], ['kanin', 'morot'], ['hund', 'boll'], ['groda', 'blomma'], ['apa', 'jordgubbe'], ['katt', 'boll']]), n = v.one(4, 5, 3, 5), k = v.one(4, 3), miss = v.one(2, 1), at = [14, 24];
+    const X = (i, n) => 56 + (i - (n - 1) / 2) * 13, Y = i => r2(72 - 10.6 * i), on = (i, n) => [0, X(i, n), r2(Y(i) - 13.4), , J];
+    const step = (i, n, lit) => [['s' + i, [lit ? '@rect.yellow' : '@rect.white', X(i, n), Y(i), 12, { o: lit ? 1 : .7, ...(lit && { fx: 'glow' }) }]]], thing = (i, n) => [['k' + i, [w, X(i, n), 89, 9]]];
+    const climb = (i, n) => ({ n: i + 1, put: { ...Object.fromEntries(step(i, n, 1)), ['k' + i]: [0, , , , J], m: on(i, n) }, at }), o = { m: m + '.the', w, one: w + '.the', all: [n, w], n };
+    return [
+      say('Here are some stairs. {m} wants to climb up.', { ...each(n, i => step(i, n)), m: [m, 10, 84, 11] }, { at, o }),
+      say('One {w}, one step. Now we count!', each(n, i => thing(i, n)), { at, o }),
+      list(n, i => climb(i, n)),
+      say('{m} got to {n}. So there are {all}!', { r: ['ring', 56, 89, 60, { w: 13 * n, h: 12 }], m: [0, , , , J] }, { at, o }),
+      say('Oops, we forgot one {w}! Its step does not shine.', { ...each(k, i => [...step(i, k, i !== miss), ...thing(i, k)]), ['k' + miss]: [w, X(miss, k), 89, 9, shake], m: [m, ...on(miss - 1, k).slice(1, 3), 11] }, { fresh: true, at, o }),
+      say('{m} cannot go on. So we count {one} too.', { ['k' + miss]: [0, , , , J], m: [0, , , , shake] }, { at, o }),
+      list(k - miss, i => climb(miss + i, k)),
+      say('And if we count one {w} twice?', { k0: [0, , , , shake] }, { at, o }),
+      { n: k + 1, put: { ['s' + k]: ['@rect.yellow', X(k, k), Y(k), 12, { o: 1, fx: 'glow' }], k0: [0, , , , J], m: on(k, k) }, at },
+      say('Oops, one step too many! There is no {w} there.', { r: ['ring', X(k, k), 89, 10, { w: 11, h: 11 }], m: [0, , , , shake] }, { at, o }),
+      say('One step for every {w}. Now it is right: {all}!', { ['s' + k]: null, r: null, ...each(k, i => [['k' + i, [0, , , , J]]]), m: on(k - 1, k) }, { at, o: { w, all: [k, w] } }),
+    ];
+  });
+
+  // A train of ten goes into a tunnel: one more inside, one fewer outside, and still ten. The pairs become a staircase.
+  film('num.bond10~2', v => {
+    const car = v.one('#🚃', '#🚋'), bg = v.one('day', 'dusk'), a = v.one(4, 3, 5), b = 10 - a, at = [88, 62], low = 86;
+    // i carriages inside: they wait behind the mountain, the others stand in line from its foot.
+    const train = i => each(10, j => [['c' + j, [car, j < i ? 20 : r2(39.5 + 6.3 * (j - i)), low, 5.8, { z: 1 }]]]);
+    // A row of the staircase: purple dots are inside, yellow dots are outside, always side by side.
+    const row = (i, y, out = 10 - i, k = i) => ({ ...each(i, j => [[`g${k}_${j}`, ['dot.purple', r2(24.7 + 5.4 * j), y, 4.4]]]), ['d' + k]: ['clap.' + out, r2(22 + 5.4 * i + 2.7 * out), y, 3.9], ['q' + k]: [`=${i} + ${out}`, 88, y, 4.7] });
+    const hill = { h: ['#⛰️', 18, 69, 37, { z: 3 }], v: ['@circle.orange', 28, low - 3, 14, { z: 4 }], u: ['#⚫', 28, low - 3, 12, { z: 5 }], e: ['tåg', 18, low - 1, 8, { z: 1 }] }, y = i => r2(11.5 * i - 4);
+    return [
+      say('Here comes a train with ten carriages.', { e: ['tåg', 9, low - 2, 10], ...each(10, j => [['c' + j, [car, r2(19 + 8 * j), low, 6.8]]]) }, { bg, at: [50, 50] }),
+      say('Into the tunnel! One carriage is inside, and nine are outside.', { ...hill, ...train(1), ...row(1, y(1)) }, { at }),
+      list(2, i => say(i ? 'And one more. {a} inside and {b} outside. Still ten!' : 'One more goes in. {a} inside and {b} outside.', { ...train(i + 2), ...row(i + 2, y(i + 2)) }, { at, o: { a: i + 2, b: 8 - i } })),
+      say('It becomes a staircase! One more inside, one fewer outside.', { ...train(4), ...row(4, y(4)) }, { at }),
+      say('Now you see {b} carriages outside. How many are in the tunnel?', { ...hill, ...train(a) }, { fresh: true, bg, at: [60, 50], o: { b } }),
+      say('Is it {x}? No, {x} and {b} make only {s}.', { ...row(a - 1, 30, b, 0), r: ['ring', 73.3, 30, 6, { w: 6, h: 6 }] }, { at: [60, 56], o: { x: a - 1, b, s: 9 } }),
+      say('{a}! {a} and {b} make ten. Out comes the whole train!', { h: null, u: null, v: null, r: null, ...row(a, 30, b, 0), e: [0, 9, low - 2, 10], ...each(10, j => [['c' + j, [0, r2(19 + 8 * j), , 6.8, { ...J, z: 2 }]]]) }, { at: [14, 30], o: { a, b } }),
+    ];
+  });
+
+  // The word stays and the things change: the same shining place, first on, then under. Beside is not under.
+  film('log.where~2', v => {
+    const [a, k] = v.one([['katt', 'mus'], ['hund', 'kanin'], ['apa', 'katt'], ['räv', 'hund'], ['kanin', 'apa']]), b = v.one('fågel', 'uggla'), h = v.one('hus', 'sten', 'bil'), [t, u] = v.one([['boll', 'låda'], ['nalle', 'låda'], ['kaka', 'låda']]);
+    const [m, p] = v.one([['kanin', 'paraply'], ['mus', 'svamp'], ['katt', 'träd']]), f = v.one('fisk', 'delfin'), T = '.the', top = ['ring', 50, 36, 20, { w: 19, h: 19 }], low = ['ring', 50, 73, 18, { w: 18, h: 17, z: 3 }], at = [18, 26];
+    return [
+      say('{a} has a hat. The hat is on its head.', { r: top, a: [a, 50, 67, 26], t: ['hatt', 50, 41, 14] }, { at, o: { a: a + T } }),
+      say('And here? {b} is on {h}.', { r: top, h: [h, 50, 69, 30], t: [b, 50, h === 'bil' ? 49 : 41, 13, J] }, { fresh: true, at, o: { b: b + T, h: h + T } }),
+      say('{b} is on {h}. On means on top!', { r: top, h: [u, 50, 69, 28], t: [t, 50, 42, 14, J] }, { fresh: true, at, o: { b: t + T, h: u + T } }),
+      say('Look here, under {p}! Who is coming?', { r: low, h: [p, 50, 45, 44], m: [m, 14, 80, 14, { z: 4 }] }, { fresh: true, at, o: { p: p + T } }),
+      say('{m} runs there. Now it is under {p}!', { m: [0, 50, 73, , J] }, { at, o: { m: m + T, p: p + T } }),
+      say('And {f} is under {b}.', { r: low, h: ['båt', 50, 34, 32], m: [f, 50, 73, 14, { ...J, z: 4 }] }, { fresh: true, bg: 'water', at, o: { f: f + T, b: 'båt.the' } }),
+      say('Is {k} under the chair? No, it is next to it.', { s: ['stol', 58, 56, 42], r: ['ring', 58, 74, 14, { w: 14, h: 14, z: 3 }], k: [k, 24, 76, 13, { z: 4 }] }, { fresh: true, at, o: { k: k + T } }),
+      say('Now it creeps in. Now {k} is under the chair!', { k: [0, 58, 74, 11, J] }, { at, o: { k: k + T } }),
+    ];
+  });
+
+  // ---- only in Swedish ----------------------------------------------------------------------------------------
+  const MORE = { soffa: '🛋️', säl: '🦭', sallad: '🥗', macka: '🥪', is: '🧊', ris: '🍚', nos: '🐽', mor: '👩', far: '👨', mur: '🧱' }, pic = w => MORE[w] ? '#' + MORE[w] : w;
+  const long = c => c.toLowerCase().repeat(3), slow = w => w[0] + w[0] + w;
+
+  // The first sound is something the mouth does: shut lips for M, air on the hand for S. Whole words, no loose sounds.
+  film('sv.first~2', v => {
+    const [a, c, x1] = v.one([['mus', 'måne', 'morot'], ['måne', 'macka', 'mus'], ['morot', 'mus', 'mun'], ['macka', 'mun', 'måne']]), [s, x2] = v.one([['sol', 'sax'], ['soffa', 'sol'], ['säl', 'soffa'], ['sax', 'sallad'], ['sallad', 'säl']]);
+    const shut = v.one(0, 1), x = shut ? x1 : x2, at = [50, 18], M = ['#🙂', 26, 52, 30], S = ['#😬', 26, 52, 30], air = { p: ['#💨', 48, 62, 13], h: ['hand', 63, 60, 14] };
+    return [
+      say('Put a finger on your lips and say {a}: {b}.', { f: M, e: ['#👈', 34, 59, 13, { z: 3 }], a: [pic(a), 74, 56, 24] }, { at, o: { a, b: slow(a) } }),
+      say('Your lips are shut when you start! {b}.', { f: [0, , , , { fx: 'glow' }], a: [0, , , , J] }, { at, o: { b: slow(a) } }),
+      say('Say {c}: {b}. Shut lips again! It starts the same.', { a: [0, 62, 66, 18], c: [pic(c), 85, 66, 18] }, { at, o: { c, b: slow(c) } }),
+      say('Hold your hand by your mouth. Say {s}: {b}.', { f: S, h: ['hand', 63, 60, 14], s: [pic(s), 84, 58, 20] }, { fresh: true, at, o: { s, b: slow(s) } }),
+      say('Now the lips are open. Do you feel the air?', { ...air, f: [0, , , , { fx: 'glow' }] }, { at }),
+      say('{a}, {s}. Do they start the same? No!', { f: ['#🙂', 32, 42, 18], a: [pic(a), 32, 78, 15, shake], g: ['#😬', 68, 42, 18], s: [pic(s), 68, 78, 15, shake] }, { fresh: true, at, o: { a, s } }),
+      say('Now say {x}: {b}. What does your mouth do?', { x: [pic(x), 50, 78, 15, J] }, { at, o: { x, b: slow(x) } }),
+      shut ? say('The lips are shut! {x} starts just like {a}.', { x: [0, 15, , , J], a: [0, , , , J], f: [0, , , , { fx: 'glow' }] }, { at, o: { x, a } })
+        : say('The air streams out! {x} starts just like {a}.', { x: [0, 85, , , J], s: [0, , , , J], g: [0, , , , { fx: 'glow' }] }, { at, o: { x, a: s } }),
+    ];
+  });
+
+  // Blending is a slide: hold on to the sound all the way down. Whoever jumps off between the letters breaks the word.
+  film('sv.blend~2', v => {
+    const [w, x] = v.one([['SOL', 'IS'], ['ROS', 'IS'], ['RIS', 'SOL'], ['MUS', 'ROS'], ['FAR', 'IS'], ['MUR', 'SOL']]), at = [88, 16], L = w.toLowerCase(), N = x.toLowerCase();
+    // The slide goes down to the right; letter i sits on it and the player's animal rides just above.
+    const X = i => 18 + 24 * i, Y = i => 42 + 18 * i, letters = u => each(u.length, i => [['l' + i, ['=' + u[i], X(i), Y(i), 11, { r: 0 }]]]), ride = i => [0, X(i), Y(i) - 23], snd = (u, n = u.length) => [...u.slice(0, n)].map(long);
+    const slide = n => each(n * 2 - 1, i => [['r' + i, ['@rect.blue', r2(X(.56 * i - .1)), r2(Y(.56 * i - .1) + 7), 15.5, { r: 25, z: 1 }]]]), up = { m: ['me', X(0), Y(0) - 23, 11] };
+    return [
+      say('Here is a slide with three letters on it.', { ...slide(3), ...letters(w), ...up }, { at }),
+      say('We start at the top: {s}.', { l0: [0, , , , { fx: 'glow' }] }, { at, o: { s: snd(w, 1)[0] } }),
+      say('Do not let go of the sound! On we slide: {s}.', { m: ride(1), l1: [0, , , , { fx: 'glow' }] }, { at, o: { s: snd(w, 2).join('') } }),
+      say('All the way down: {s}. {a}!', { m: ride(2), l2: [0, , , , { fx: 'glow' }], p: [pic(L), 88, 74, 18] }, { at, o: { s: snd(w).join(''), a: L } }),
+      say('What if we stop at every letter: {s}. Thud!', { p: null, m: [0, 26, 86, , { r: 90 }], ...each(3, i => [['l' + i, [0, X(i) + 8 * i, Y(i) - 4 * i, , { ...shake, r: [-12, 10, -8][i] }]]]) }, { at, o: { s: snd(w).join(', ') } }),
+      say('Then the word breaks, and nobody hears what it is.', { q: ['#❓', 88, 40, 10], m: [...ride(0), , { r: 0 }] }, { at }),
+      say('Hold on to the sound all the way down: {s}. {a}!', { q: null, ...letters(w), m: [...ride(2), , J], p: [pic(L), 88, 74, 18] }, { at, o: { s: snd(w).join(''), a: L } }),
+      say('And now this word: {s}. {a}!', { ...slide(x.length), ...letters(x), m: ['me', ...ride(x.length - 1).slice(1), 11, J], p: [pic(N), 88, 74, 18] }, { fresh: true, at, o: { s: snd(x).join(''), a: N } }),
+    ];
+  });
+})();
+
+</script>
+<script>
 // What is solid, what rolls and how to walk around things. Plain numbers only: nothing here draws, speaks or knows
 // about islands, so it can be tested without a screen and reused by any world.
 'use strict';
@@ -5873,8 +6314,12 @@ KV.PLACES = {
 
   const settle = (all, kept) => { const done = [all[0]], cross = (a, b, c, d) => { const s = (p, q, r) => Math.sign((q.x - p.x) * (r.z - p.z) - (q.z - p.z) * (r.x - p.x)); return s(a, b, c) !== s(a, b, d) && s(c, d, a) !== s(c, d, b); }, near = (q, a, b) => { const vx = b.x - a.x, vz = b.z - a.z, t = KV.clamp(((q.x - a.x) * vx + (q.z - a.z) * vz) / (vx * vx + vz * vz || 1), 0, 1); return Math.sqrt((q.x - a.x - vx * t) ** 2 + (q.z - a.z - vz * t) ** 2); };
     for (const o of all) if (kept[o.id]) { [o.x, o.z] = kept[o.id]; done.push(o); }
-    for (const o of all) if (o.par && !kept[o.id]) { const p = o.par, a0 = p.par ? Math.atan2(p.z - p.par.z, p.x - p.par.x) : 0, fits = () => done.every(q => { const d = Math.sqrt((q.x - o.x) ** 2 + (q.z - o.z) ** 2); return d >= q.r + o.r + 5 && (q === p || near(q, p, o) > q.r + 2.5) && (!q.par || q.par === p || q === p ? !q.par || near(o, q.par, q) > o.r + 2.5 : near(o, q.par, q) > o.r + 2.5 && !cross(p, o, q.par, q)); });
-      find: for (let d = p.r + o.r + 8; d < 400; d += 3) for (let i = 0; i < 48; i++) { const a = a0 + (i % 2 ? 1 : -1) * (i + 1 >> 1) * Math.PI / 24; o.x = p.x + Math.cos(a) * d; o.z = p.z + Math.sin(a) * d; if (fits()) break find; } done.push(o); } };
+    for (const o of all) if (o.par && !kept[o.id]) { const p = o.par, a0 = p.par ? Math.atan2(p.z - p.par.z, p.x - p.par.x) : 0, fits = (g = 1) => done.every(q => { const d = Math.sqrt((q.x - o.x) ** 2 + (q.z - o.z) ** 2); return d >= q.r + o.r + 5 * g && (q === p || near(q, p, o) > q.r + 2.5 * g) && (!q.par || q.par === p || q === p ? !q.par || near(o, q.par, q) > o.r + 2.5 * g : near(o, q.par, q) > o.r + 2.5 * g && !cross(p, o, q.par, q)); });
+      find: for (let d = p.r + o.r + 8; d < 400; d += 3) for (let i = 0; i < 48; i++) { const a = a0 + (i % 2 ? 1 : -1) * (i + 1 >> 1) * Math.PI / 24; o.x = p.x + Math.cos(a) * d; o.z = p.z + Math.sin(a) * d; if (fits()) { o.ok = 1; break find; } }
+      // No room with a good distance to everything: look closer, and stand a little tighter.
+      if (!o.ok) look: for (const g of [.8, .5, .3]) for (let d = p.r + o.r + 8; d < 400; d += 2) for (let i = 0; i < 180; i++) { const a = a0 + i * Math.PI / 90; o.x = p.x + Math.cos(a) * d; o.z = p.z + Math.sin(a) * d; if (fits(g)) { o.ok = 1; break look; } }
+      // Still none, as when all ways out from home are taken: never on top of another island, and across as few bridges as can be. `tests.html#graph` then asks for a better home.
+      if (!o.ok) { let best = 1e9, at; for (let d = p.r + o.r + 8; d < 160; d += 4) for (let i = 0; i < 90; i++) { const a = a0 + i * Math.PI / 45; o.x = p.x + Math.cos(a) * d; o.z = p.z + Math.sin(a) * d; if (done.some(q => Math.sqrt((q.x - o.x) ** 2 + (q.z - o.z) ** 2) < q.r + o.r + 3)) continue; const n = d / 200 + done.filter(q => q !== p && near(q, p, o) < q.r + 1).length * 3 + done.filter(q => q.par && q !== p && (near(o, q.par, q) < o.r + 1 || q.par !== p && cross(p, o, q.par, q))).length; if (n < best) { best = n; at = [o.x, o.z]; } } if (at) [o.x, o.z] = at; } done.push(o); } };
   // Made once for each language and world, and shared by the map and by everybody who plays there.
   const made = {}; KV.places = (world = 'home') => { const k = KV.lang + '/' + world, n = KV.order.filter(id => KV.nodes[id].world === world).length; if (made[k]?.all.length !== n + 1) made[k] = KV.layout(world); for (const o of made[k].all) if (o.n) o.n = KV.nodes[o.id]; return made[k]; };
 
@@ -6127,8 +6572,8 @@ KV.PLACES = {
       const add = j => { if (!pool || done) return; pool--; n[j]++; S.fx('pop', n[j] - 1); if (!k.share) S.say(String(n[j])); draw(); };
       const ok = btn(KV.icon('check'), 'go', () => { if (done) return; if (n.every((c, j) => c === k.baskets[j].want)) { done = 1; api.win(B); } else api.miss(B); }); ok.setAttribute('aria-label', t('Done')); draw(); box.append(P, B, ok);
       return { next: () => { const over = n.findIndex((c, j) => c > k.baskets[j].want); if (over >= 0) return B.children[over].querySelector('.inside').lastChild; const j = n.indexOf(Math.min(...n)); return n[j] < k.baskets[j].want ? B.children[j].querySelector('.weave') : ok; } }; },
-    build(k, box, api) { const N = k.slots.length, put = Array(N).fill(null), multi = k.reuse || (k.free && !k.once), Sl = $('', 'slots'), T = $('', 'tiles'); let lock;
-      const tiles = k.tiles.map((v, i) => btn(KV.vis(v), 'tile', () => { if (lock || (!multi && put.includes(i))) return; const j = put.indexOf(null); if (j < 0) return; put[j] = i; S.fx('pop', j); if (nameOf(v) && k.free) S.say(nameOf(v)); draw(); if (!put.includes(null)) check(); })); T.append(...tiles);
+    build(k, box, api) { const N = k.slots.length, put = k.start ? [...k.start] : Array(N).fill(null), multi = k.reuse || (k.free && !k.once), Sl = $('', 'slots'), T = $('', 'tiles'); let lock;
+      const tiles = k.tiles.map((v, i) => btn(KV.vis(v), 'tile', () => { if (lock || (!multi && put.includes(i))) return; let j = put.indexOf(null); if (j < 0 && k.start) j = put.findIndex((q, j) => !same(k.tiles[q], k.slots[j])); /* a new letter takes the place of the old one */ if (j < 0) return; put[j] = i; S.fx('pop', j); if (nameOf(v) && k.free) S.say(nameOf(v)); draw(); if (!put.includes(null)) check(); })); T.append(...tiles); if (k.names) { tiles.forEach((b, i) => b._say = nameOf(k.tiles[i])); api.names = tiles; }
       const draw = () => { Sl.innerHTML = ''; put.forEach((i, j) => Sl.append(btn(i === null ? '' : KV.vis(k.tiles[i]), 'slot' + (i === null ? '' : ' full'), () => { if (lock || i === null) return; put[j] = null; S.fx('tap'); draw(); }))); tiles.forEach((b, i) => b.classList.toggle('used', !multi && put.includes(i))); };
       const check = async () => { lock = 1; const good = k.free ? k.check(put) : put.every((i, j) => same(k.tiles[i], k.slots[j])); await wait(350); if (good) { [...Sl.children].forEach(e => e.classList.add('right')); if (typeof k.after === 'function') k.after = k.after([...put]); return api.win(Sl); }
         put.forEach((i, j) => { if (k.free || !same(k.tiles[i], k.slots[j])) { Sl.children[j].classList.add('bad'); put[j] = null; } }); api.miss(Sl); await wait(450); lock = 0; draw(); };
@@ -6148,11 +6593,19 @@ KV.PLACES = {
     line(k, box, api) { const n = k.hi - k.lo, L = $('', 'numline'), pos = v => (v - k.lo) / n * 100, frog = $(KV.vis({ t: 'pic', id: 'groda' }), 'frog'); let busy; frog.style.left = '0%'; const ticks = []; for (let v = k.lo; v <= k.hi; v++) { const lab = v === k.lo || v === k.hi || (v - k.lo) % k.every === 0, b = btn(`<i></i>${lab ? `<b>${v}</b>` : ''}`, 'tick' + (lab ? ' lab' : ''), async () => { if (busy) return; busy = 1; frog.style.left = pos(v) + '%'; frog.classList.add('hop'); S.fx('pop', v); await wait(520); frog.classList.remove('hop'); if (v === k.want) return api.win(b); api.miss(frog); busy = 0; }); b.style.left = pos(v) + '%'; b.style.width = 100 / n + '%'; b.setAttribute('aria-label', String(v)); ticks.push(b); }
       L.append(...ticks, frog); box.append(L); return { next: () => ticks[k.want - k.lo] }; },
     clap(k, box, api) { let n = 0, tm, done; const C = $('', 'claps big'), draw = () => C.innerHTML = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/></svg>'.repeat(n); const d = btn('<svg viewBox="0 0 200 150"><path d="M20 45v55q0 40 80 40t80-40V45z" fill="#c23a2b"/><path d="M20 60l27 70 27-62 26 72 26-72 27 62 27-70" fill="none" stroke="#f5d98a" stroke-width="6"/><ellipse cx="100" cy="45" rx="80" ry="32" fill="#fbf3e0" stroke="#f5b921" stroke-width="8"/></svg>', 'drum', () => { if (done) return; n++; S.fx('drum'); draw(); clearTimeout(tm); tm = setTimeout(() => { if (done || !box.isConnected) return; if (n === k.n) { done = 1; api.win(d); } else { n = 0; api.miss(d); setTimeout(draw, 500); } }, 1500); }); d.setAttribute('aria-label', t('Drum')); box.append(C, d); return { next: () => n < k.n ? d : null, pace: 420 }; },
-    type(k, box, api) { let s = ''; const O = $('', 'typed'), P = $('', 'pad'), draw = () => { O.textContent = s || '?'; O.classList.toggle('none', !s); }, key = {}; for (const c of k.pad === 5 ? [1, 2, 3, 4, 5, 'x', 'ok'] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 'x', 0, 'ok']) P.append(key[c] = btn(c === 'x' ? KV.icon('undo') : c === 'ok' ? KV.icon('check') : c, 'num' + (c === 'ok' ? ' okk' : ''), () => { if (c === 'x') s = s.slice(0, -1); else if (c === 'ok') { if (!s) return; if (s === k.want) return api.win(O); api.miss(O); s = ''; } else if (s.length < 3) s += c; S.fx('tap'); draw(); })); key.x.setAttribute('aria-label', t('Undo')); key.ok.setAttribute('aria-label', t('Done')); draw(); box.append(O, P);
+    type(k, box, api) { let s = ''; const O = $('', 'typed'), P = $('', 'pad'), draw = () => { O.textContent = s || '?'; O.classList.toggle('none', !s); }, key = {}; for (const c of k.pad === 5 ? [1, 2, 3, 4, 5, 'x', 'ok'] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 'x', 0, 'ok']) P.append(key[c] = btn(c === 'x' ? KV.icon('undo') : c === 'ok' ? KV.icon('check') : c, 'num' + (c === 'ok' ? ' okk' : ''), () => { if (c === 'x') s = s.slice(0, -1); else if (c === 'ok') { if (!s) return; if (s === k.want) return api.win(O); api.miss(O, k.why?.[s]); s = ''; } else if (s.length < 3) s += c; S.fx('tap'); draw(); })); key.x.setAttribute('aria-label', t('Undo')); key.ok.setAttribute('aria-label', t('Done')); draw(); box.append(O, P);
       return { next: () => s === k.want ? key.ok : k.want.startsWith(s) ? key[k.want[s.length]] : key.x }; },
     pairs(k, box, api) { const all = KV.rng(Math.random() * 1e9 | 0).shuffle(k.pairs.flatMap((p, i) => p.map(o => ({ ...o, i })))); let sel = null, left = k.pairs.length; const W = $('', 'pairs'), els = all.map((o, j) => btn(KV.vis(o.v), 'card', () => { const e = els[j]; if (e.classList.contains('gone')) return; if (o.say) S.say(o.say); if (sel === null || sel === j) { sel = sel === j ? null : j; els.forEach((x, q) => x.classList.toggle('sel', q === sel)); return S.fx('tap'); }
       const a = els[sel], b = all[sel]; sel = null; els.forEach(x => x.classList.remove('sel')); if (b.i === o.i) { a.classList.add('gone'); e.classList.add('gone'); S.fx('good'); if (!--left) api.win(W); } else api.miss(e); })); W.append(...els); box.append(W); api.lenient = true;
       return { next: () => sel !== null ? els[all.findIndex((o, j) => j !== sel && o.i === all[sel].i)] : els.find(e => !e.classList.contains('gone')) }; },
+    // One picture with places that glow. Drag somebody there, or tap the place. The place in a box is its side: it opens when somebody goes in. Where nothing is asked for, every place is right.
+    spot(k, box, api) { const B = $('', 'spotBox'), who = $(KV.vis({ t: 'pic', id: k.who }), 'spotWho'), Pic = $(''), els = {}; let busy, from = null;
+      const draw = r => { Pic.innerHTML = KV.vis({ t: 'scene', b: k.on, a: k.who, r, wide: true }); B.classList.toggle('done', !!r); who.classList.toggle('gone', !!r); }; B.append(Pic);
+      const put = async r => { if (busy) return; busy = 1; S.fx('pop', 2); draw(r); if (!k.want || r === k.want) { if (typeof k.after === 'function') k.after = k.after(r); return api.win(B); } api.miss(B); await wait(900); draw(); busy = 0; };
+      for (const r of k.places) { const [x, foot, z] = KV.placeIn(k.on, r), b = btn('', 'place', () => put(r)); b.style.left = x + (r === 'beside' ? 0 : 20) + '%'; b.style.top = (r === 'in' ? 78 : foot - z * .42 - (r === 'on' ? 3 : 0)) / .98 + '%'; b.setAttribute('aria-label', t('Choice')); els[r] = b; B.append(b); } draw();
+      who.onpointerdown = ev => { if (busy) return; from = [ev.clientX, ev.clientY]; who.setPointerCapture?.(ev.pointerId); who.classList.add('hold'); }; who.onpointermove = ev => { if (from) who.style.transform = `translate(${ev.clientX - from[0]}px,${ev.clientY - from[1]}px)`; };
+      who.onpointercancel = () => { from = null; who.style.transform = ''; who.classList.remove('hold'); }; who.onpointerup = ev => { if (!from) return; who.onpointercancel(); const far = r => { const q = els[r].getBoundingClientRect(); return Math.hypot(q.left + q.width / 2 - ev.clientX, q.top + q.height / 2 - ev.clientY) / q.width; }, r = k.places.reduce((a, b) => far(b) < far(a) ? b : a); if (far(r) < .9) put(r); };
+      box.append(B, who); return { next: () => els[k.want || k.places[0]] }; },
     // Bubbles to pop: the very first thing a tiny player does.
     pop(k, box, api) { let left = k.n; const W = $('', 'bubbles'), els = [...Array(k.n)].map((_, i) => { const b = btn(KV.vis({ t: 'pic', id: k.items[i] }), 'bubble', () => { if (b.classList.contains('gone')) return; b.classList.add('gone'); S.fx('pop', i * 2); Play.sparkle(b); if (!--left) api.win(W); }); return b; }); W.append(...els); box.append(W); return { next: () => els.find(b => !b.classList.contains('gone')) }; },
     trace(k, box, api) { const NS = 'http://www.w3.org/2000/svg', P = KV.GLYPH[k.glyph], svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('class', 'trace'); svg.innerHTML = P.map(d => `<path class="road${k.faint ? ' faint' : ''}" d="${d}"/>`).join('') + P.map(d => `<path class="ink" d="${d}"/>`).join('') + '<circle class="dot0" r="6"/>'; const T = $('', 'traceBox'); T.append(svg); box.append(T);
@@ -6169,21 +6622,29 @@ KV.PLACES = {
   const heard = v => { const L = KV.L[KV.lang]; if (v.t === 'pic' && v.id) { const w = KV.lex(v.id, KV.lang); return [w.sg, w.def, w.pl].map(x => x.toLocaleLowerCase(KV.lang).replace(/\s/g, '')); } if (v.t === 'yes' || v.t === 'no') return L.hear?.[v.t] || []; const n = v.t === 'dots' ? String(v.n) : v.t === 'text' ? v.s : ''; return /^\d+$/.test(n) ? [n, L.nums?.[n]].filter(Boolean) : []; };
   const plain = x => x.toLocaleLowerCase(KV.lang).replace(/[^\p{L}\p{N}]/gu, ''), words = x => x.split(/\s+/).map(plain).filter(Boolean);
   const close = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, miss = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++miss > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } } return miss + (a.length - i) + (b.length - j) <= 1; };
-  // Runs one task. mode: '' normal, 'place' (one quiet try, no hints), 'demo' (Lysa does it).
+  // How many times something is touched until a task is done, when nothing goes wrong. Used for doing one together.
+  const moves = k => ({ sort: () => k.items.length, pairs: () => 2 * k.pairs.length, build: () => k.free ? 0 : k.start ? 2 : k.slots.length, give: () => 1 + k.baskets.reduce((s, b) => s + b.want - (b.has || 0), 0), type: () => k.want.length + 1, path: () => k.best.length + 1 }[k.type] || (() => 1))();
+  // Runs one task. mode: '' normal, 'place' (one quiet try, no hints), 'demo' (Lysa does it), 'most' and 'first' (together: Lysa does all but the last move, or
+  // only the first).
   const one = (k, mode, token) => new Promise(async res => {
     const show = el('qShow'), box = el('qDo'), ask = el('qAsk'), help = el('qHelp'), txt = Array.isArray(k.say) ? k.say.map(p => p.s).join('') : k.say; let miss = 0, over = false, why;
-    show.innerHTML = k.show ? KV.vis(k.show) : ''; show.hidden = !k.show; help.innerHTML = ''; help.hidden = true; box.innerHTML = ''; box.className = 'do ' + k.type; ask.textContent = k.hide && mode !== 'demo' ? '' : txt; box.inert = mode === 'demo';
-    const speak = async () => { KV.World.talk = 1; const r = await S.say(k.say); if (r && api.names && !over) for (const b of api.names) { if (over || token.dead) break; b.classList.add('hear'); await S.say(b._say); b.classList.remove('hear'); } KV.World.talk = 0; }; Play.again = speak; show.querySelectorAll('[data-say]').forEach(b => b.onclick = speak);
+    show.innerHTML = k.show ? KV.vis(k.show) : ''; show.hidden = !k.show; help.innerHTML = ''; help.hidden = true; box.innerHTML = ''; box.className = 'do ' + k.type; // `hide`: the words would give the answer away to whoever compares letters, so they are only spoken. But a question that nobody can hear is no question.
+    const write = () => { ask.textContent = k.hide && mode !== 'demo' && S.audible(KV.lang) ? t('Listen and choose!') : txt; }; write(); box.inert = mode === 'demo'; const lysa = on => { el('qFilm').disabled = el('qSay').disabled = on; }; lysa(['demo', 'most', 'first'].includes(mode)); // nobody interrupts while Lysa has the turn
+    const speak = async () => { KV.World.talk = 1; const r = await S.say(k.say); if (r && api.names && !over) for (const b of api.names) { if (over || token.dead) break; b.classList.add('hear'); const on = await S.say(b._say); b.classList.remove('hear'); if (on === false) break; /* somebody tapped: listen to that instead */ } KV.World.talk = 0; if (!over && !token.dead) write(); }; Play.again = speak; Play.listen = () => { if (S.mute) el('mute').click(); /* whoever asks to hear it wants the sound on */ return speak(); }; show.onclick = k.hide ? Play.listen : null; show.querySelectorAll('[data-say]').forEach(b => b.onclick = k.hide ? null : Play.listen);
+    // Nothing happens for a while: the question comes once more by itself, twice at most.
+    let touched = 0; for (const e of ['pointerdown', 'click']) el('quest').addEventListener(e, () => touched++, { signal: token.ac.signal });
+    const nudge = async () => { for (let n = 0; n < 2 && !over && !token.dead;) { const was = touched; await wait(14000); if (over || token.dead) return; if (was !== touched || document.hidden || KV.World.talk || !el('film').hidden || mic.classList.contains('on')) continue; n++; await speak(); } };
     let c = 0; show.querySelectorAll('.it').forEach(i => i.addEventListener('click', () => { if (k.show.t !== 'dots' && k.show.t !== 'groups') return; if (!i.classList.contains('cnt')) { i.classList.add('cnt'); S.fx('pop', c); S.say(String(++c)); } }));
     const end = ok => { if (over) return; over = true; res({ ok, guess: k.guess, why }); };
     const api = {
       async win(e) { if (over) return; box.inert = true; S.fx('good'); KV.World.cheer(KV.World.quest); if (mode !== 'demo') { KV.World.joy = KV.World.t; sparkle(e); } const a = mode === 'place' ? null : k.after || t(praise[Math.random() * praise.length | 0]); if (a) await S.say(a); await wait(mode === 'place' ? 450 : 260); end(miss === 0 || (api.lenient && miss === 1)); },
       async miss(e, y) { if (over) return; miss++; why ||= y; S.fx('hmm'); e?.classList?.add('shake'); setTimeout(() => e?.classList?.remove('shake'), 500); if (mode === 'place') { if (api.lenient && miss < 2) return; box.inert = true; await S.say(t('Thanks! Let us try another.')); return end(false); }
-        KV.World.cheer(KV.World.quest, true); if (miss === 1) { if (k.help) { help.innerHTML = KV.vis(k.help); help.hidden = false; } S.say(k.hint || t('Try again. You can do it!')); }
+        KV.World.cheer(KV.World.quest, true); if (miss === 1) { if (k.help) { help.innerHTML = KV.vis(k.help); help.hidden = false; fit(); } S.say(k.hint || t('Try again. You can do it!')); }
         else { const n = w.next(); if (n) { glow(n); if (miss === 2) { el('qFilm').classList.add('pulse'); S.say(t('Look, I will help you.')); } } else if (miss > 3) { box.inert = true; await S.say(t('That was a tricky one. Let us do another!')); end(false); } else S.say(k.hint || t('Try again. You can do it!')); } },
     };
+    const touch = async (n, ms) => { const hand = el('hand'), r = n.getBoundingClientRect(), q = el('quest').getBoundingClientRect(); hand.hidden = false; hand.style.transform = `translate(${r.left - q.left + r.width / 2}px,${r.top - q.top + r.height / 2}px)`; await wait(ms); };
     const glow = n => { box.querySelectorAll('.glow').forEach(x => x.classList.remove('glow')); n?.classList.add('glow'); };
-    const w = UI[k.type](k, box, api); Play.now = { k, w, api, mode }; box.addEventListener('click', () => { if (miss > 1 && !over) setTimeout(() => !over && glow(w.next()), 60); }, { signal: token.ac.signal });
+    const w = UI[k.type](k, box, api); Play.now = { k, w, api, mode }; box.addEventListener('click', () => { if (miss > 1 && !over) setTimeout(() => !over && glow(w.next()), 60); }, { signal: token.ac.signal }); fit();
     // Spoken answers: only a right answer is acted on, and a misheard one never counts against anybody.
     const mic = el('qMic'), known = KV.may('listen') && S.canListen && mode !== 'demo' && !Array.isArray(k.say) ? k.type === 'pick' ? k.opts.map(o => [heard(o.v), o.ok]) : k.type === 'type' ? [[heard({ t: 'text', s: k.want }), true]] : [] : [];
     const right = known.filter(x => x[1]).flatMap(x => x[0]), other = [...known.filter(x => !x[1]).flatMap(x => x[0]), ...(right.some(x => /^\d+$/.test(x)) ? Object.entries(KV.L[KV.lang].nums || {}).flat() : [])].filter(x => !right.includes(x));
@@ -6193,32 +6654,53 @@ KV.PLACES = {
       const fits = (x, W) => W.some(y => x === y || y.length > 3 && x.length > 3 && close(y, x)), read = x => { if (right.includes(plain(x))) return 1; const l = words(x).filter(y => right.includes(y) || other.includes(y) || fits(y, right)).pop(); return !l ? 0 : right.includes(l) || !other.includes(l) ? 1 : -1; }, got = r.map(read);
       if (got[0] === 1 || got[0] === 0 && got.includes(1)) for (let i = 0; i < 5 && !over && !box.inert; i++) { w.next()?.click(); await wait(120); } else { if (got.includes(-1)) k.guess = Math.min(.85, (k.guess || 0) + .2); S.say(t('I did not quite hear. Say it again, or tap!')); } };
     token.kill = () => { over = true; res(null); };
-    if (mode === 'demo') { await S.say(t('Watch me first!')); await speak(); const hand = el('hand'); hand.hidden = false; for (let i = 0; i < 24 && !over && !token.dead; i++) { const n = w.next(); if (!n) { await wait(300); if (k.type === 'clap') continue; break; } const r = n.getBoundingClientRect(), q = el('quest').getBoundingClientRect(); hand.style.transform = `translate(${r.left - q.left + r.width / 2}px,${r.top - q.top + r.height / 2}px)`; await wait(w.pace || 700); if (over || token.dead) break; box.inert = false; n.click(); box.inert = true; await wait(w.pace ? 60 : 260); } hand.hidden = true; }
-    else speak();
+    if (mode === 'demo') { await S.say(t('Watch me first!')); if (over || token.dead) return; await speak(); for (let i = 0; i < 24 && !over && !token.dead; i++) { const n = w.next(); if (!n) { await wait(300); if (k.type === 'clap') continue; break; } await touch(n, w.pace || 700); if (over || token.dead) break; box.inert = false; n.click(); box.inert = true; await wait(w.pace ? 60 : 260); } el('hand').hidden = true; }
+    // Done together: Lysa thinks aloud and begins, the child finishes. Where there is only one thing to touch, she takes wrong answers away until two are left.
+    else if (mode === 'most' || mode === 'first') { box.inert = true; await S.say(t('We do this one together!')); if (over || token.dead) return; await speak(); if (over || token.dead) return; if (k.hint && typeof k.hint === 'string') await S.say(k.hint);
+      if (k.type === 'pick') for (const b of [...box.querySelectorAll('.card')].filter(b => b !== w.next()).slice(1)) { if (over || token.dead) return; await wait(500); b.disabled = true; S.fx('tap'); }
+      else for (let i = Math.min(moves(k) - 1, mode === 'first' ? 1 : 24); i > 0 && !over && !token.dead; i--) { const n = w.next(); if (!n) break; await touch(n, 700); if (over || token.dead) return; box.inert = false; n.click(); box.inert = true; await wait(k.type === 'sort' ? 900 : 320); }
+      el('hand').hidden = true; if (over || token.dead) return; box.inert = false; lysa(false); if (k.type !== 'spot' && k.type !== 'pick') glow(w.next()); /* a choice is left to the child */ S.say(t('Now you!')); }
+    else speak().then(nudge);
   });
   const praise = ['Yes!', 'Well done!', 'Exactly!', 'You did it!', 'Great thinking!'];
   const sparkle = e => { const r = e?.getBoundingClientRect?.(); if (!r) return; for (let i = 0; i < 14; i++) { const s = document.createElement('i'); s.className = 'spark'; const a = Math.random() * 6.28, d = 60 + Math.random() * 110; s.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;background:${['#f5b921', '#fff', '#ff8f7a', '#7fd6ff'][i % 4]}`; document.body.append(s); setTimeout(() => s.remove(), 800); } };
   Play.sparkle = sparkle;
 
+  // On a small screen everything must be seen at once, because a small child does not think of scrolling: the pictures shrink until it fits, and what is
+  // touched only a little, so that fingers still hit it.
+  const fit = () => { const st = el('quest').querySelector('.stage'), a = [el('qShow'), el('qHelp')], b = el('qDo'), over = () => st.scrollHeight > st.clientHeight + 2; for (const x of [...a, b]) x.style.zoom = ''; if (!st.clientHeight) return; let z = 1; while (over() && z > .46) { z -= .06; for (const x of a) x.style.zoom = z; } z = 1; if (!/trace|line|spot/.test(b.className)) while (over() && z > .76) { z -= .06; b.style.zoom = z; } };
+  addEventListener('resize', () => Play.open && fit());
+
   const stones = (n, i, res) => el('qSteps').innerHTML = [...Array(n)].map((_, j) => `<i class="${j < i ? (res[j] ? 'ok' : 'tried') : j === i ? 'now' : ''}"></i>`).join('');
-  const openPanel = (id, colour) => { Play.open = true; KV.World.quest = id; KV.World.mode = 'quest'; el('quest').style.setProperty('--c', colour); el('quest').hidden = false; document.body.classList.add('questing'); el('qFilm').hidden = !KV.Film.of[id]; el('qFilm').classList.remove('pulse'); el('qFilm').onclick = async () => { if (await lesson(id) && Play.open) Play.again?.(); }; };
+  const openPanel = (id, colour) => { Play.open = true; KV.World.quest = id; KV.World.mode = 'quest'; el('quest').style.setProperty('--c', colour); el('quest').hidden = false; document.body.classList.add('questing'); el('qFilm').hidden = !KV.Film.of[id]; el('qFilm').classList.remove('pulse'); el('qFilm').onclick = async () => { if (await lesson(id, 'any') && Play.open) Play.again?.(); }; };
   // Every showing is cast a little differently: other animals, things and numbers.
-  const lesson = async id => { const s = KV.eng?.s, seen = s ? (s.films ||= {})[id] || 0 : 0; const ok = await KV.Film.play(id, seen); if (ok && s) { s.films[id] = seen + 1; KV.save(); } return ok; };
-  Play.close = () => { KV.Film.close(); Play.token && (Play.token.dead = true, Play.token.ac.abort(), Play.token.kill?.()); S.stop(); Play.open = false; KV.World.talk = 0; KV.World.quest = null; if (KV.World.mode === 'quest') KV.World.mode = 'play'; el('quest').hidden = true; el('hand').hidden = true; document.body.classList.remove('questing'); };
+  // An island may have a second film, `id~2`, that explains the same idea with another picture. It is there for whoever got stuck; from then on the button shows them in turn.
+  const lesson = async (id, which) => { const s = KV.eng?.s, n = f => s ? (s.films ||= {})[f] || 0 : 0, two = id + '~2', f = KV.Film.of[two] && (which === 2 || which === 'any' && n(two) && n(two) < n(id)) ? two : id, seen = n(f), ok = await KV.Film.play(f, seen); if (ok && s) { s.films[f] = seen + 1; KV.save(); } return ok; };
+  Play.close = () => { KV.Film.close(); Play.token && (Play.token.dead = true, Play.token.ac.abort(), Play.token.kill?.()); S.stop(); Play.open = false; KV.World.talk = 0; KV.World.quest = null; if (KV.World.mode === 'quest') KV.World.mode = 'play'; el('quest').hidden = true; el('hand').hidden = true; el('qFilm').disabled = el('qSay').disabled = false; document.body.classList.remove('questing'); };
   const begin = () => { Play.token && (Play.token.dead = true); return Play.token = { dead: false, ac: new AbortController() }; };
 
   // A quest at one island. Resolves to what happened, for the world to react to.
   Play.quest = async (eng, id) => { const token = begin(), n = KV.nodes[id], R = KV.rng(Date.now() & 0xffffff), out = { keys: [], gems: 0, up: [], shine: [] }, res = []; openPanel(id, n.pack.colour); const plan = eng.questPlan(id); el('qKey').innerHTML = Play.keyFace(eng, id);
     // A new idea starts with its lesson. The film button brings it back at any time.
     if (!eng.st(id).k && !(eng.s.films ||= {})[id] && KV.Film.of[id]) { if (!await lesson(id) || token.dead) return null; }
-    if (!eng.st(id).n) { const k = KV.puzzle(n.steps[0], 0, R); if (k.type !== 'trace' && !k.free) { stones(plan.length, -1, res); await one(k, 'demo', token); if (token.dead) return null; await S.say(t('Now you!')); if (token.dead) return null; } }
-    for (let i = 0; i < plan.length; i++) { const q = plan[i], { step, i: si, d } = eng.nextStep(q); stones(plan.length, i, res); if (q !== id) await S.say(t('Do you remember this one?')); if (token.dead) return null; const r = await one(KV.puzzle(step, d, R, eng.tools()), '', token); if (!r || token.dead) return null;
-      const was = eng.st(q).b, ev = eng.answer(q, { ...r, b: step.b, rep: step.rep, i: si }); res.push(r.ok); KV.save(); if (eng.st(q).b !== was) { out.gems++; el('qKey').innerHTML = Play.keyFace(eng, id); el('qKey').classList.add('pulse'); setTimeout(() => el('qKey').classList.remove('pulse'), 900); S.fx('shell'); }
+    if (!eng.st(id).n) { const k = KV.puzzle(n.steps[0], 0, R); if (k.type !== 'trace' && !k.free) { stones(plan.length, -1, res); await one(k, 'demo', token); if (token.dead) return null; await S.say(t('Now you!')); if (token.dead) return null; (eng.s.ways ||= {})[k.type] = 1; } }
+    // An explanation that is due comes before the next puzzle, and is never scored: one puzzle done together, or another film.
+    // Whoever leaves in the middle gets it the next time.
+    const explain = async i => { const w = eng.explain(id); if (!w) return true; let ok; if (w === 'film' || w === 'again') ok = !!await lesson(id, w === 'film' ? 2 : 1) && !token.dead; else { stones(plan.length, i, res); ok = await together(w === 'start' ? 'first' : 'most'); } if (!ok) eng.st(id).w ||= w; KV.save(); return ok; };
+    const together = async how => { const x = eng.nextStep(id); let k; for (let j = 0; j < 9; j++) { k = eng.draw(id, x, R); if (!k.free && k.type !== 'trace' && !(k.type === 'spot' && !k.want)) break; k = null; } if (!k) return true; eng.met(id, k.sig); if (k.type === 'clap') { await one({ ...k }, 'demo', token); if (token.dead) return false; } return !!await one(k, how, token) && !token.dead; };
+    for (let i = 0; i < plan.length; i++) { const q = plan[i]; if (q === id && !await explain(i)) return null; const x = eng.nextStep(q), { step, i: si, d } = x; stones(plan.length, i, res); if (q !== id) await S.say(t('Do you remember this one?')); if (token.dead) return null; const k = eng.draw(q, x, R);
+      // A way of answering that this child has not met yet, such as sorting or laying letters: Lysa shows it first, by herself, with another puzzle.
+      const ways = eng.s.ways ||= {}; if (!ways[k.type]) { if (!['pick', 'trace', 'pop'].includes(k.type) && !k.free) { let j, m = 0; do j = KV.puzzle(step, 0, R); while (KV.sig(j) === k.sig && ++m < 9); await one(j, 'demo', token); if (token.dead) return null; await S.say(t('Now you!')); if (token.dead) return null; } ways[k.type] = 1; }
+      const r = await one(k, '', token); if (!r || token.dead) return null;
+      const was = eng.st(q).b, ev = eng.answer(q, { ...r, b: step.b, rep: step.rep, i: si, more: x.more, sig: k.sig }); res.push(r.ok); KV.save(); if (eng.st(q).b !== was) { out.gems++; el('qKey').innerHTML = Play.keyFace(eng, id); el('qKey').classList.add('pulse'); setTimeout(() => el('qKey').classList.remove('pulse'), 900); S.fx('shell'); }
       if (eng.key(q) === eng.key(id)) el('qKey').innerHTML = Play.keyFace(eng, id); if (ev.shine) { out.shine.push(ev.shine); S.fx('leaf'); }
       if (ev.up) out.up.push(...ev.up); if (ev.key) { out.keys.push(q); if (q === id) break; } if (ev.back) out.back = ev.back; if (ev.detour) { out.detour = ev.detour; break; } }
+    // Enough of this island for today. It never ends on a miss: then the last one is done together.
+    if (eng.resting(id) && !out.keys.length && !out.detour) { out.rest = true; if (!res.at(-1) && !await together('most')) return null; }
     stones(plan.length, plan.length, res); out.right = res.filter(Boolean).length; Play.close(); return out; };
   // For authors: KV.Play.preview('num.add5', 0) shows one step on its own, without touching the learner's history.
-  Play.preview = (id, i = 0, d = .5, seed = Date.now()) => { Play.close(); const token = begin(), n = KV.nodes[id]; openPanel(id, n.pack.colour); el('qKey').innerHTML = Play.keyFace(KV.eng, id); stones(5, 2, [true, false]); return one(KV.puzzle(n.steps[i], d, KV.rng(seed)), '', token); };
+  // Extra steps come after the usual ones: KV.Play.preview('num.bond10', 4) is the first of them.
+  Play.preview = (id, i = 0, d = .5, seed = Date.now(), mode = '') => { Play.close(); const token = begin(), n = KV.nodes[id]; openPanel(id, n.pack.colour); el('qKey').innerHTML = Play.keyFace(KV.eng, id); stones(5, 2, [true, false]); return one(KV.puzzle([...n.steps, ...n.more || []][i], d, KV.rng(seed)), mode, token); };
   // For the smallest: how to tap and how to trace, shown first and then tried. Nothing here is scored.
   Play.warmup = async () => { const token = begin(); openPanel('hub', '#0e5f6e'); el('qKey').innerHTML = ''; const T = [{ type: 'pop', n: 3, items: ['boll', 'fisk', 'groda'], say: t('Pop the bubbles with your finger!') }, { type: 'trace', glyph: '~', say: t('Hold your finger on the light and follow the path.') }];
     for (const [i, k] of T.entries()) { stones(2, i, [true]); if (k.type === 'pop') { await one(k, 'demo', token); if (token.dead) return; await S.say(t('Now you!')); if (token.dead) return; } if (!await one(k, '', token) || token.dead) return; } Play.close(); };
@@ -6295,7 +6777,7 @@ KV.Adult = (() => {
     const lv = LV.map((n, i) => { const r = q.filter(x => x[2] === i + 1); return [n, r.length, r.filter(x => x[3]).length]; }), mx = Math.max(1, ...lv.map(x => x[1]));
     host.innerHTML = `<header class="abar"><button type="button" id="aClose" class="round">${KV.icon('close')}</button>${KV.face(s.animal, s.color)}<label class="nm"><span>${e(a('Name (stays on this device)'))}</span><input id="aName" maxlength="24" autocomplete="off" spellcheck="false" value="${e(s.name)}" placeholder="${e(a('Add a name'))}"></label><label class="lg"><span>${e(a('This page in'))}</span><select id="aLang">${Object.entries(KV.L).map(([k, v]) => `<option value="${k}"${k === KV.settings.adult ? ' selected' : ''}>${e(v.name)}</option>`).join('')}</select></label></header>
       <main><section class="now"><div class="figs"><p><b>${gold.length}</b>${e(a('gold keys earned'))}</p><p><b>${keys.length - gold.length}</b>${e(a('silver keys, assumed from the first walk'))}</p><p><b>${q.length}</b>${e(a('puzzles tried. Days played: {days}', { days }))}</p><p><b>${right === null ? '–' : right + '%'}</b>${e(a('right on the first try (80% is ideal)'))}</p></div>
-      <div class="three"><div><h2>${e(a('Ready to learn next'))}</h2>${list(fr.map(r => r.id), a('Everything open so far is learned.'))}</div><div><h2>${e(a('Needs a little support'))}</h2>${list([...new Set([...(s.detour ? [s.detour.to] : []), ...hard])], a('Nothing is causing trouble right now.'))}${s.detour ? `<p class="quiet">${e(a('Strengthening "{to}" first, because "{from}" was too hard.', { to: nm(s.detour.to), from: nm(s.detour.from) }))}</p>` : ''}</div><div><h2>${e(a('Time to revisit'))}</h2>${list(due.slice(0, 5), a('Nothing is due for review.'))}</div></div></section>
+      <div class="three"><div><h2>${e(a('Ready to learn next'))}</h2>${list(fr.map(r => r.id), a('Everything open so far is learned.'))}</div><div><h2>${e(a('Needs a little support'))}</h2>${list([...new Set([...(s.detour ? [s.detour.to] : []), ...hard])], a('Nothing is causing trouble right now.'))}${eng.keys().filter(id => eng.st(id).days > 1 && eng.st(id).k < 2).slice(0, 2).map(id => `<p class="quiet">${e(a('We are practising {name}. Many ideas need several days.', { name: nm(id) }))} ${e(a(KV.nodes[id].home || ''))}</p>`).join('')}${s.detour ? `<p class="quiet">${e(a('Strengthening "{to}" first, because "{from}" was too hard.', { to: nm(s.detour.to), from: nm(s.detour.from) }))}</p>` : ''}</div><div><h2>${e(a('Time to revisit'))}</h2>${list(due.slice(0, 5), a('Nothing is due for review.'))}</div></div></section>
       <section class="tips"><h2>${e(a('Try this away from the screen'))}</h2><div>${tips.map(id => `<p><b>${e(nm(id))}</b>${e(a(KV.nodes[id].home || ''))}</p>`).join('')}</div></section>
       <section><h2>${e(a('The world map of ideas'))}</h2><p class="quiet">${e(a('Drag to move and scroll or pinch to zoom. Misty islands are charted for later, all the way out to unsolved questions.'))}</p><div class="mapbox" id="aMap"></div><div class="time"><output id="aWhen"></output><input type="range" id="aTime" min="0" max="${s.log.length}" value="${s.log.length}" aria-label="${e(a('Move through time'))}"${s.log.length ? '' : ' disabled'}></div><div id="aNode" class="node" hidden></div></section>
       <section class="two"><div><h2>${e(a('Kinds of thinking'))}</h2><p class="quiet">${e(a('Bloom’s six levels. Dark is right on the first try, light is all tries.'))}</p>${lv.map(([n, c, o]) => `<div class="bar"><span>${e(a(n))}</span><div><i style="width:${c / mx * 100}%"></i><i class="ok" style="width:${o / mx * 100}%"></i></div><b>${o}/${c}</b></div>`).join('')}</div>
@@ -6348,14 +6830,16 @@ KV.Adult = (() => {
 
   // ---- title and profiles ------------------------------------------------------------------------------
   const title = () => { P.close(); W.mode = 'title'; W.lead = null; $('hud').hidden = true; $('gate').hidden = true; $('bubble').hidden = true; const last = ids().map(get).filter(Boolean), l = KV.settings.ui || (KV.me || last[0])?.lang || nav; if (KV.me?.lang !== l) KV.me = null; if (!KV.me) { useLang(l); eng = new KV.Engine(KV.Engine.fresh({ lang: l })); W.build(eng); }
-    const x = screen(`<div class="title"><h1>${e(KV.NAME)}</h1><div class="who">${last.map(s => `<button type="button" class="prof" data-id="${s.id}" aria-label="${e(s.name || t('Player'))}">${KV.face(s.animal, s.color)}<b>${e(s.name)}</b><span>${KV.keySvg('#d9452f', 2)}${Object.values(s.n).filter(n => n.k === 2).length}</span></button>`).join('')}<button type="button" class="prof new" aria-label="${e(t('New player'))}"><svg viewBox="0 0 50 50"><path d="M25 10v30M10 25h30"/></svg><b>${e(t('New player'))}</b></button></div><button type="button" class="txtb" id="restore">${e(t('Bring back a player'))}</button>${KV.unsaved() ? `<p class="warn low">${e(t('Progress cannot be saved on this device right now. Save a backup file from the page for grown-ups.'))}</p>` : S.better(l) && KV.settings.out?.voice === undefined ? `<div class="askout"><p>${e(t('For grown-ups: Lysa can have a better voice from the internet. Everything she says is then sent to a voice service, for example puzzles and how many keys there are, but never the player’s name.'))}</p><button type="button" data-v="1" class="holdit">${e(t('Use the better voice: press and hold'))}</button><button type="button" data-v="0">${e(t('Not now'))}</button></div>` : ''}</div><label class="lang"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="19"/><ellipse cx="25" cy="25" rx="8.500" ry="19"/><path d="M6 25h38M9 15h32M9 35h32"/></svg><select id="uiLang" aria-label="${e(t('Language'))}">${langs().map(c => `<option value="${c}" lang="${c}"${c === KV.lang ? ' selected' : ''}>${e(KV.L[c].name)}</option>`).join('')}</select></label>`);
+    const x = screen(`<div class="title"><h1>${e(KV.NAME)}</h1><div class="who">${last.map(s => `<button type="button" class="prof" data-id="${s.id}" aria-label="${e(s.name || t('Player'))}">${KV.face(s.animal, s.color)}<b>${e(s.name)}</b><span>${KV.keySvg('#d9452f', 2)}${Object.values(s.n).filter(n => n.k === 2).length}</span></button>`).join('')}<button type="button" class="prof new" aria-label="${e(t('New player'))}"><svg viewBox="0 0 50 50"><path d="M25 10v30M10 25h30"/></svg><b>${e(t('New player'))}</b></button></div><button type="button" class="txtb" id="restore">${e(t('Bring back a player'))}</button>${KV.unsaved() ? `<p class="warn low">${e(t('Progress cannot be saved on this device right now. Save a backup file from the page for grown-ups.'))}</p>` : S.better(l) && KV.settings.out?.voice === undefined ? `<div class="askout"><p>${e(t('For grown-ups: Lysa can have a better voice from the internet. Everything she says is then sent to a voice service, for example puzzles and how many keys there are, but never the player’s name.'))}</p><button type="button" data-v="1" class="holdit">${e(t('Use the better voice: press and hold'))}</button><button type="button" data-v="0">${e(t('Not now'))}</button></div>` : `<p class="warn low" id="novoice" hidden>${e(t('No voice for this language is installed. Add one in the device’s speech settings, because children who cannot read need it.'))}</p>`}</div><label class="lang"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="19"/><ellipse cx="25" cy="25" rx="8.500" ry="19"/><path d="M6 25h38M9 15h32M9 35h32"/></svg><select id="uiLang" aria-label="${e(t('Language'))}">${langs().map(c => `<option value="${c}" lang="${c}"${c === KV.lang ? ' selected' : ''}>${e(KV.L[c].name)}</option>`).join('')}</select></label>`);
     x.querySelectorAll('[data-v]').forEach(b => { const go = () => { S.wake(); KV.allow('voice', +b.dataset.v); title(); if (+b.dataset.v) S.say(t('Hello! My name is Lysa. Come, let us explore!')); }; if (+b.dataset.v) held(b, go); else b.onclick = go; });
     // The language chosen here also goes to new players, and to the grown-ups' page until somebody picks another one there.
     $('uiLang').onchange = ev => { KV.settings.ui = ev.target.value; if (!KV.settings.adultPick) KV.settings.adult = KV.settings.ui; KV.saveSettings(); title(); $('uiLang').focus(); };
+    // Without a voice a child who cannot read is lost. The list of voices comes a little late, so ask then.
+    setTimeout(() => { if ($('novoice') && !S.hasVoice(l) && !S.better(l) && !Object.keys(S.lines[l] || {}).length) $('novoice').hidden = false; }, 1500);
     x.className = 'overlay'; x.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { S.wake(); S.fx('good'); start(get(b.dataset.id)); }); x.querySelector('.new').onclick = () => { S.wake(); S.fx('tap'); create(); }; $('restore').onclick = restore; };
   const restore = () => { const x = screen(`<form class="title box"><h2>${e(t('Bring back a player'))}</h2><label class="file">${e(t('Choose the backup file'))}<input type="file" id="file" accept=".json,application/json"></label><label for="code">${e(t('Or paste the backup code here.'))}</label><textarea id="code" autocomplete="off" spellcheck="false"></textarea><p id="codeMsg" role="alert"></p><div class="acts"><button type="button" id="no">${e(t('Cancel'))}</button><button class="yes">${e(t('Bring back'))}</button></div></form>`); $('no').onclick = title; let sure = ''; $('file').onchange = async ev => { const f = ev.target.files[0]; if (f) $('code').value = await f.text(); };
     x.querySelector('form').onsubmit = ev => { ev.preventDefault(); try { const s = unpack($('code').value), old = get(s.id), last = p => p?.log.length ? p.log[p.log.length - 1][0] : 0; if (last(old) > last(s) && sure !== $('code').value) { sure = $('code').value; $('codeMsg').textContent = t('This player has played more here since that backup. Press again to go back to the backup anyway.'); return; } wr('p.' + s.id, s); wr('ids', [...new Set([...ids(), s.id])]); title(); } catch { $('codeMsg').textContent = t('That backup does not work. Choose the file again, or copy the whole code.'); } }; };
-  const useLang = l => { const er = KV.load(l); if (er.length) console.warn(er); document.documentElement.lang = l; document.documentElement.dir = KV.L[l].dir; document.title = KV.NAME; for (const [id, s] of Object.entries({ home: 'Back to the start', mute: 'Sound on or off', map: 'Map', qBack: 'Back', qMic: 'Answer by voice', qSay: 'Listen again', qFilm: 'Watch the lesson', adultBtn: 'For grown-ups: press and hold' })) $(id).setAttribute('aria-label', t(s)); $('adultBtn').title = t('For grown-ups: press and hold'); };
+  const useLang = l => { const er = KV.load(l); if (er.length) console.warn(er); document.documentElement.lang = l; document.documentElement.dir = KV.L[l].dir; document.title = KV.NAME; for (const [id, s] of Object.entries({ home: 'Back to the start', mute: 'Sound on or off', follow: 'Follow Lysa without steering', map: 'Map', qBack: 'Back', qMic: 'Answer by voice', qSay: 'Listen again', qFilm: 'Watch the lesson', adultBtn: 'For grown-ups: press and hold' })) $(id).setAttribute('aria-label', t(s)); $('adultBtn').title = t('For grown-ups: press and hold'); };
   const langs = () => Object.keys(KV.L).sort((a, b) => KV.L[a].name.localeCompare(KV.L[b].name));
   // A name is for telling players apart. It is never needed, never spoken and never leaves the device; a child who cannot write yet just goes on.
   const naming = o => new Promise(r => { const x = screen(`<form class="title pickone naming"><h2>${e(t('What is your name?'))}</h2><div class="nameit">${KV.face(o.animal, o.color)}<input id="myName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="${e(t('What is your name?'))}"></div><p>${e(t('A grown-up can help you write it. You can also go on without a name.'))}</p><button class="go" aria-label="${e(t('Done'))}">${KV.icon('check')}</button><button type="button" class="txtb" id="stop">${e(t('Cancel'))}</button></form>`), i = $('myName'); if (matchMedia('(pointer: fine)').matches) i.focus(); /* on a tablet the keyboard would hide the button */ S.say(t('What is your name?')).then(ok => ok && i.isConnected && S.say(t('A grown-up can help you write it. You can also go on without a name.'))); $('stop').onclick = () => { S.stop(); title(); }; x.querySelector('form').onsubmit = ev => { ev.preventDefault(); S.fx('good'); r(i.value.trim().slice(0, 24)); }; });
@@ -6376,15 +6860,15 @@ KV.Adult = (() => {
     const got = await P.place(eng); if (!got) { if (KV.me === me && W.mode === 'play' && !me.placed) { if (W.ok) W.goto('hub'); else mapView(); } return; } KV.save(); W.refresh(); W.burst(W.p.x, 3, W.p.z, 60); S.fx('key'); hud(); await say(got.length ? 'Look! You already had {n} keys. The gates are opening!' : 'Now we know where to start!', { n: got.length }); S.fx('gate'); };
   const flat = () => { if (!W.ok && KV.me && W.mode === 'play' && !P.open) mapView(); }; // without 3D the map is the world
   const guide = () => { const r = eng.recommend()[0]; W.lead = r?.id || null; if (r && W.mode === 'play') say(r.why === 'dust' ? 'A key has gone dusty. Come, let us make it shine again!' : r.why === 'due' ? 'The mist is creeping back over there. Let us chase it away!' : r.why === 'detour' ? 'First we fetch a helper key. Follow the lights!' : 'Follow the lights!'); flat(); };
-  const hud = () => { const n = shells(); $('shells').innerHTML = `<svg viewBox="0 0 50 44"><path d="M25 42C6 36 0 20 8 8q8-9 17-6 9-3 17 6 8 12-17 34z" fill="#ff9f86"/><path d="M25 40V6M25 40L13 10M25 40L37 10" stroke="#fff8" stroke-width="3" fill="none"/></svg>${n}`; $('mute').innerHTML = KV.icon(S.mute ? 'mute' : 'sound'); };
+  const hud = () => { const n = shells(); $('shells').innerHTML = `<svg viewBox="0 0 50 44"><path d="M25 42C6 36 0 20 8 8q8-9 17-6 9-3 17 6 8 12-17 34z" fill="#ff9f86"/><path d="M25 40V6M25 40L13 10M25 40L37 10" stroke="#fff8" stroke-width="3" fill="none"/></svg>${n}`; $('mute').innerHTML = KV.icon(S.mute ? 'mute' : 'sound'); $('follow').hidden = !W.ok; $('follow').setAttribute('aria-pressed', follows()); };
   const shells = () => Object.values(KV.me?.shells || {}).reduce((a, m) => a + [0, 1, 2].filter(i => m >> i & 1).length, 0), hatsOpen = () => Math.min(KV.Build.hats.length - 1, Math.floor(shells() / 5));
   W.onShell = () => { hud(); KV.save(); if (shells() % 5 === 0 && shells() / 5 < KV.Build.hats.length) { KV.me.hat = W.hat = hatsOpen(); W.joy = W.t; W.burst(W.p.x, 3, W.p.z, 40); S.fx('key'); say('A new hat! You can change it in your house.'); } };
-  W.onHost = async id => { if (P.open || W.mode !== 'play' || !$('screen').hidden || !$('mapview').hidden) return; if (KV.nodes[id].outline) return; $('gate').hidden = true; $('bubble').hidden = true; if (eng.status(id) === 'locked') return W.onGate(W.byId[id]); const before = new Set(eng.fringe()), had = eng.tools(), out = await P.quest(eng, id); KV.save(); if (!out) { W.refresh(); return flat(); }
+  W.onHost = async id => { if (P.open || W.mode !== 'play' || !$('screen').hidden || !$('mapview').hidden) return; if (KV.nodes[id].outline) return; $('gate').hidden = true; $('bubble').hidden = true; if (eng.status(id) === 'locked') return W.onGate(W.byId[id]); const before = new Set(eng.fringe()), had = eng.tools(), out = await P.quest(eng, id); KV.save(); if (!out) { W.refresh(); setTimeout(() => rest(20)); /* whoever leaves wants something else for a while */ return flat(); }
     const opens = eng.fringe().filter(q => !before.has(q)); const got = KV.TOOLS.filter(x => !had.includes(x.id) && eng.tools().includes(x.id)); for (const [i, k] of out.keys.entries()) await P.reward(eng, k, i ? [] : opens, i ? [] : got); W.refresh(); if (out.keys.length) { say('Look! Something new is growing here.'); await new Promise(r => setTimeout(r, 2600)); if (KV.me !== eng.s || W.mode !== 'play' || P.open) return; } if (opens.length) S.fx('gate'); else if (!out.keys.length) W.burst(W.p.x, 2.6, W.p.z, 20); hud();
     // Master keys that somebody got better at: one short moment for each key.
     const grown = new Map(); for (const u of out.up) { const g = grown.get(u.key) || { bits: 0, n: 0 }; g.bits |= u.bit; g.n++; grown.set(u.key, g); } let first = out.up.length > 0 && eng.keys().reduce((a, q) => a + eng.leaves(q), 0) === out.up.length;
     for (const [k, g] of grown) { if (KV.me !== eng.s || W.mode !== 'play' || P.open) return; await P.grow(eng, k, g.bits, g.n, first); first = false; }
-    if (out.detour) { W.lead = out.detour; await say('That door was heavy! We fetch a helper key first. Follow the lights!'); flat(); } else if (out.back) { W.lead = out.back; await say('Now you are stronger! Let us go back and try again.'); flat(); } else { if (out.shine.length) await say('The key is shining again! Well done!'); else if (!out.keys.length && !out.up.length) await say(out.gems ? 'You lit a new gem on the key!' : 'Good work! The key is growing.'); if (!P.open) guide(); } };
+    if (out.rest) { if (out.gems) await say('You lit a new gem on the key!'); if (KV.me !== eng.s || W.mode !== 'play' || P.open) return; await say('We have practised well today. The key will wait here for you. Come, let us find something else!'); if (!P.open) guide(); } else if (out.detour) { W.lead = out.detour; await say('That door was heavy! We fetch a helper key first. Follow the lights!'); flat(); } else if (out.back && !eng.resting(out.back)) { W.lead = out.back; await say('Now you are stronger! Let us go back and try again.'); flat(); } else { if (out.shine.length) await say('The key is shining again! Well done!'); else if (!out.keys.length && !out.up.length) await say(out.gems ? 'You lit a new gem on the key!' : 'Good work! The key is growing.'); if (!P.open) guide(); } };
   W.onGate = (o, quiet) => { if (P.open || W.mode !== 'play') return; if (o.n.outline) return say('Nobody has built this island yet. One day!'); const E = eng, box = $('gate'); box.style.setProperty('--c', o.n.pack.colour); box.innerHTML = `<div class="holes">${o.n.needs.map(q => `<button type="button" data-q="${q}" class="${E.hasKey(q) ? 'has' : ''}" aria-label="${e(t(KV.nodes[q].name))}">${KV.keySvg(KV.nodes[q].pack.colour, E.st(q).k, E.dull(q))}<b>${e(KV.nodes[q].icon)}</b></button>`).join('')}</div><button type="button" class="round x" aria-label="${e(t('Close'))}">${KV.icon('close')}</button>`; box.hidden = false; box.querySelector('.x').onclick = () => box.hidden = true;
     const reach = k => E.reach(k) || E.where(k) || k; const lack = o.n.needs.find(q => !E.hasKey(q)), miss = lack || o.n.needs.find(q => E.dusty(q)); if (miss) W.lead = reach(miss); box.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { box.hidden = true; const q = E.hasKey(b.dataset.q) ? E.where(b.dataset.q) : reach(b.dataset.q); W.goto(q, () => W.onHost(q)); }); if (!quiet) say(lack ? 'This gate needs more keys. Follow the lights to find them!' : 'This gate wants shiny keys. Follow the lights and polish a dusty one!'); };
   W.onArrive = id => { $('gate').hidden = true; if (id !== 'hub' && W.byId[id].st !== 'locked') { $('place').textContent = t(KV.nodes[id].name); $('place').hidden = false; clearTimeout(W.pl); W.pl = setTimeout(() => $('place').hidden = true, 2600); } };
@@ -6400,10 +6884,18 @@ KV.Adult = (() => {
     x.querySelector('.x').onclick = () => { x.hidden = true; }; x.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { KV.me.path = b.dataset.p || null; KV.save(); S.fx('good'); const p = KV.active.find(q => q.id === KV.me.path); mapView(); S.say(p ? t(p.name) : t('Everywhere')); W.lead = eng.recommend()[0]?.id || null; }); };
   held($('adultBtn'), () => { P.close(); KV.Adult.open(eng); }); $('adultHint').textContent = '';
   KV.afterAdult = async () => { W.refresh(); hud(); if (!KV.me.placed || W.world !== eng.world) W.build(eng); if (!KV.me.placed) await walkIn(); guide(); };
-  $('map').onclick = mapView; $('mute').onclick = () => { S.wake(); S.mute = KV.settings.mute = !S.mute; if (S.mute) S.stop(); KV.saveSettings(); hud(); }; $('home').onclick = () => { S.stop(); KV.save(); $('mapview').hidden = true; title(); }; $('qBack').onclick = () => { const wasPlacing = KV.me && !KV.me.placed; P.close(); if (wasPlacing) { eng.placeDone(); KV.save(); W.refresh(); guide(); } }; $('qSay').onclick = () => P.again?.(); $('bubble').onclick = () => $('bubble').hidden = true;
+  $('map').onclick = mapView; $('mute').onclick = () => { S.wake(); S.mute = KV.settings.mute = !S.mute; if (S.mute) S.stop(); KV.saveSettings(); hud(); }; $('home').onclick = () => { S.stop(); KV.save(); $('mapview').hidden = true; title(); }; $('qBack').onclick = () => { const wasPlacing = KV.me && !KV.me.placed; P.close(); if (wasPlacing) { eng.placeDone(); KV.save(); W.refresh(); guide(); } }; $('qSay').onclick = () => P.listen?.(); $('bubble').onclick = () => $('bubble').hidden = true;
+
+  // ---- following ---------------------------------------------------------------------------------------
+  // Steering is hard when you are small. While this is on, the player walks after Lysa to the next place by itself, and stops for a breath after each visit.
+  // Whoever taps or steers goes where they like, and Lysa goes on after a while. On from the start for children under seven; the button changes it for everybody.
+  let calm = 2, deaf = 0, busy = 0; const follows = () => !!KV.me && (KV.me.follow ?? KV.me.age < 7), rest = s => { calm = Math.max(calm, s); };
+  const visit = W.onHost; W.onHost = async id => { busy++; try { return await visit(id); } finally { busy--; calm = 3; } };
+  KV.follow = dt => { if (!follows() || !KV.me.placed || busy || W.mode !== 'play' || P.open || !W.lead || !$('screen').hidden || !$('mapview').hidden || !$('adult').hidden) return; if (W.path?.length) return; if (W.keysDown.size) return rest(8); if (W.talk && (deaf += dt) < 12) return; deaf = 0; if ((calm -= dt) > 0) return; calm = 6; const id = W.lead; $('gate').hidden = true; W.goto(id, () => W.onHost(id)); };
+  $('follow').onclick = () => { S.wake(); const on = KV.me.follow = !follows(); KV.save(); hud(); W.halt(); calm = 0; say(on ? 'Now we go together. I will show the way!' : 'Now you lead the way. Tap where you want to go!'); };
 
   // ---- world input and the loop ---------------------------------------------------------------------------
-  const c = $('world'); c.onpointerdown = ev => { S.wake(); if (W.mode === 'play' && W.ok) { $('gate').hidden = true; W.tap(ev.clientX, ev.clientY); } };
+  const c = $('world'); c.onpointerdown = ev => { S.wake(); if (W.mode === 'play' && W.ok) { $('gate').hidden = true; rest(8); W.tap(ev.clientX, ev.clientY); } };
   addEventListener('keydown', ev => { if (/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return; const k = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key; if (W.mode === 'play' && $('screen').hidden && $('adult').hidden && $('mapview').hidden) { if (/^(Arrow|[wasd]$)/.test(k)) { W.keysDown.add(k); ev.preventDefault(); } if ((k === ' ' || k === 'Enter') && ev.target === document.body) { const o = W.p?.isle, far = (x, z) => Math.hypot(W.p.x - x, W.p.z - z), host = o?.n ? far(o.hx, o.hz) : 99, f = o?.fly?.find(f => far(o.x + f.x, o.z + f.z) < Math.min(2.6, host)); if (f) W.onTravel(f.to); else if (host < 5) W.onHost(o.id); else if (k === ' ') W.hop(); } if (k === 'm') mapView(); } if (k === 'Escape') { if (P.open) $('qBack').click(); else $('mapview').hidden = true; } });
   addEventListener('keyup', ev => W.keysDown.delete(ev.key.length === 1 ? ev.key.toLowerCase() : ev.key)); addEventListener('blur', () => W.keysDown.clear()); addEventListener('pagehide', () => S.stop());
   // Two tabs open: the one that played last is right, and the other goes back to the start page.
@@ -6412,7 +6904,7 @@ KV.Adult = (() => {
   // Tablets may take the graphics away while the game rests in the background. Everything is saved, so start afresh.
   c.addEventListener('webglcontextlost', ev => { ev.preventDefault(); KV.save(); }); c.addEventListener('webglcontextrestored', () => location.reload());
   try { W.ok = KV.GL.init(c); } catch (er) { console.warn(er); W.ok = false; } W.labelBox = $('labels'); document.body.classList.toggle('flat', !W.ok); title();
-  let last = 0, slow = 0; const loop = n => { requestAnimationFrame(loop); const dt = Math.min(.05, (n - last) / 1000 || .016), raw = n - last; last = n; if (!W.ok || document.hidden || !$('adult').hidden) return; if (raw > 34 && raw < 900) { if (++slow > 60 && (KV.GL.level || (W.q ?? 1.75) > .8)) { if (KV.GL.level) KV.GL.level--; else W.q = (W.q ?? 1.75) * .8; slow = 0; } } else slow = Math.max(0, slow - 1); W.frame(dt); }; requestAnimationFrame(loop); KV.step = n => { for (let i = 0; i < n; i++) W.frame(1 / 30); };
+  let last = 0, slow = 0; const loop = n => { requestAnimationFrame(loop); const dt = Math.min(.05, (n - last) / 1000 || .016), raw = n - last; last = n; if (!W.ok || document.hidden || !$('adult').hidden) return; if (raw > 34 && raw < 900) { if (++slow > 60 && (KV.GL.level || (W.q ?? 1.75) > .8)) { if (KV.GL.level) KV.GL.level--; else W.q = (W.q ?? 1.75) * .8; slow = 0; } } else slow = Math.max(0, slow - 1); KV.follow(dt); W.frame(dt); }; requestAnimationFrame(loop); KV.step = n => { for (let i = 0; i < n; i++) W.frame(1 / 30); };
 })();
 
 </script>

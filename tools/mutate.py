@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Those on the list WAITS in verify.html are known to be broken, and what breaks them is only told, not counted: they cannot notice a bug, so they are left out.
 OPEN = re.findall(r'(\w+): CROSS', (ROOT / 'verify.html').read_text('utf8'))
 LAWS = [n for f in ('laws', 'laws-dust', 'laws-exact') for n in re.findall(r'KV\.laws\.(\w+) = ', (ROOT / f'verify/{f}.js').read_text('utf8')) if n not in OPEN]
-CHECKS = [f'tests.html#{p}' for p in 'graph hidden puzzles saves merge worlds learners'.split()] + ['verify.html#answers,sv', 'verify.html#help', 'verify.html#wrong'] + [f'verify.html#laws,{n}' for n in LAWS]
+CHECKS = [f'tests.html#{p}' for p in 'graph hidden extra puzzles saves merge masters worlds learners texts lessons'.split()] + ['verify.html#answers,sv', 'verify.html#help', 'verify.html#wrong', 'verify.html#visits'] + [f'verify.html#laws,{n}' for n in LAWS]
 E, G, C, P = 'src/engine.js', 'src/generators.js', 'src/core.js', 'src/packs/'
 # (file, exact text that occurs once, what a tired programmer wrote instead, what goes wrong)
 BUGS = [
@@ -78,6 +78,31 @@ BUGS = [
     (P + 'num.js', "needs: ['num.digit5', 'num.count10']", "needs: ['num.digit5']", 'numerals to 10 come before counting to 10'),
     (P + 'natur.js', "['the moon is bigger than the earth.', false,", "['the moon is bigger than the earth.', true,", 'a false fact'),
     (P + 'natur.js', "{ q: 'What do we hear with?', yes: 'öra' }", "{ q: 'What do we hear with?', yes: 'öga' }", 'we hear with the eye'),
+    # ---- planted by somebody who had not seen the checks: 19 of these 24 were noticed at first (December 2026)
+    ('src/engine.js', 'delete s.w; return w; }', 'return w; }', "an explanation that was given is never ticked off: the same film, or the same 'we do this together', comes before every puzzle"),
+    ('src/engine.js', 'paused(s) { return s.rest > this.now()', 'paused(s) { return s.rest < this.now()', 'the week of rest is no rest: the lights lead to the island all week, and once the week is over it counts as resting for ever'),
+    ('src/engine.js', 's.day = d; s.t = 0; s.days', 's.day = d; s.t ||= 0; s.days', "the puzzles of earlier days are never set back to zero: from the second or third day the island says 'enough for today' after a single puzzle"),
+    ('src/engine.js', '(d.getMonth() + 1) * 100 + d.getDate(); }', '(d.getMonth() + 1) * 100 + d.getDay(); }', "the day is told by weekday: whoever comes back on the same weekday a week later is met with 'enough for today' at once"),
+    ('src/engine.js', 'if (g > (s.mark || 0)) { s.mark = g;', 'if (g >= (s.mark || 0)) { s.mark = g;', 'standing still counts as growing: a child who gets nowhere for days is never given the week of rest or the first film again'),
+    ('src/engine.js', 's.kk = [...s.kk || [], K].slice(-ROW);', 's.kk = [...s.kk || [], K].slice(0, ROW);', 'the engine remembers the first three kinds instead of the last three: the same kind can come many times in a row, and a kind met three times at the start is shunned for good'),
+    ('src/engine.js', 'const s = this.st(id); if (this.s.detour) return; s.hm = s.hr = 0;', 'const s = this.st(id); s.hm = s.hr = 0;', 'stuck on the helper island as well: a new detour writes over the first one, and the child is never led back to the island where it all began'),
+    ('src/engine.js', 'this.better(id, 1 << s.iv + 4, ev);', 'this.better(id, 1 << s.iv + 5, ev);', "remembering after 90 days is marked as 'used in a new place': Lysa praises the wrong thing, and using the key in a new place later gives no leaf"),
+    ('src/engine.js', 'if (id && !this.resting(id) && !out.some(', 'if (id && !out.some(', "Lysa's lights lead straight back to the island that has just said 'enough for today'"),
+    ('src/engine.js', 's.due = this.now() + IV[s.iv] * DAY; ev.review = true;', 's.due = this.now() + IV[0] * DAY; ev.review = true;', 'after each review the next one comes the day after, for ever: the child is asked the same old things every day'),
+    ('src/puzzles/steps.js', "{ hint: t('Touch each one and count.'), after: String(m) }", "{ hint: t('Touch each one and count.'), after: String(n) }", "'Are there still 4?' There are 3, the child says no, which is right, and Lysa then says 'Four!'"),
+    ('src/puzzles/steps.js', 'for (let a = 1; a < n - a; a++) all.push(a);', 'for (let a = 1; a < n; a++) all.push(a);', "friends of 10: both 3 and 7 and 7 and 3 lie on the table, so a child who puts 3 with the 'wrong' 7 is told it is a mistake"),
+    ('src/puzzles/steps.js', 'filter(x => x !== L && starts(x, p.plain).length)', 'filter(x => starts(x, p.plain).length)', "'Which one starts in another way?': now and then all of them start with the same sound, and one of them is still called the odd one"),
+    ('src/puzzles/steps.js', 'R, { hide: true, hint: /^[BDGKPT]/', 'R, { hint: /^[BDGKPT]/', "'Which one says SO?' stands written above the cards, so the syllable can be matched by its looks and nobody has to join the sounds"),
+    ('src/generators.js', 'pool: Math.min(p.max + 3, n + 4), baskets: [{ want: n }]', 'pool: Math.min(p.max, n + 4), baskets: [{ want: n }]', "'Put five balls in the basket': there are only five, so a child who cannot count gets it right by putting in everything"),
+    ('src/generators.js', "set.filter(x => x !== 'rect' && x !== 'square')", "set.filter(x => x !== 'rect')", "'Where is the rectangle?' with a square among the choices: a square is a rectangle too, but the child is told it is wrong"),
+    ('src/play.js', 'rep: step.rep, i: si, more: x.more, sig: k.sig', 'rep: step.rep, i: si, sig: k.sig', 'extra steps are booked as usual ones: help never closes in the ordinary way, the child is moved up on puzzles meant as a smaller step, and can win the key on them'),
+    ('src/play.js', "[...box.querySelectorAll('.card')].filter(b => b !== w.next()).slice(1)", "[...box.querySelectorAll('.card')].slice(1)", 'doing one together: Lysa takes away every card but the first, often also the right one, and the child is left with a puzzle that cannot be solved'),
+    ('src/film.js', 'if (b.fresh) on = {}; on = { ...on };', 'on = { ...on };', 'in the films the old things stay on the stage when a new example begins: frogs and numbers lie on top of each other'),
+    ('src/visuals.js', '[17, 20], [52, 15], [84, 26]', '[17, 20], [52, 15], [14, 26]', 'in a scattered group of three or five, two animals stand on top of each other: the child sees one too few and counts wrong'),
+    ('src/visuals.js', 'g(back) + who + g(front)', 'g(back) + g(front) + who', "'The cat is in the box': the cat is drawn in front of the box, so it looks as if it stands before it"),
+    ('src/packs/logik.js', "{ b: 6, g: 'hideit', rep: 'do', free: true, to: 1 }", "{ b: 6, g: 'hideit', rep: 'do', to: 1 }", "'Hide the cat wherever you like' counts as proof although nothing can go wrong: help closes and the belief rises for a child who knows nothing yet"),
+    ('src/locales/sv.js', "'Which has the fewest?': 'Var finns det färst?'", "'Which has the fewest?': 'Var finns det flest?'", 'the voice asks where there are most, but the group with the fewest is the right answer'),
+    ('src/locales/sv.js', 'cykel|cykel|cyklar|cykeln|en|S|2|yckel', 'cykel|cykel|cyklar|cykeln|en|K|2|yckel', "the first sound of 'cykel' is booked by its look-alike K: the child hears cykel and katt and is told that they start the same"),
 ]
 
 # One page goes through the checks in a frame and hands in what each of them wrote, with its colour.
@@ -95,7 +120,7 @@ def flat(line): return re.sub(r'\d+(\.\d+)? (ms|s)\b', 'N ms', re.sub(r'http://1
 def gist(line): return re.sub(r'BROKEN(: |, )\d+', 'BROKEN', re.sub(r': \d+ cases\b.*', '', flat(line), flags=re.S))
 
 def copy(src, dst):
-    for f in ('tests.html', 'verify.html'): shutil.copy(src / f, dst / f)
+    for f in ('tests.html', 'verify.html', 'index.html', 'autoplay.js'): shutil.copy(src / f, dst / f)
     for d in ('src', 'verify'): shutil.copytree(src / d, dst / d, dirs_exist_ok=True)
 
 def wipe(d):
@@ -131,7 +156,7 @@ def go(folder, checks, stop, wait):
     p = subprocess.Popen([browser(), '--headless=new', '--disable-gpu', '--no-first-run', '--disable-background-timer-throttling', f'--user-data-dir={d}', '--remote-debugging-port=0', f'http://127.0.0.1:{srv.server_port}/driver'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         while not over.wait(.1):
-            if time.time() - beat[0] > wait: out.append({'check': checks[len(out)], 'lines': [[1, f'NEVER DONE after {wait} s']], 'ms': wait * 1000}); break
+            if time.time() - beat[0] > wait: out.append({'check': checks[len(out)], 'lines': [[1, f'NEVER DONE after {wait:.0f} s']], 'ms': wait * 1000, 'silent': 1}); break
     finally:
         # only the browser that was started here, by its own number, with its helpers
         if os.name == 'nt': subprocess.run(['taskkill', '/PID', str(p.pid), '/T', '/F'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -140,9 +165,10 @@ def go(folder, checks, stop, wait):
     return out
 
 def main():
-    global CHECKS
+    global CHECKS, BUGS
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('what', choices='base run show report clean'.split()); a.add_argument('which', nargs='?', default='')
-    a.add_argument('--out', default=os.path.join(tempfile.gettempdir(), 'keyworld-mutate')); a.add_argument('--seconds', type=float, default=35); a.add_argument('--wait', type=float, default=30); a.add_argument('--at-once', type=int, default=2); a = a.parse_args()
+    a.add_argument('--out', default=os.path.join(tempfile.gettempdir(), 'keyworld-mutate')); a.add_argument('--seconds', type=float, default=35); a.add_argument('--wait', type=float, default=30); a.add_argument('--at-once', type=int, default=2); a.add_argument('--bugs', help='a JSON file with other bugs: [[file, old text, new text, what goes wrong], ...]'); a = a.parse_args()
+    if a.bugs: BUGS = [tuple(b) for b in json.loads(pathlib.Path(a.bugs).read_text('utf8'))]
     out = pathlib.Path(a.out); clean, book = out / 'clean', out / 'results.json'; res = json.loads(book.read_text('utf8')) if book.exists() else {'base': {}, 'bugs': {}}
     keep = lambda: book.write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8')
     if a.what == 'clean': wipe(clean); book.unlink(missing_ok=True); return
@@ -164,6 +190,11 @@ def main():
             f, find, put, why = BUGS[i - 1]; had = half(i)['runs']; d = pathlib.Path(tempfile.mkdtemp(prefix='kvm-copy-'))
             try:
                 copy(clean, d); (d / f).write_text(text[f].replace(find, put), 'utf8', newline='\n'); runs = had + go(d, CHECKS[len(had):], lambda x: news(x) or time.time() - t0 > a.seconds, a.wait)
+                # Silence may only mean a busy computer. Time the same check on the unbroken game now, and give the broken one five times as long.
+                if runs[-1].get('silent'):
+                    c = [runs.pop()['check']]; calm = go(clean, c, lambda x: True, 180)[0]
+                    if not calm.get('silent'): x = go(d, c, lambda x: True, max(a.wait, calm['ms'] / 200))[0]; runs.append(x); x.get('silent') and x['lines'][0].__setitem__(1, x['lines'][0][1] + f", the unbroken game takes {calm['ms'] / 1000:.0f} s")
+                    if not runs: return
             finally: wipe(d)
             last = runs[-1]; by = last['check'] if news(last) else None
             part = not by and len(runs) < len(CHECKS)

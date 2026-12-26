@@ -24,8 +24,14 @@ from here. Last change: 26 December 2026. When something is finished and describ
       On simulated children: a dusty key on 1 day in 100 for those who keep what they learn, on 4 days in 10 for those who forget much.
 - [x] **Verifiers**, not only tests: `verify.html`. Solvers that see only what a child sees and hears answer every kind of puzzle, and laws go through every
       case of the learning engine. They found double answers, sums wider than their cards, wrong Swedish, and islands that could never give gold.
-- [ ] **Depth that suits each learner**: studied and planned in [DEPTH.md](DEPTH.md), not built. Quick learners have enough; 53 of 55 islands have too few kinds of
-      exercise for those who need longer. Order of work: the mechanism (`more`, stop for the day, second film), then the five worked-out islands, then the rest of the list.
+- [x] **Extra help on five islands** (`log.where`, `num.count5`, `sv.first`, `sv.blend`, `num.bond10`): smaller steps that open only for whoever gets stuck, one done
+      together, a second film with another picture, practice that varies, and an end for today. What is built and what is not: [DEPTH.md](DEPTH.md). Held by
+      `tests.html#extra`. Not yet tried by a child, and the Swedish word families need a teacher's eye.
+- [x] **For the smallest** (asked for by the owner): the player can follow Lysa without steering (`KV.follow` in `main.js`, on from the start under seven); a way of answering
+      that is new is shown before it is asked for; a question that gets no answer is repeated twice; and a question that cannot be heard is written out.
+- [x] **Small screens**: pictures shrink until an exercise fits (`fit` in `play.js`), tried at 390 x 664. Speed on real phones and tablets is not tried.
+- [x] **24 bugs planted by somebody who had not seen the checks**: 19 noticed at first. `verify.html#visits` and two more tests were made for the other five.
+- [ ] **The other islands** get the same, in the order of the list in [DEPTH.md](DEPTH.md). Without `more` an island works as before.
 - [x] Independent review of all this: 67 confirmed findings, all mended except what waits for sync (clocks of two devices, noted in ACCOUNTS.md) and the
       journey button on the map, which belongs to the first new world. New tests hold most of them in place.
 
@@ -78,6 +84,7 @@ Islands that the master keys lack, chosen with [CURRICULA.md](CURRICULA.md):
 3. `soc.feel` Feelings, then `soc.others` How do others feel? (social)
 4. `med.see` How did you find out?, then `med.check` Look for yourself, then `med.who` (thinking)
 5. `log.notthere`, `soc.solve`, `sv.note`
+6. `dig.point`, `dig.drag`, `dig.scroll` Using a computer (asked for by the owner): only where there is a pointer; whoever plays by touch meets them later. Charted, not built.
 
 First, with real children: after a leaf, ask "what happened to the key, and why?". If the answer is never "because I ...", change the sentence, not the effect.
 

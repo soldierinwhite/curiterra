@@ -10,6 +10,17 @@ which breaks rule 4 in `AGENTS.md`.
 **The proposal.** Every island gets extra steps that stay hidden until somebody misses. They are *other* kinds of exercise, not more of the same. If that does not
 loosen it, a second film shows the idea with another picture. And Lysa stops kindly for the day before it becomes a slog.
 
+## What is built
+
+Built in December 2026 for the five islands worked out below: `more` with extra steps, doing one together, the second film, variety, an end for today, a week of rest, and stricter gold. Everything hangs on the
+list `more`, so the other islands work as before until they get one. `tests.html#extra` holds it to the promises further down.
+
+With the built game, 40 simulated learners of each sort per island: a quick one needs 6 puzzles in the middle, the same as without extra steps, and one in ten needs more than 9, also the same. A slow one needs 16,
+at most 5 of one kind in the middle and one in ten more than 6. Everybody got the key.
+
+Not built: a missed review that returns two puzzles later, a missed puzzle that returns after three others (it now comes back when the others have been used), no more of an island on the day its key was won, a key that
+fills visibly step by step, and the detailed list of what is there and what is next on the grown-ups' page (it only says what is being practised). A step where nothing can go wrong (`hideit`) does not count as evidence.
+
 ## What it does, tried on simulated learners
 
 Five islands, 100 learners of each sort per island. Today → with the proposal. Rerun on 26 December with the same result.
@@ -79,7 +90,7 @@ Same format as a step, plus `to`: the usual step it leads up to. A list of its o
 **Stopping**
 - `cap` = 8 puzzles a day on one island (under 5 years) or 10, counted when the quest ends.
 - `recommend()` skips the island until the next day.
-- What Lysa says: 'Titta så mycket nyckeln har vuxit! Den väntar på dig till i morgon.' (Look how much the key has grown! It will wait for you until tomorrow.)
+- What Lysa says: 'Nu har vi övat bra i dag. Nyckeln finns kvar här och väntar på dig. Kom, så hittar vi på något annat!' (We have practised well today. The key will wait here for you. Come, let us find something else!) It must be true also when nothing has grown and when the rest lasts a week.
 - Next day: an easy win first, then the second film if it has not been shown.
 - Three days with no growth: rest seven days.
 
