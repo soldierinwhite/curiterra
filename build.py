@@ -56,7 +56,7 @@ def texts(code=None):
                 elif c == ',' and not depth: break
                 k += 1
             out += [un(x) for x in STR.findall(re.sub(r"===? '[^']*'", '', a[:k])) if len(x) > 1 and re.search('[A-Za-z]', x) and (len(x) > 2 or x[0].isupper() and x[1].islower())]
-        for m in re.finditer(r"(?:praise|LV|SH|CO) = ", s): out += [un(x) for x in STR.findall(args(s, m.end())) if re.match('[A-Z]', x)]
+        for m in re.finditer(r"(?:praise|LV|SH|CO|STRAND) = ", s): out += [un(x) for x in STR.findall(args(s, m.end())) if re.match('[A-Z]', x)]
     for f in sorted((ROOT / 'src/packs').glob('*.js')):
         if f.stem in other: continue
         s = f.read_text(encoding='utf8')

@@ -42,6 +42,7 @@ drawing or the learning model without touching the rest.
 | Reading path for a language | its own pack with `langs`, and `is: 'read.letters'` and so on | none |
 | Human voice | one file per island and language, fetched when the lesson opens | none (`build.py --voice` writes the index) |
 | Region (how an archipelago looks) | `KV.region`, a recipe; see [DESIGN.md](DESIGN.md) | `regions.js` |
+| Master key | `master` on the island, one of `KV.STRANDS`; a new strand needs a sentence in `SKILL` in `play.js` | none |
 | World of its own | `KV.world`, and `world` on its packs | none |
 | Another place to earn a key | `key: 'its.id'` on an island | none |
 | Tune | `KV.Music.TUNES`; `tests.html#tunes` checks the craft | `music.js` |

@@ -8,7 +8,9 @@ dependencies and no build step while developing.
 | What | How |
 |---|---|
 | Play | open `index.html`, or `python -m http.server 8417` and visit `http://localhost:8417` |
-| Tests | open `tests.html` (add `#graph`, `#hidden`, `#puzzles`, `#texts`, `#lessons`, `#saves`, `#merge`, `#tunes`, `#worlds`, `#world` or `#learners` for one part; `#world,sv` for one language) |
+| Tests | open `tests.html` (add `#graph`, `#hidden`, `#puzzles`, `#texts`, `#lessons`, `#saves`, `#merge`, `#masters`, `#tunes`, `#worlds`, `#world` or `#learners` for one part; `#world,sv` for one language) |
+| Verifiers | open `verify.html` (`#answers,sv`, `#laws`, `#laws,dust` for one part) |
+| Look at every puzzle as a sheet of pictures | `verify/sheet.html#sv,0` |
 | Missing translations | `python build.py --check` |
 | One-file game | `python build.py` writes `dist/terra-curiosa.html` |
 | Look at one puzzle | in the browser console: `KV.Play.preview('num.add5', 0)` |
@@ -19,7 +21,7 @@ dependencies and no build step while developing.
 | Redraw the letters | `python tools/font.py` (needs numpy) after changing a stroke in it |
 | Let the computer play | load `autoplay.js` in the console, then `autoplay.quest('num.add5', .9)` |
 
-Run all eleven test parts before you hand anything over. Why things are built as they are, and what comes next: `docs/ARCHITECTURE.md`.
+Run all twelve test parts and `verify.html` before you hand anything over. Why things are built as they are, and what comes next: `docs/ARCHITECTURE.md`.
 
 ## Rules that must hold
 
@@ -33,7 +35,8 @@ Run all eleven test parts before you hand anything over. Why things are built as
 3. **Nothing has to be read** before the reading keys. Every instruction is spoken; pictures carry the meaning.
 4. **A key is earned by making or doing**, not only by recognising. Give each island at least one step from `MAKES`
    in `generators.js`, or `typed: true`.
-5. **Mistakes cost nothing.** No timers, lives, lost keys or streaks. Rewards follow learning.
+5. **Mistakes cost nothing.** No timers, lives, lost keys or streaks. Rewards follow learning. Repeated mistakes can make a key dusty (`dusty` in `engine.js`):
+   it is still held, doors already used stay open, and a few right answers make it shine.
 6. **Children's data stays on the device.** No analytics, accounts or outside requests. Anything that could send something
    asks `KV.may(kind)` first. It is off until a grown-up allows it on that device: online voices, spoken answers. If saves are ever stored elsewhere, they
    are locked on the device first with a key that no server gets (`docs/ACCOUNTS.md`).
@@ -84,6 +87,8 @@ Add an object to a pack's `nodes` (or `KV.extend('num', [...])` from a new file 
 - `age`: a typical age, used only as a first guess.
 - `steps`: easiest first. `b` is the Bloom level (1 remember … 6 create), `g` the generator, `rep` the medium
   (`see`, `hear`, `do`, `symbol`). Mix media: after a miss the engine switches to another one.
+- `master: 'read'` (or `write`, `number`, `logic`, `think`, `social`) marks a master key, rule 9. It grows a leaf for each real improvement after it is won: a new
+  level of thinking, still known after 7, 16, 35 and 90 days, used to win a key in another subject. Mark few: at most one in three playable keys, or it means nothing.
 - `why` on a step names the earlier idea that a typical wrong answer points at. It drives detours.
 - Needs in another language's pack do not exist everywhere. Name the role instead: `read.letters`, `read.words` or
   `read.sentences`. Each reading path marks its own island with `is: 'read.words'`. Where nobody teaches it yet, your island waits
@@ -103,6 +108,17 @@ so that they stay there.
 
 How a place looks is a recipe in `src/regions.js`: colours, a planting plan, its tunes and one thing found only there (`own`). `KV.world` makes a
 branch a world of its own, reached by balloon. What must stay the same everywhere and what a region chooses: `docs/DESIGN.md`.
+
+## Verifiers: more than tests
+
+A test tries an example that somebody thought of. `verify.html` does two other things:
+
+- **Answers.** The solvers in `verify/solve-*.js` get only what a child sees and hears (`KV.Eyes.see`), work out the answer in their own way, and are
+  compared with the game. They find wrong keys, two right answers, and instructions that do not fit the picture. Add a rule there for each new puzzle type or
+  new wording. **Whoever writes the solver should not read the generator**: give the task to another person or agent, and let them ask about unclear puzzles
+  instead of guessing what was meant. If the two disagree, ask first whether the child could be right.
+- **Laws.** `verify/laws*.js` goes through every case within a stated limit: no dead ends, every island can be won, a key is never lost, an undo gives everything back.
+  A broken law prints the shortest story that breaks it. A new rule in `engine.js` needs a law. Laws marked OPEN wait for syncing, see `docs/ACCOUNTS.md`.
 
 ## Add scenery that is solid
 

@@ -1,19 +1,19 @@
 // The horizon: ideas that are charted but not built yet. They are real places on the map, in mist,
 // all the way out to questions nobody has answered. Give one `steps` and it becomes playable.
-// id | English | age | needs
+// id | English | age | needs | master (which of KV.STRANDS, if it is a master key)
 // num.riemann: proof released 20 November 2026 and certified by the Lean FRO and Mathlib the day after; the review by
 // people is still going on. See https://en.wikipedia.org/wiki/Alp%C3%B6ge's_proof_of_the_Riemann_hypothesis and
 // https://leanprover-community.github.io/blog/posts/riemann-hypothesis/ (looked up 2026-12-26; look again at a release).
 'use strict';
 (() => {
-  const rows = s => s.trim().split('\n').map(l => { const [id, name, age, needs] = l.split('|').map(x => x.trim()); return { id, name, icon: '', age: +age, needs: needs ? needs.split(' ') : [] }; });
+  const rows = s => s.trim().split('\n').map(l => { const [id, name, age, needs, master] = l.split('|').map(x => x.trim()); return { id, name, icon: '', age: +age, needs: needs ? needs.split(' ') : [], ...(master ? { master } : {}) }; });
   KV.extend('num', rows(`
-    num.place|Place value to 1000|8|num.teens num.skip
+    num.place|Place value to 1000|8|num.teens num.skip|number
     num.tables|All times tables|9|num.mult34
-    num.frac|Fractions|9|num.div
+    num.frac|Fractions|9|num.div|number
     num.dec|Decimals|10|num.frac num.place
     num.neg|Negative numbers|11|num.sub20
-    num.percent|Percentages|11|num.dec
+    num.percent|Percentages|11|num.dec|number
     num.prime|Prime numbers|11|num.tables num.div
     alg.var|Unknowns and variables|12|num.neg num.tables
     alg.eq|Equations|13|alg.var num.frac
@@ -21,7 +21,7 @@
     geo.area|Area and perimeter|10|num.tables
     geo.pyth|Pythagoras' theorem|14|geo.area alg.eq
     geo.trig|Trigonometry|16|geo.pyth alg.func
-    stat.prob|Probability|13|num.percent
+    stat.prob|Probability|13|num.percent|number
     stat.bayes|Statistics and inference|17|stat.prob alg.func
     cal.diff|Derivatives|17|alg.func geo.trig
     cal.int|Integrals|18|cal.diff
@@ -29,11 +29,11 @@
     num.crypto|Number theory and cryptography|20|num.prime alg.func
     num.riemann|The Riemann hypothesis (proved 2026)|25|num.crypto cal.int`));
   KV.extend('sprak', rows(`
-    sv.stories|Reading stories alone|8|sv.sentence sv.readlong
-    sv.write|Writing your own stories|8|sv.readlong
+    sv.stories|Reading stories alone|8|sv.sentence sv.readlong|read
+    sv.write|Writing your own stories|8|sv.readlong|write
     sv.grammar|Parts of speech|9|sv.stories
-    sv.source|Judging sources|11|sv.stories
-    sv.argue|Building an argument|13|sv.write sv.source
+    sv.source|Judging sources|11|sv.stories|think
+    sv.argue|Building an argument|13|sv.write sv.source|think
     sv.lit|Literature|15|sv.grammar sv.argue`));
   KV.extend('log', rows(`
     code.loops|Loops|7|log.path2 log.pattern2
@@ -42,7 +42,7 @@
     code.algo|Algorithms|13|code.vars
     code.ml|Machine learning|18|code.algo
     code.pnp|P = NP? (unsolved)|22|code.algo
-    log.proof|Logic and proof|14|log.pattern2`));
+    log.proof|Logic and proof|14|log.pattern2|logic`));
   KV.extend('nat', rows(`
     nat.chain|Food chains|7|nat.grow
     nat.states|Solid, liquid, gas|7|nat.float
@@ -71,8 +71,8 @@
     mus.harmony|Harmony|11|mus.notes`);
   isle('soc', 'Harbour of the Heart', '#c9603a', '♥', `
     soc.feel|Feelings|3|
-    soc.others|How do others feel?|4|soc.feel
-    soc.solve|Solving quarrels|5|soc.others
+    soc.others|How do others feel?|4|soc.feel|social
+    soc.solve|Solving quarrels|5|soc.others|social
     soc.rights|Children's rights|8|soc.solve
     soc.ethics|Ethics|14|soc.rights`);
   isle('hist', 'The Stream of Time', '#8a6a3b', '⌛', `

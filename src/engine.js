@@ -8,10 +8,12 @@
 //  * WILL it last?           Expanding review intervals. Keys are never taken away.
 'use strict';
 (() => {
-  const DAY = 864e5, IV = [1, 3, 7, 16, 35, 90], MASTER = .93, SLIP = .08;
+  const DAY = 864e5, IV = [1, 3, 7, 16, 35, 90], MASTER = .93, SLIP = .08, DUSTY = 3, CAKED = 5, BRIGHT = 2 / 3;
   const sig = x => 1 / (1 + Math.exp(-x)), H = p => -(p * Math.log2(p) + (1 - p) * Math.log2(1 - p));
   // Two records of one key made into one: the better key counts, and nothing that was shown is forgotten.
-  const both = (p, q) => { if (!p || !q) return p || q; const first = p.k !== q.k ? p.k > q.k : p.last !== q.last ? p.last > q.last : p.n > q.n; return { ...(first ? p : q), b: p.b | q.b, ...(p.m || q.m ? { m: 1 } : {}), r: Math.max(p.r, q.r) }; };
+  const both = (p, q) => { if (!p || !q) return p || q; const first = p.k !== q.k ? p.k > q.k : p.last !== q.last ? p.last > q.last : p.n > q.n; return { ...(first ? p : q), b: p.b | q.b, ...(p.m || q.m ? { m: 1 } : {}), ...(p.up || q.up ? { up: p.up | q.up } : {}), r: Math.max(p.r, q.r) }; };
+  // A detour is of use while the key it set out from is not won, or has gone dusty, and the way to the helper key is open.
+  const useful = (d, n) => { const f = d && n[keyOf(d.from)]; return !!d && KV.nodes[d.from]?.outline === false && !!KV.nodes[d.to]?.needs.every(q => n[q]?.k) && !(f?.k === 2 && !(f.g >= DUSTY)); };
   // A key goes with the archipelago it is named after, wherever it was earned.
   const keyOf = id => KV.nodes[id]?.key || id, packOf = id => KV.nodes[keyOf(id)]?.pack.id, bits = (a, b) => { const o = { ...a }; for (const id in b) o[id] = (o[id] || 0) | b[id]; return o; };
 
@@ -40,11 +42,11 @@
       const heard = s => { const news = k => (s.since[k] || 0) < live(k) ? live(k) : 0, all = news('*'), cut = id => Math.max(all, news(packOf(id))), log = s.log.filter(r => r[0] > cut(r[1])), n = {};
         // What was won before a restart that this side had not heard of is gone; what was won after it stays.
         for (const id in s.n) { if (!cut(id)) { n[id] = s.n[id]; continue; } const mine = log.filter(r => keyOf(r[1]) === id), won = src => mine.some(r => r[5] === src); if (!mine.length) continue;
-          n[id] = won('k') ? s.n[id] : { ...s.n[id], k: won('s') ? 1 : 0, p: .15, d: .15, r: 0, b: 0, m: 0, iv: 0, due: 0 }; }
+          n[id] = won('k') ? s.n[id] : { ...s.n[id], k: won('s') ? 1 : 0, p: .15, d: .15, r: 0, b: 0, m: 0, up: 0, g: 0, iv: 0, due: 0 }; }
         return { ...s, n, log, ...(all ? { placed: false, shells: {}, lv: null, world: 'home' } : {}), ...(all || Object.keys(since).some(news) ? { detour: null } : {}) }; }, x = heard(old), y = heard(now), n = { ...y.n };
       for (const id in x.n) n[id] = both(x.n[id], n[id]);
-      const rows = new Map([...x.log, ...y.log].map(r => [JSON.stringify(r), r])), d = y.detour, lost = d && (n[keyOf(d.from)]?.k === 2 || !KV.nodes[d.to]?.needs.every(q => n[q]?.k));
-      return { ...y, name: y.name || x.name, n, shells: bits(x.shells, y.shells), since, undone, before: null, detour: lost ? null : d, films: { ...x.films, ...y.films }, placed: x.placed || y.placed, log: [...rows.values()].sort((p, q) => p[0] - q[0]) };
+      const rows = new Map([...x.log, ...y.log].map(r => [JSON.stringify(r), r]));
+      return { ...y, name: y.name || x.name, n, shells: bits(x.shells, y.shells), since, undone, before: null, detour: useful(y.detour, n) ? y.detour : null, films: { ...x.films, ...y.films }, placed: x.placed || y.placed, log: [...rows.values()].sort((p, q) => p[0] - q[0]) };
     }
     // Islands may have been renamed, split or joined since this game was saved (`was` in the packs), or become one more place for another
     // key (`key`). Keys move along.
@@ -75,7 +77,15 @@
     key(id) { return KV.nodes[id]?.key || id; }
     prior(id) { const n = KV.nodes[this.key(id)]; return KV.clamp(sig(((this.s.lv?.[n.pack.id] ?? this.age) - n.age - .5) * 1.5), .03, .95); }
     hasKey(id) { return this.st(id).k > 0; }
-    isOpen(id) { const n = KV.nodes[id]; return !n.outline && n.needs.every(q => this.hasKey(q)); }
+    // An island opens when its keys are held, enough of them shine, and the ways of answering it asks for are earned. One that somebody has begun, or won, never closes again.
+    isOpen(id) { const n = KV.nodes[id], s = this.s.n[this.key(id)]; return !n.outline && n.needs.every(q => this.hasKey(q)) && (!!s?.k || n.steps.slice(0, 3).every(q => this.canUse(id, q)) && (!!s?.n || this.bright(n.needs))); }
+    // Dust is mistakes on a key already won that right answers have not made up for: `g` goes up by one for each mistake and down by one for each right
+    // answer, between 0 and CAKED. From DUSTY on the key is dusty. Time never does this: a key that has waited long only gets a review.
+    dusty(id) { const s = this.s.n[this.key(id)]; return !!s?.k && s.g >= DUSTY; }
+    dull(id) { return this.dusty(id) ? .4 + .6 * (this.st(id).g - DUSTY) / (CAKED - DUSTY) : 0; }
+    bright(needs) { return needs.filter(q => !this.dusty(q)).length >= needs.length * BRIGHT - 1e-9; }
+    // Dusty keys, first those that hold a door shut.
+    dust() { const shut = new Set(this.playable().filter(id => !this.isOpen(id) && KV.nodes[id].needs.every(q => this.hasKey(q))).flatMap(id => KV.nodes[id].needs)), w = q => shut.has(this.key(q)) ? 0 : 1; return this.keys().filter(q => this.dusty(q)).sort((a, b) => w(a) - w(b)).map(q => ({ id: this.where(q), shut: !w(q) })); }
     status(id) {
       if (KV.nodes[id].outline) return 'outline';
       const s = this.st(id);
@@ -90,7 +100,7 @@
     // The world the learner is in, and the best island there or elsewhere to earn or practise a key.
     get world() { const w = this.s.world; return w && w !== 'home' && KV.routes.some(r => r.id === w) ? w : 'home'; }
     canTravel(to) { const way = KV.way(this.world, to); return !!way && way.every(s => s.door === 'hub' || this.flies(KV.routes.find(r => r.id === s.to))); }
-    flies(route) { return !route.closed && route.needs.every(q => this.hasKey(q)); }
+    flies(route) { return !route.closed && route.needs.every(q => this.hasKey(q)) && (this.bright(route.needs) || Object.keys(this.s.n).some(q => KV.nodes[q]?.world === route.id && this.s.n[q].n)); }
     spots(id) { const l = KV.places4(this.key(id)).filter(q => !KV.nodes[q].outline), v = q => (this.isOpen(q) ? 4 : 0) + (KV.nodes[q].pack.id === this.s.path ? 2 : 0) + (KV.nodes[q].world === this.world ? 1 : 0) + (q === id ? .5 : 0); return l.sort((a, b) => v(b) - v(a)); }
     where(id) { return this.spots(id)[0]; }
     // An open island on the way to a key that is still locked away.
@@ -173,7 +183,7 @@
         if (alt.length) i = alt[alt.length - 1]; else i = Math.max(0, i - 1);
       }
       // A key is earned by doing, not by recognising: if only that is missing, ask for it.
-      if (!s.m && s.p > .85 && !s.missRep && !KV.makes(steps[i])) { const j = steps.map((q, j) => j).filter(j => KV.makes(steps[j])).sort((a, b) => Math.abs(a - i) - Math.abs(b - i))[0]; if (j !== undefined) i = j; }
+      if (!s.m && s.p > .85 && !s.missRep && !KV.makes(steps[i]) && steps.some(KV.makes)) { const j = steps.map((q, j) => j).filter(j => KV.makes(steps[j])).sort((a, b) => Math.abs(a - i) - Math.abs(b - i))[0]; if (j !== undefined) i = j; }
       // Nor is it earned while a kind of thinking is left out, which can happen when it was begun in another place or a step was skipped.
       else if (s.p > .85 && !s.missRep) { const left = steps.slice(0, 3).map(q => q.b).filter(b => !(s.b >> b - 1 & 1)); if (left.length && !left.includes(steps[i].b)) { const j = steps.map((q, j) => j).filter(j => left.includes(steps[j].b) && this.canUse(id, steps[j])).sort((a, b) => Math.abs(a - i) - Math.abs(b - i))[0]; if (j !== undefined) i = j; } }
       // Never ask for a way of answering that has not been earned.
@@ -183,15 +193,22 @@
     // A quest is a handful of puzzles, with an older idea mixed in when one is due (interleaving).
     questPlan(id) {
       const len = this.s.len || (this.age < 5 ? 4 : this.age < 8 ? 5 : 7), plan = Array(len).fill(id);
-      const old = this.due().filter(q => this.key(q) !== this.key(id));
+      const old = [...this.dust().map(o => o.id), ...this.due()].filter(q => this.key(q) !== this.key(id));
       if (old.length && len > 3) plan[Math.floor(len / 2)] = old[0];
       return plan;
     }
 
+    // ---- getting better at a key that is won ----------------------------------------------------
+    // `up` remembers, once and for ever, each way in which somebody got better after gold. Bits 0 to 5: a new level of thinking. 6 to 9: still
+    // known at the review after 7, 16, 35 and 90 days. 10: used to win a key in another subject. Every key remembers it; on master keys each grows a
+    // leaf. Time, speed, number of tries and days in a row never count.
+    better(id, bit, ev) { id = this.key(id); const s = this.st(id); if (s.up & bit) return; s.up = (s.up || 0) | bit; if (KV.nodes[id].master) (ev.up ||= []).push({ key: id, bit }); }
+    leaves(id) { id = this.key(id); let u = KV.nodes[id].master ? this.st(id).up || 0 : 0, c = 0; for (; u; u >>= 1) c += u & 1; return c; }
+
     // ---- learning from an answer --------------------------------------------------------------
     // res: {ok: right on the first try, guess, rep, b: Bloom level, i: step index, why: prerequisite a wrong option pointed at}
     answer(id, res) {
-      const s = this.st(id), n = KV.nodes[id], ev = { id, ok: res.ok };
+      const s = this.st(id), n = KV.nodes[id], ev = { id, ok: res.ok }, higher = s.k === 2 && res.ok && !(s.b >> res.b - 1 & 1);
       this.believe(id, res.ok, res.guess, true); this.write(id, res, 'q');
       s.n++; s.last = this.now(); s.rec = [...s.rec, res.ok ? 1 : 0].slice(-5);
       if (res.ok) {
@@ -202,16 +219,19 @@
         const w = res.why && this.key(res.why); if (w && n.above.has(w)) s.why[w] = (s.why[w] || 0) + 1;
         if (s.rec.slice(-2).join('') === '00') s.r = Math.max(0, s.r - 1);
       }
+      if (s.k) { const was = this.dusty(id); s.g = KV.clamp((s.g || 0) + (res.ok ? -1 : 1), 0, CAKED); if (was && !this.dusty(id)) { ev.shine = this.key(id); if (this.s.detour && this.key(this.s.detour.from) === ev.shine) this.s.detour = null; } }
+      if (higher) this.better(id, 1 << res.b - 1, ev);
       if (s.k === 2 && s.due && s.due < this.now()) { // a spaced review
+        if (res.ok && s.iv >= 2) this.better(id, 1 << s.iv + 4, ev);
         s.iv = res.ok ? Math.min(IV.length - 1, s.iv + 1) : Math.max(0, s.iv - 2);
         s.due = this.now() + IV[s.iv] * DAY; ev.review = true;
       }
       const need = n.steps.slice(0, 3).reduce((m, q) => m | 1 << (q.b - 1), 0);
       const solid = s.p >= MASTER && s.rec.slice(-3).join('').endsWith('11');
-      if (s.k < 2 && solid && s.n >= 4 && (s.b & need) === need && (s.m || !n.steps.some(KV.makes))) { s.k = 2; s.iv = 0; s.due = this.now() + IV[0] * DAY; ev.key = true; this.write(id, { ok: 1 }, 'k'); if (this.s.detour && this.key(this.s.detour.from) === this.key(id)) this.s.detour = null; } // no helper needed any more
+      if (s.k < 2 && solid && s.n >= 4 && (s.b & need) === need && (s.m || !n.steps.some(KV.makes))) { s.k = 2; s.g = 0; s.iv = 0; s.due = this.now() + IV[0] * DAY; ev.key = true; this.write(id, { ok: 1 }, 'k'); for (const q of n.needs) if (KV.nodes[q].pack.id !== n.pack.id && this.st(q).k === 2) this.better(q, 1024, ev); if (this.s.detour && this.key(this.s.detour.from) === this.key(id)) this.s.detour = null; } // no helper needed any more
       const det = this.s.detour;
       if (det && this.isShaky(id) && solid && --det.left <= 0) { ev.back = det.from; this.s.detour = null; Object.assign(this.st(det.from), { rec: [], d: .1, r: 0, missRep: null }); }
-      else if (!det && s.k < 2 && s.rec.length >= 4 && s.rec.filter(x => !x).length >= 3) ev.detour = this.startDetour(id);
+      else if (!det && (s.k < 2 || this.dusty(id)) && s.rec.length >= 4 && s.rec.filter(x => !x).length >= 3) ev.detour = this.startDetour(id);
       return ev;
     }
 
@@ -230,12 +250,13 @@
     recommend() {
       const out = [], add = (id, why) => { if (id && !out.some(o => o.id === id)) out.push({ id, why }); };
       if (this.s.detour) add(this.s.detour.to, 'detour');
+      const dust = this.dust(); if (dust[0]?.shut) add(dust[0].id, 'dust');
       const due = this.due(); if (due.length > 2) add(due[0], 'due');
       const last = this.s.log.length ? KV.nodes[this.s.log[this.s.log.length - 1][1]]?.pack.id : null;
       this.fringe().map(id => { const n = KV.nodes[id], s = this.st(id);
-        return { id, v: (s.n ? .8 : 0) + s.p - .08 * Math.max(0, n.age - this.age) - (n.pack.id === last && !s.n ? .35 : 0) + (n.world === this.world ? .4 : 0) + .02 * n.below.size + this.onPath(n) }; })
+        return { id, v: (s.n ? .8 : 0) + s.p - .08 * Math.max(0, n.age - this.age) - (n.pack.id === last && !s.n ? .35 : 0) + (n.world === this.world ? .4 : 0) + .02 * Math.min(10, [...n.below.keys()].filter(q => !KV.nodes[q].outline).length) + this.onPath(n) }; })
         .sort((a, b) => b.v - a.v).forEach(o => add(o.id, 'new'));
-      due.forEach(id => add(id, 'due'));
+      dust.forEach(o => add(o.id, 'dust')); due.forEach(id => add(id, 'due'));
       const held = this.keys().filter(id => this.hasKey(id)).map(id => this.where(id)).filter(id => this.isOpen(id));
       held.filter(id => this.st(id).k === 1).forEach(id => add(id, 'check'));
       held.filter(id => this.st(id).k === 2 && this.st(id).r < KV.nodes[id].steps.length - 1).forEach(id => add(id, 'deeper'));
@@ -259,7 +280,7 @@
       for (const id in cur) s.n[id] ??= cur[id];
       if (!pack) { if (!s.log.length) s.world = old.world || 'home'; s.lv = s.lv || old.lv; s.shells = bits(old.shells, s.shells); s.placed = s.placed || old.placed; }
       s.log = [...gone, ...s.log].sort((a, b) => a[0] - b[0]); s.before = null; if (at) s.undone = { ...s.undone, [pack || '*']: at }; this.adopt();
-      const d = old.detour; if (!s.detour && d && s.n[keyOf(d.from)]?.k !== 2 && KV.nodes[d.from]?.outline === false && KV.nodes[d.to]?.needs.every(q => s.n[q]?.k)) s.detour = d;
+      s.detour = [s.detour, old.detour].find(d => useful(d, s.n)) || null;
     }
 
     // log row: [time, node, bloom, ok, medium, source: p placement, q quest, k gold key, s silver key]

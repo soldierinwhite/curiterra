@@ -98,7 +98,7 @@
   // Balloons to other worlds stand on the island where the journey starts, and on the landing place over there.
   const flights = () => { const add = (id, to) => { const o = W.byId[id]; if (!o || o.fly?.some(f => f.to === to)) return; (o.fly ||= []).push({ to }); o.mesh = null; }; for (const r of KV.routes) if (!r.closed) { if (r.from === W.world) add(r.door, r.id); if (r.id === W.world) add('hub', r.from); } };
   // Read what the learner has unlocked. Gates open and mist lifts with an animation unless `now`.
-  W.refresh = now => { for (const o of W.isles) { o.st = o === W.hub ? 'gold' : W.eng.status(o.id); o.free = o.st !== 'locked' && o.st !== 'outline'; o.fog = o.free ? (o.st === 'due' ? .28 : 0) : o.st === 'outline' ? .85 : .62; o.won = o !== W.hub && (o.st === 'gold' || o.st === 'due' && W.eng.st(o.id).k === 2); if (!o.won) o.bloom = 0; if (now) { o.mist = o.fog; o.shut = o.free ? 0 : 1; if (o.won) o.bloom = 1; } } };
+  W.refresh = now => { for (const o of W.isles) { o.st = o === W.hub ? 'gold' : W.eng.status(o.id); o.free = o.st !== 'locked' && o.st !== 'outline'; o.fog = o.free ? (o.st === 'due' ? .28 : 0) : o.st === 'outline' ? .85 : .62; o.dull = o.n && !o.n.outline ? W.eng.dull(o.id) : 0; o.leaf = o.n && !o.n.outline ? W.eng.leaves(o.id) : 0; o.won = o !== W.hub && (o.st === 'gold' || o.st === 'due' && W.eng.st(o.id).k === 2); if (!o.won) o.bloom = 0; if (now) { o.mist = o.fog; o.shut = o.free ? 0 : 1; if (o.won) o.bloom = 1; } } };
   W.setHero = (animal, colour, hat) => { if (!W.ok) return; const g = KV.Build.hero(animal, KV.SCARVES[colour % 6]); W.hero = Object.fromEntries(Object.entries(g).map(([k, v]) => [k, GL.mesh(v)])); W.hat = hat || 0; };
 
   // ---- moving ----------------------------------------------------------------------------------------
@@ -196,6 +196,9 @@
   const frustum = o => { const v = W.view; if (!v) return true; const dx = o.x - v.at[0], dz = o.z - v.at[2]; return dx * dx + dz * dz < 125 * 125; };
   W.frame = dt => {
     W.t += dt; const t = W.t, p = W.p, draws = [], pts = [], put = (mesh, m, o) => mesh && draws.push({ mesh, m, ...o }); if (!p || !W.ok) return;
+    // A key as somebody has it, with the leaves it has grown.
+    const coat = o => o.dull ? [.5, .47, .43, .3 + .55 * o.dull] : o.st === 'silver' ? [.86, .92, .96, .8] : null; // dusty, silver or gold
+    const putKey = (o, m, how) => { put(W.keys[o.n.pack.id], m, how); if (o.leaf) put(model('sprig' + o.leaf, g => KV.Build.sprig(g, o.leaf)), m, { ...how, tint: null }); };
     move(dt); const y = p.y, low = W.low = (W.low ?? 1) + (height(p.x, p.z) - (W.low ?? 1)) * Math.min(1, dt * 9); for (const b of W.play(dt)) put(model('toy' + b.c, g => KV.Build.toy(g, b.c)), M.mul(M.trs(b.x, b.y, b.z), M.mul(b.m, M.trs(0, 0, 0, 0, b.r))), {});
     // camera: a wide drifting view for the title, over the shoulder in play, close to the host in a puzzle
     const wide = GL.c.clientWidth > GL.c.clientHeight * 1.05; let at, eye, fov = .72, shift = [0, 0], q = W.quest && W.byId[W.quest];
@@ -208,7 +211,7 @@
 
     const nearest = [], S = GL.vp && GL.sides(GL.vp), t0 = performance.now(); let fresh = 0; for (const o of W.isles) if (frustum(o)) nearest.push([hyp(o.x - C.at[0], o.z - C.at[2]) - o.r, o]); nearest.sort((a, b) => a[0] - b[0]);
     for (const [near, o] of nearest) { const dd = near + o.r;
-      o.mist += (o.fog - o.mist) * Math.min(1, dt * 1.1); if (o.free) o.shut = Math.max(0, o.shut - dt * .7);
+      o.mist += (o.fog - o.mist) * Math.min(1, dt * 1.1); o.shut = KV.clamp(o.shut + (o.free ? -dt : dt) * .7, 0, 1);
       const far = dd > 60; if (S && !GL.sees(S, { m: M.id(), mesh: { mid: [o.x, 2, o.z], rad: Math.max(o.r + 8, o.par ? o.len - o.par.r + 3 : 0) } })) { if (o.won) o.bloom = Math.min(1, (o.bloom || 0) + dt * .55); continue; }
       // Making an island takes a moment, so only a few are made in one frame and the far ones appear a little later.
       if (!o.mesh) { if (fresh && performance.now() - t0 > 8) continue; fresh++; }
@@ -218,11 +221,11 @@
         if (o.shut > .02) put(W.common.lock, M.trs(gx - o.dir[0] * .28, 2.1 - open * 3, gz - o.dir[1] * .28, ry + Math.PI, 1.05, 0, Math.sin(t * 2 + o.x) * .06 + open * 2), {}); }
       if (hosted(o) && !far) { const j = t - (o.joy || -9), h = t - (o.hm || -9), hop = j < 1.6 ? Math.abs(Math.sin(j * 8)) * .8 * (1 - j / 1.6) : 0, br = Math.sin(t * 2.2 + o.x) * .025, raw = o === p.isle ? Math.atan2(p.x - o.hx, p.z - o.hz) : o.face, to = q === o ? raw : KV.clamp(raw, -1.1, 1.1), d = to - (o.turn ?? to), look = o.turn = (o.turn ?? to) + Math.atan2(Math.sin(d), Math.cos(d)) * (1 - Math.exp(-dt * 8)); /* turns towards you, but never its back to the camera */ put(folkOf(o), M.trs(o.hx, 1 + hop, o.hz, look, 1.12 + br, 0, h < 1.2 ? Math.sin(h * 9) * .13 : 0, 1.12 - br), { mist: o.mist, whole: 1 });
         const m = W.eng.s.shells[o.id] || 0; o.shells.forEach(([x, z], i) => { if (!(m >> i & 1)) put(W.common.shell, M.trs(x, 1.2 + Math.sin(t * 2 + i) * .06, z, Math.atan2(C.eye[0] - x, C.eye[2] - z) + Math.sin(t * .9 + i) * .6, 1.15, 1), { glow: .25 }); });
-        if (o.st === 'gold' || o.st === 'silver' || o.st === 'due') put(W.keys[o.n.pack.id], M.trs(o.hx, 3.95 + Math.sin(t * 1.7 + o.z) * .14 + hop, o.hz, Math.atan2(C.eye[0] - o.hx, C.eye[2] - o.hz) + Math.sin(t * 1.1 + o.z) * .7, .8), { whole: 1, glow: .35, tint: o.st === 'silver' ? [.86, .92, .96, .8] : null }); }
+        if (o.st === 'gold' || o.st === 'silver' || o.st === 'due') putKey(o, M.trs(o.hx, 3.95 + Math.sin(t * 1.7 + o.z) * .14 + hop, o.hz, Math.atan2(C.eye[0] - o.hx, C.eye[2] - o.hz) + Math.sin(t * 1.1 + o.z) * .7, .8), { whole: 1, glow: .35 * (1 - .9 * o.dull), tint: coat(o) }); }
       if (o.mist > .06 && dd < 85) { const R = KV.rng('m' + o.id), n = o.st === 'outline' ? 5 : 8; for (let i = 0; i < n; i++) { const a = R.f() * 6.28 + t * .05 * (i % 2 ? 1 : -1), d = R.f() * o.r * .9; pts.push(o.x + Math.cos(a) * d, 1.6 + R.f() * 2.2 + Math.sin(t * .5 + i) * .3, o.z + Math.sin(a) * d, 5.5 + R.f() * 3.5, .86, .93, .96, Math.min(.42, o.mist * .5) * KV.clamp((85 - dd) / 25, 0, 1)); } } }
 
     // every gold or silver key hangs in the tree at home
-    if (hyp(C.at[0], C.at[2]) < 48) { let i = 0; for (const o of W.isles) if (o.n && (o.st === 'gold' || o.st === 'silver' || o.st === 'due')) { const a = i * 2.4, r = 2.3 + (i % 5) * .46, h = 4.1 - (i % 4) * .22, x = Math.cos(a) * r, z = -5 + Math.sin(a) * r; put(model('thread', g => g.cyl(.02, .02, 1.9, 5, '#7a5641')), M.trs(x, h + .4, z), {}); put(W.keys[o.n.pack.id], M.trs(x, h, z, Math.sin(t * .5 + i * 2.4) * .7, .52, 0, Math.sin(t * 1.3 + i) * .14), { glow: .25, tint: o.st === 'silver' ? [.86, .92, .96, .8] : null }); if (i % 2 === 0) pts.push(Math.cos(a) * r, h, -5 + Math.sin(a) * r, .9, 1, .8, .35, -.35); i++; } }
+    if (hyp(C.at[0], C.at[2]) < 48) { let i = 0; for (const o of W.isles) if (o.n && (o.st === 'gold' || o.st === 'silver' || o.st === 'due')) { const a = i * 2.4, r = 2.3 + (i % 5) * .46, h = 4.1 - (i % 4) * .22, x = Math.cos(a) * r, z = -5 + Math.sin(a) * r; put(model('thread', g => g.cyl(.02, .02, 1.9, 5, '#7a5641')), M.trs(x, h + .4, z), {}); putKey(o, M.trs(x, h, z, Math.sin(t * .5 + i * 2.4) * .7, .52, 0, Math.sin(t * 1.3 + i) * .14), { glow: .25 * (1 - .9 * o.dull), tint: coat(o) }); if (i % 2 === 0) pts.push(Math.cos(a) * r, h, -5 + Math.sin(a) * r, .9, 1, .8, .35, -.35); i++; } }
 
     // and a flower for every gold key stands around the sand at home
     if (hyp(C.at[0], C.at[2]) < 48) { let i = 0; for (const o of W.isles) if (o.won) { const a = 1.9 + i * .285, r = 6.9 + (i / 20 | 0) * .9; i++; const x = Math.cos(a) * r, z = Math.sin(a) * r; if (hyp(x + 8.4, z + 4) > 2.6 && hyp(x - 8.6, z + 4.6) > 2.6) put(model('f' + o.n.pack.id, g => KV.Build.bigflower(g, o.n.pack.colour)), M.trs(x, .95, z, a, .62 * Math.max(.01, o.bloom)), {}); } }

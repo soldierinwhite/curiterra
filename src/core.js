@@ -47,6 +47,9 @@ window.KV = {
   extend(id, nodes) { KV.extras.push({ id, nodes }); },
 
   // Licences that content from elsewhere may have. Nothing that forbids selling or changing: this game allows both.
+  // The skills that help in every subject. An island marks its key as one of them with `master: 'read'`. See rule 9 in AGENTS.md.
+  // think: finding out, judging sources, learning to learn. social: living together, also as citizens.
+  STRANDS: ['read', 'write', 'number', 'logic', 'think', 'social'],
   LICENCES: ['GPL-3.0-or-later', 'CC0-1.0', 'public domain', 'CC-BY-4.0', 'CC-BY-SA-4.0'],
   // Build the graph for one language. Returns a list of problems (empty = healthy graph).
   load(lang) {
@@ -64,6 +67,7 @@ window.KV = {
       if (KV.nodes[n.id]) errs.push('duplicate node ' + n.id);
       KV.nodes[n.id] = { ...n, key: n.key || n.id, world: p.world || 'home', pack: p, needs: [...(n.needs || [])], kids: [], outline: !n.steps };
       if (!KV.worlds.some(w => w.id === (p.world || 'home'))) errs.push(`${p.id} lies in an unknown world: ${p.world}`);
+      if (n.master && !KV.STRANDS.includes(n.master)) errs.push(`${n.id}: unknown master strand ${n.master}`); if (n.master && n.key && n.key !== n.id) errs.push(`${n.id}: the master mark belongs on the island that owns the key`);
       const from = n.from || p.from; if (from && !(from.by && KV.LICENCES.includes(from.licence))) errs.push(n.id + ': `from` needs `by` and one of these licences: ' + KV.LICENCES.join(', '));
       if (n.is) roles[n.is] = n.id; for (const o of n.was || []) (was[o] ||= []).push(n.id);
     }
@@ -97,10 +101,10 @@ window.KV = {
     }
     // An island waits in the mist while a key it needs cannot be earned anywhere.
     const seen = new Set(), here = Object.values(KV.nodes), dead = q => KV.earn[q].every(i => KV.nodes[i].outline); let grew = true;
-    while (grew) { grew = false; for (const n of here) if (!n.outline && n.needs.some(dead)) grew = n.outline = n.fell = true; }
+    const shut = () => { for (const r of KV.routes) if (!r.closed && KV.nodes[r.door].outline) r.closed = grew = true; for (const n of here) if (!n.outline && KV.routes.some(r => r.id === n.world && r.closed)) grew = n.outline = true; }; // no balloon where the door is not built
+    while (grew) { grew = false; for (const n of here) if (!n.outline && n.needs.some(dead)) grew = n.outline = n.fell = true; shut(); }
     for (const n of here) n.waits = n.outline && !!n.steps; // built, but waiting for a skill that this language does not teach yet
     for (const n of here) if (n.fell && !n.needs.some(q => dead(q) && KV.earn[q].some(i => KV.nodes[i].waits))) errs.push(n.id + ' is playable but needs an island that is not built');
-    for (const r of KV.routes) if (KV.nodes[r.door].outline) r.closed = true;
     // Topological order; whatever is left over sits on a cycle. Another place for a key does not change the order of the rest.
     grew = true; while (grew) { grew = false; for (const n of here) if (!seen.has(n.id) && n.needs.every(q => seen.has(q))) {
       seen.add(n.id); KV.order.push(n.id); grew = true;

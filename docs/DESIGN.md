@@ -47,9 +47,13 @@ enough: the island's wonder when the key is won, the region's `own`, the world's
 ## Another world
 
 ```js
-KV.world({ id: 'past', name: 'Long ago', door: 'hist.time', needs: ['hist.time'] });      // a balloon waits on that island
+KV.world({ id: 'past', name: 'Long ago', door: 'hist.day', needs: ['num.digit10', 'log.pattern'] });      // a balloon waits on that island
 KV.pack({ id: 'rome', world: 'past', biome: 'desert', ... });                              // and this lies over there
 ```
+
+The keys a journey asks for are master keys (`master` on the island), so that whoever knows how to learn can make a start almost anywhere. If a journey truly
+rests on something else, say why: `because: 'You must know ... to understand ...'`. Reading belongs on the islands over there that show text
+(`needs: ['read.words']`), not on the journey: then only those wait in a language without a reading path.
 
 - `needs` are the keys of the journey. Every gate over there can also ask for keys from any world.
 - An island with `key: 'read.sentences'` gives a key that already exists, so reading can be learned with letters or with history. Whoever

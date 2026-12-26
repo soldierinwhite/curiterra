@@ -98,13 +98,14 @@
   const begin = () => { Play.token && (Play.token.dead = true); return Play.token = { dead: false, ac: new AbortController() }; };
 
   // A quest at one island. Resolves to what happened, for the world to react to.
-  Play.quest = async (eng, id) => { const token = begin(), n = KV.nodes[id], R = KV.rng(Date.now() & 0xffffff), out = { keys: [], gems: 0 }, res = []; openPanel(id, n.pack.colour); const plan = eng.questPlan(id); el('qKey').innerHTML = Play.keyFace(eng, id);
+  Play.quest = async (eng, id) => { const token = begin(), n = KV.nodes[id], R = KV.rng(Date.now() & 0xffffff), out = { keys: [], gems: 0, up: [], shine: [] }, res = []; openPanel(id, n.pack.colour); const plan = eng.questPlan(id); el('qKey').innerHTML = Play.keyFace(eng, id);
     // A new idea starts with its lesson. The film button brings it back at any time.
     if (!eng.st(id).k && !(eng.s.films ||= {})[id] && KV.Film.of[id]) { if (!await lesson(id) || token.dead) return null; }
     if (!eng.st(id).n) { const k = KV.puzzle(n.steps[0], 0, R); if (k.type !== 'trace' && !k.free) { stones(plan.length, -1, res); await one(k, 'demo', token); if (token.dead) return null; await S.say(t('Now you!')); if (token.dead) return null; } }
     for (let i = 0; i < plan.length; i++) { const q = plan[i], { step, i: si, d } = eng.nextStep(q); stones(plan.length, i, res); if (q !== id) await S.say(t('Do you remember this one?')); if (token.dead) return null; const r = await one(KV.puzzle(step, d, R, eng.tools()), '', token); if (!r || token.dead) return null;
       const was = eng.st(q).b, ev = eng.answer(q, { ...r, b: step.b, rep: step.rep, i: si }); res.push(r.ok); KV.save(); if (eng.st(q).b !== was) { out.gems++; el('qKey').innerHTML = Play.keyFace(eng, id); el('qKey').classList.add('pulse'); setTimeout(() => el('qKey').classList.remove('pulse'), 900); S.fx('shell'); }
-      if (ev.key) { out.keys.push(q); if (q === id) break; } if (ev.back) out.back = ev.back; if (ev.detour) { out.detour = ev.detour; break; } }
+      if (eng.key(q) === eng.key(id)) el('qKey').innerHTML = Play.keyFace(eng, id); if (ev.shine) { out.shine.push(ev.shine); S.fx('leaf'); }
+      if (ev.up) out.up.push(...ev.up); if (ev.key) { out.keys.push(q); if (q === id) break; } if (ev.back) out.back = ev.back; if (ev.detour) { out.detour = ev.detour; break; } }
     stones(plan.length, plan.length, res); out.right = res.filter(Boolean).length; Play.close(); return out; };
   // For authors: KV.Play.preview('num.add5', 0) shows one step on its own, without touching the learner's history.
   Play.preview = (id, i = 0, d = .5, seed = Date.now()) => { Play.close(); const token = begin(), n = KV.nodes[id]; openPanel(id, n.pack.colour); el('qKey').innerHTML = Play.keyFace(KV.eng, id); stones(5, 2, [true, false]); return one(KV.puzzle(n.steps[i], d, KV.rng(seed)), '', token); };
@@ -117,10 +118,19 @@
     Play.close(); return eng.placeDone(); };
 
   // The key an island holds. Its six gems are the six levels of Bloom's taxonomy, remember to create.
-  Play.keyFace = (eng, id) => { const s = eng.st(id), n = KV.nodes[id], has = b => n.steps.some(x => x.b === b); return KV.keySvg(n.pack.colour, s.k) + `<span class="gems">${[1, 2, 3, 4, 5, 6].filter(has).map(b => `<i class="${s.b >> (b - 1) & 1 ? 'on' : ''}"></i>`).join('')}</span>`; };
+  // A master key grows a leaf for each time somebody got better at it after winning it. `fresh` of them unfold now.
+  Play.keyFace = (eng, id, fresh = 0) => { const s = eng.st(id), n = KV.nodes[id], has = b => n.steps.some(x => x.b === b), l = eng.leaves(id), key = KV.keySvg(n.pack.colour, s.k, eng.dull(id)); return (l ? `<span class="leafy">${key}<span class="leaves">${[...Array(l)].map((_, i) => `<i style="--i:${i >> 1}" class="${i % 2 ? 'r' : 'l'}${i >= l - fresh ? ' new' : ''}"></i>`).join('')}</span></span>` : key) + `<span class="gems">${[1, 2, 3, 4, 5, 6].filter(has).map(b => `<i class="${s.b >> (b - 1) & 1 ? 'on' : ''}"></i>`).join('')}</span>`; };
   // The celebration for something newly learned.
   Play.reward = (eng, id, opens, tools = []) => new Promise(r => { const n = KV.nodes[id], box = el('reward'); S.fx('key'); const p = KV.World.p; if (p) KV.World.burst(p.x, 3, p.z, 70); KV.World.joy = KV.World.t;
     box.innerHTML = `<div class="rays"></div><div class="win"><div class="bigkey">${Play.keyFace(eng, id)}</div><h2>${KV.esc(t('A new key!'))}</h2><p>${KV.esc(t('You can do this now: {name}', { name: t(n.name) }))}</p>${opens.length ? `<div class="opens">${opens.map(o => `<span style="--c:${KV.nodes[o].pack.colour}">${KV.esc(KV.nodes[o].icon)}</span>`).join('')}</div>` : ''}${tools.map(x => `<p class="tool"><b>${KV.esc(x.icon)}</b>${KV.esc(t('A new way to answer: {tool}', { tool: t(x.name) }))}</p>`).join('')}</div>`;
     const b = btn(KV.icon('right'), 'go', () => { box.hidden = true; S.stop(); r(); }); b.setAttribute('aria-label', t('Continue')); box.firstElementChild.nextElementSibling.append(b); box.hidden = false; for (let i = 0; i < 3; i++) setTimeout(() => !box.hidden && sparkle(box.querySelector('.bigkey')), 250 + i * 450);
     S.say(t('A new key!') + ' ' + t('You can do this now: {name}', { name: t(n.name) }) + '. ' + tools.map(x => t('A new way to answer: {tool}', { tool: t(x.name) }) + '. ').join('') + (opens.length ? t('Listen! A gate is opening.') : t('It will hang in the tree at home.'))); });
+  // A master key has grown: a smaller moment than a new key, that says what somebody got better at. It is over when Lysa has said it.
+  // Nothing announces it beforehand or shows what is missing, so that nobody works for the leaf instead of for the skill.
+  const GREW = [[1024, () => t('You used this key in a new place!')], [32, () => t('You made something of your own!')], [16, () => t('You checked what is right and what is wrong!')], [8, () => t('You looked closely and worked it out!')], [960, () => t('You still remember this. It has stayed with you!')]];
+  const SKILL = { read: () => t('Your reading is growing.'), number: () => t('You are getting better with numbers.'), logic: () => t('You are getting better at working things out.') };
+  Play.grew = (id, bits, first) => [first && t('Look! A leaf is growing on your key.'), GREW.find(([b]) => bits & b)?.[1](), SKILL[KV.nodes[KV.nodes[id].key || id].master]?.()].filter(Boolean).join(' ');
+  Play.grow = (eng, id, bits, n, first) => new Promise(r => { const box = el('reward'), at = eng.where(id) || id, text = Play.grew(id, bits, first); let over; S.fx('leaf');
+    box.innerHTML = `<div class="win grown"><div class="bigkey">${Play.keyFace(eng, at, n)}</div><p>${KV.esc(text)}</p></div>`; const end = () => { if (over) return; over = 1; box.hidden = true; S.stop(); r(); }, b = btn(KV.icon('right'), 'go', end); b.setAttribute('aria-label', t('Continue')); box.firstElementChild.append(b); box.hidden = false;
+    S.say(text).then(() => wait(900)).then(end); });
 })();
