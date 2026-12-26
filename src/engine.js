@@ -1,0 +1,216 @@
+// The learning engine. No graphics here: it can be tested, replaced or reused on its own.
+//
+//  * WHERE is the learner?   Knowledge Space Theory: a key is held or not, and only the
+//                            "outer fringe" (all prerequisites held) is offered next.
+//  * HOW SURE are we?        Bayesian Knowledge Tracing: p = probability the idea is known.
+//  * HOW HARD should it be?  Difficulty drifts so about 4 of 5 first tries succeed (the ZPD).
+//  * WHAT if it is too hard? Find the weakest idea underneath, strengthen it, come back.
+//  * WILL it last?           Expanding review intervals. Keys are never taken away.
+'use strict';
+(() => {
+  const DAY = 864e5, IV = [1, 3, 7, 16, 35, 90], MASTER = .93, SLIP = .08;
+  const sig = x => 1 / (1 + Math.exp(-x)), H = p => -(p * Math.log2(p) + (1 - p) * Math.log2(1 - p));
+
+  KV.Engine = class {
+    constructor(state, now) { this.s = state; this.now = now || (() => Date.now()); this.adopt(); }
+
+    // The version of a saved game. When its shape changes: raise V and add UP[old] = s => { ...; s.v = old + 1; }.
+    static V = 1; static UP = {};
+    // The one door for every saved game, from this device or from a backup. Null if it cannot be read; never throws.
+    static open(s) {
+      try {
+        if (!s || !s.n || typeof s.n !== 'object' || Array.isArray(s.n) || !Array.isArray(s.log) || !KV.L[s.lang] || KV.ANIMALS && !KV.ANIMALS.includes(s.animal) || !/^\w{2,20}$/.test(s.id) || !(s.v >= 1 && s.v <= this.V)) return null;
+        s = JSON.parse(JSON.stringify(s)); while (s.v < this.V) this.UP[s.v](s);
+        return { ...this.fresh({}), ageAt: s.born, ...s, name: String(s.name || '').slice(0, 24), age: +s.age || 5, color: +s.color || 0, log: s.log.filter(Array.isArray) };
+      } catch { return null; }
+    }
+    // Islands may have been renamed, split or joined since this game was saved (`was` in the packs). Keys move along.
+    adopt() {
+      const s = this.s, W = KV.was || {}, weak = (a, b) => a.k !== b.k ? (a.k < b.k ? a : b) : a.p < b.p ? a : b, got = {};
+      for (const o in W) { if (s.n[o]) { for (const id of W[o]) got[id] = got[id] ? weak(got[id], s.n[o]) : s.n[o]; delete s.n[o]; }
+        for (const m of [s.films, s.shells]) if (m?.[o] !== undefined) { for (const id of W[o]) m[id] ??= m[o]; delete m[o]; } }
+      for (const id in got) s.n[id] ??= JSON.parse(JSON.stringify(got[id]));
+      if (Object.keys(W).length) for (const r of s.log) if (W[r[1]]) r[1] = W[r[1]][0];
+      const d = s.detour; if (d) { d.from = W[d.from]?.[0] || d.from; d.to = W[d.to]?.[0] || d.to; if (KV.nodes[d.from]?.outline !== false || KV.nodes[d.to]?.outline !== false) s.detour = null; }
+    }
+    // The age was true on the day it was chosen, and grows with the years. No birthday is asked for.
+    get age() { return this.s.age + Math.max(0, Math.floor((this.now() - (this.s.ageAt || this.s.born)) / (365.25 * DAY))); }
+
+    static fresh(o) {
+      return { v: 1, id: 'p' + Date.now().toString(36), name: '', animal: 'fox', color: 0, lang: 'sv', age: 5,
+        ageAt: Date.now(), born: Date.now(), n: {}, log: [], shells: {}, hat: 0, placed: false, detour: null, path: null, ...o };
+    }
+
+    // p: belief, d: difficulty 0..1, r: current step, b: Bloom levels shown (bitmask), k: 0 no key, 1 silver, 2 gold
+    st(id) {
+      return this.s.n[id] ||= { p: this.prior(id),
+        d: .15, r: 0, run: 0, b: 0, k: 0, n: 0, ok: 0, rec: [], why: {}, iv: 0, due: 0, last: 0 };
+    }
+    // Before we have seen a child try something: how likely, given their level in that subject?
+    prior(id) { const n = KV.nodes[id]; return KV.clamp(sig(((this.s.lv?.[n.pack.id] ?? this.age) - n.age - .5) * 1.5), .03, .95); }
+    hasKey(id) { return this.st(id).k > 0; }
+    isOpen(id) { const n = KV.nodes[id]; return !n.outline && n.needs.every(q => this.hasKey(q)); }
+    status(id) {
+      if (KV.nodes[id].outline) return 'outline';
+      const s = this.st(id);
+      if (s.k && !this.isShaky(id) && s.k === 2 && s.due && s.due < this.now()) return 'due';
+      if (s.k === 2) return 'gold'; if (s.k === 1) return 'silver';
+      return this.isOpen(id) ? 'open' : 'locked';
+    }
+    isShaky(id) { return this.s.detour?.to === id; }
+    playable() { return KV.order.filter(id => !KV.nodes[id].outline); }
+    fringe() { return this.playable().filter(id => !this.hasKey(id) && this.isOpen(id)); }
+    due() { return this.playable().filter(id => this.status(id) === 'due'); }
+
+    // ---- belief -------------------------------------------------------------------------
+    believe(id, ok, guess, learn) {
+      const s = this.st(id), g = KV.clamp(guess, .03, .5), p = s.p;
+      let q = ok ? p * (1 - SLIP) / (p * (1 - SLIP) + (1 - p) * g) : p * SLIP / (p * SLIP + (1 - p) * (1 - g));
+      if (learn) q += (1 - q) * (ok ? .15 : .06);
+      s.p = KV.clamp(q, .02, .99);
+      const n = KV.nodes[id];
+      // Knowing something is evidence for everything beneath it; missing it caps everything above it.
+      if (ok) for (const [a, d] of n.above) { const t = this.st(a); t.p = Math.max(t.p, Math.min(.97, s.p * Math.pow(.97, d))); }
+      else for (const [c] of n.below) { if (KV.nodes[c].outline) continue; const t = this.st(c); if (!t.k) t.p = Math.min(t.p, Math.max(.02, s.p + .04)); }
+    }
+
+    // ---- finding the starting place -------------------------------------------------------
+    // Ask the question whose answer tells us most about the whole map, varying the subject.
+    placeNext(asked) {
+      const list = this.playable();
+      if (!asked.length) // a warm start: something the child very probably can do
+        return list.filter(id => KV.nodes[id].pack.warm !== false).sort((a, b) => Math.abs(this.st(a).p - .88) - Math.abs(this.st(b).p - .88))[0];
+      const max = this.age < 5 ? 8 : 12, tail = asked.slice(-3);
+      if (asked.length >= max || (asked.length >= 5 && tail.every(a => !a.ok))) return null;
+      let best = null, top = .45;
+      for (const id of list) {
+        if (asked.filter(a => a.id === id).length > 0) continue;
+        const n = KV.nodes[id], rel = [...n.above.keys(), ...n.below.keys()].filter(q => !KV.nodes[q].outline);
+        let v = H(this.st(id).p) * (1 + .12 * Math.min(8, rel.reduce((t, q) => t + H(this.st(q).p), 0)));
+        v *= Math.pow(.72, asked.filter(a => KV.nodes[a.id].pack.id === n.pack.id).length);
+        if (this.s.path === n.pack.id) v *= 1.5;
+        if (v > top) { top = v; best = id; }
+      }
+      return best;
+    }
+    // Each answer also re-estimates the child's level in every subject (a small Bayesian grid, as in item
+    // response theory; answers from other subjects count for less). Age is only the first guess.
+    placeAnswer(id, res) {
+      // The scale reaches as far as the islands that can be played: today about age 12, more as harder ones are built.
+      const top = Math.max(12, ...this.playable().map(q => KV.nodes[q].age + 2));
+      this.write(id, res, 'p'); const A = this.asked ||= []; A.push({ id, ok: res.ok, g: res.guess }); this.s.lv = {};
+      for (const p of new Set(this.playable().map(q => KV.nodes[q].pack.id))) {
+        let sum = 0, tot = 0;
+        for (let L = 1.5; L <= top; L += .25) {
+          let v = -((L - Math.min(top - 3, this.age)) ** 2) / (2 * 1.5 ** 2);
+          for (const a of A) { const n = KV.nodes[a.id], k = sig((L - n.age - .2) * 2.2), r = k * (1 - SLIP) + (1 - k) * a.g; v += Math.log(a.ok ? r : 1 - r) * (n.pack.id === p ? 1 : .4); }
+          const w = Math.exp(v); sum += w * L; tot += w;
+        }
+        this.s.lv[p] = sum / tot;
+      }
+      for (const q of this.playable()) if (!this.st(q).k) this.st(q).p = this.prior(q);
+      for (const a of A) this.believe(a.id, a.ok, a.g, false);
+    }
+    // Hand out silver keys: "we think you can already do this". They open doors and are checked in play.
+    placeDone() {
+      const got = [];
+      for (const id of this.playable()) { const s = this.st(id);
+        if (!s.k && s.p >= .74 && KV.nodes[id].needs.every(q => this.hasKey(q))) { s.k = 1; got.push(id); this.write(id, { ok: 1 }, 's'); } }
+      this.s.placed = true; this.asked = null; return got;
+    }
+
+    // ---- choosing the next puzzle -----------------------------------------------------------
+    // Ways of answering this learner has earned so far.
+    tools() { return KV.TOOLS.filter(t => { const n = KV.toolFrom(t.id); return n && this.hasKey(n); }).map(t => t.id); }
+    canUse(id, step) { const t = KV.toolOf(step), n = t && KV.toolFrom(t); return !t || n === id || !!n && this.hasKey(n); }
+    nextStep(id) {
+      const steps = KV.nodes[id].steps, s = this.st(id); let i = Math.min(s.r, steps.length - 1);
+      if (s.missRep) { // just missed: show the same idea through another medium, no harder than now
+        const alt = steps.map((_, j) => j).filter(j => j <= i && steps[j].rep !== s.missRep);
+        if (alt.length) i = alt[alt.length - 1]; else i = Math.max(0, i - 1);
+      }
+      // A key is earned by doing, not by recognising: if only that is missing, ask for it.
+      if (!s.m && s.p > .85 && !s.missRep && !KV.makes(steps[i])) { const j = steps.map((q, j) => j).filter(j => KV.makes(steps[j])).sort((a, b) => Math.abs(a - i) - Math.abs(b - i))[0]; if (j !== undefined) i = j; }
+      // Never ask for a way of answering that has not been earned.
+      if (!this.canUse(id, steps[i])) { const j = steps.map((_, j) => j).filter(j => this.canUse(id, steps[j])).sort((a, b) => Math.abs(a - i) - Math.abs(b - i))[0]; if (j !== undefined) i = j; }
+      return { step: steps[i], i, d: s.d };
+    }
+    // A quest is a handful of puzzles, with an older idea mixed in when one is due (interleaving).
+    questPlan(id) {
+      const len = this.s.len || (this.age < 5 ? 4 : this.age < 8 ? 5 : 7), plan = Array(len).fill(id);
+      const old = this.due().filter(q => q !== id);
+      if (old.length && len > 3) plan[Math.floor(len / 2)] = old[0];
+      return plan;
+    }
+
+    // ---- learning from an answer --------------------------------------------------------------
+    // res: {ok: right on the first try, guess, rep, b: Bloom level, i: step index, why: prerequisite a wrong option pointed at}
+    answer(id, res) {
+      const s = this.st(id), n = KV.nodes[id], ev = { id, ok: res.ok };
+      this.believe(id, res.ok, res.guess, true); this.write(id, res, 'q');
+      s.n++; s.last = this.now(); s.rec = [...s.rec, res.ok ? 1 : 0].slice(-5);
+      if (res.ok) {
+        s.ok++; s.b |= 1 << (res.b - 1); if (KV.makes(n.steps[res.i])) s.m = 1; s.d = Math.min(1, s.d + .13); s.missRep = null;
+        s.run++; if (s.run >= (s.d > .5 ? 1 : 2) && s.r < n.steps.length - 1 && res.i >= s.r) { s.r++; s.run = 0; s.d = Math.max(.1, s.d - .15); }
+      } else {
+        s.run = 0; s.d = Math.max(0, s.d - .45); s.missRep = res.rep;
+        if (res.why && n.above.has(res.why)) s.why[res.why] = (s.why[res.why] || 0) + 1;
+        if (s.rec.slice(-2).join('') === '00') s.r = Math.max(0, s.r - 1);
+      }
+      if (s.k === 2 && s.due && s.due < this.now()) { // a spaced review
+        s.iv = res.ok ? Math.min(IV.length - 1, s.iv + 1) : Math.max(0, s.iv - 2);
+        s.due = this.now() + IV[s.iv] * DAY; ev.review = true;
+      }
+      const need = n.steps.slice(0, 3).reduce((m, q) => m | 1 << (q.b - 1), 0);
+      const solid = s.p >= MASTER && s.rec.slice(-3).join('').endsWith('11');
+      if (s.k < 2 && solid && s.n >= 4 && (s.b & need) === need && (s.m || !n.steps.some(KV.makes))) { s.k = 2; s.iv = 0; s.due = this.now() + IV[0] * DAY; ev.key = true; this.write(id, { ok: 1 }, 'k'); }
+      const det = this.s.detour;
+      if (det?.to === id && solid && --det.left <= 0) { ev.back = det.from; this.s.detour = null; Object.assign(this.st(det.from), { rec: [], d: .1, r: 0, missRep: null }); }
+      else if (!det && s.k < 2 && s.rec.length >= 4 && s.rec.filter(x => !x).length >= 3) ev.detour = this.startDetour(id);
+      return ev;
+    }
+
+    // Struggling? Look underneath for the idea most likely to be missing.
+    startDetour(id) {
+      const n = KV.nodes[id], s = this.st(id); let best = null, top = -1;
+      for (const [q, dist] of n.above) { const t = this.st(q), v = (1 - t.p) * (t.k === 1 ? 1.6 : 1) + .15 * Math.min(3, s.why[q] || 0) + .12 / dist; if (v > top) { top = v; best = q; } }
+      s.rec = []; s.why = {};
+      if (!best) { s.d = 0; s.r = 0; return null; }
+      const t = this.st(best); t.p = Math.min(t.p, .6); t.rec = []; t.d = .1;
+      this.s.detour = { from: id, to: best, left: 2 };
+      return best;
+    }
+
+    // ---- where should the lights lead? ---------------------------------------------------------
+    recommend() {
+      const out = [], add = (id, why) => { if (id && !out.some(o => o.id === id)) out.push({ id, why }); };
+      if (this.s.detour) add(this.s.detour.to, 'detour');
+      const due = this.due(); if (due.length > 2) add(due[0], 'due');
+      const last = this.s.log.length ? KV.nodes[this.s.log[this.s.log.length - 1][1]]?.pack.id : null;
+      this.fringe().map(id => { const n = KV.nodes[id], s = this.st(id);
+        return { id, v: (s.n ? .8 : 0) + s.p - .08 * Math.max(0, n.age - this.age) - (n.pack.id === last && !s.n ? .35 : 0) + .02 * n.below.size + this.onPath(n) }; })
+        .sort((a, b) => b.v - a.v).forEach(o => add(o.id, 'new'));
+      due.forEach(id => add(id, 'due'));
+      this.playable().filter(id => this.st(id).k === 1).forEach(id => add(id, 'check'));
+      this.playable().filter(id => this.st(id).k === 2 && this.st(id).r < KV.nodes[id].steps.length - 1).forEach(id => add(id, 'deeper'));
+      return out;
+    }
+
+    // A chosen path steers the lights: its own islands first, then whatever those islands need from elsewhere.
+    onPath(n) { const p = this.s.path; return !p ? 0 : n.pack.id === p ? 2 : [...n.below.keys()].some(q => KV.nodes[q].pack.id === p && !KV.nodes[q].outline && !this.hasKey(q)) ? 1 : 0; }
+
+    // Start over: one archipelago, or everything. The old state is kept so an adult can undo it.
+    restart(pack) {
+      const s = this.s, gone = pack ? s.log.filter(r => KV.nodes[r[1]]?.pack.id === pack) : s.log, before = JSON.stringify({ n: s.n, lv: s.lv, gone, shells: s.shells, placed: s.placed, detour: s.detour });
+      if (pack) { for (const id in s.n) if (KV.nodes[id]?.pack.id === pack) { delete s.n[id]; this.st(id).p = .15; }
+        s.log = s.log.filter(r => KV.nodes[r[1]]?.pack.id !== pack); }
+      else Object.assign(s, { n: {}, lv: null, log: [], shells: {}, placed: false });
+      s.detour = null; s.before = before;
+    }
+    undoRestart() { if (this.s.before) { const { gone, ...old } = JSON.parse(this.s.before); Object.assign(this.s, old); this.s.log = [...gone, ...this.s.log].sort((a, b) => a[0] - b[0]); this.s.before = null; } }
+
+    // log row: [time, node, bloom, ok, medium, source: p placement, q quest, k gold key, s silver key]
+    // Long histories lose their oldest answers, never the moments a key was won.
+    write(id, res, src) { const L = this.s.log; L.push([this.now(), id, res.b || 0, res.ok ? 1 : 0, res.rep || '', src]); if (L.length > 6000) { let cut = 1000; this.s.log = L.filter(r => r[5] === 'k' || r[5] === 's' || cut-- <= 0); } }
+  };
+})();

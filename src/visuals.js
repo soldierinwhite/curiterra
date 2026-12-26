@@ -1,0 +1,37 @@
+// Turns a puzzle's plain descriptions ({t:'dots', n:4}) into pictures.
+'use strict';
+(() => {
+  const e = KV.esc, C = { red: '#e0483b', blue: '#3b7fe0', yellow: '#f5b921', green: '#3fa35c', white: '#dfe7ea' };
+  const emo = (s, z = 1) => `<span class="pic" style="--z:${z}">${e(s)}</span>`, one = it => it === 'dot' ? '<i class="dot"></i>' : emo(KV.W[it]?.pic || it);
+  const DICE = [[], [5], [1, 9], [1, 5, 9], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];
+  const poly = { triangle: '50,8 94,88 6,88', star: '50,4 62,37 97,38 69,59 79,93 50,73 21,93 31,59 3,38 38,37' };
+  const S = {
+    text: v => `<b class="txt${v.s.length > 2 ? ' long' : ''}${v.alt ? ' alt' : ''}">${e(v.s)}</b>`, word: v => `<b class="word${v.s.length > 12 ? ' line' : ''}">${e(v.s)}</b>`,
+    pic: v => emo(KV.W[v.id].pic, v.z || 1), emoji: v => emo(v.s), gap: () => '<span class="gap">?</span>',
+    ear: () => '<button class="ear" data-say type="button" aria-label="' + e(KV.t('Listen again')) + '"><svg viewBox="0 0 64 64"><path d="M10 24h12l16-13v42L22 40H10z"/><path d="M45 23q6 9 0 18M51 16q12 16 0 32" fill="none" stroke-width="5" stroke-linecap="round"/></svg></button>',
+    yes: () => '<svg class="mark" viewBox="0 0 64 64"><path d="M12 34l14 14 27-31" stroke="#2f9150"/></svg>', no: () => '<svg class="mark" viewBox="0 0 64 64"><path d="M16 16l32 32M48 16L16 48" stroke="#d9452f"/></svg>',
+    blob: v => `<svg viewBox="0 0 100 100" class="shape"><path d="M50 6c26-2 46 18 43 44s-22 45-46 43S4 72 8 46 28 8 50 6z" fill="${C[v.c]}"/></svg>`,
+    shape: v => `<svg viewBox="0 0 100 100" class="shape${v.big ? ' big' : ''}" style="transform:rotate(${v.r || 0}deg)"><g fill="${C[v.c]}" stroke="#0002" stroke-width="3" stroke-linejoin="round">${{ circle: '<circle cx="50" cy="50" r="42"/>', square: '<path d="M12 12h76v76H12z"/>', rect: '<path d="M4 26h92v48H4z"/>', heart: '<path d="M50 90C-14 46 16 2 50 28 84 2 114 46 50 90z"/>' }[v.k] || `<polygon points="${poly[v.k]}"/>`}</g></svg>`,
+    claps: v => `<span class="claps">${'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/></svg>'.repeat(v.n)}</span>`,
+    eq: v => `<span class="eq">${v.p.map(x => x === '?' ? '<span class="gap">?</span>' : `<b>${e(x)}</b>`).join('')}</span>`,
+    row: v => `<span class="row">${v.items.map(x => `<span class="cell">${KV.vis(x)}</span>`).join('')}</span>`,
+    groups: v => `<span class="groups">${v.g.map((n, i) => (i && v.op ? `<b class="op">${v.op}</b>` : '') + `<span class="grp${v.bag ? ' bag' : ''}">${`<span class="it">${one(v.item)}</span>`.repeat(n)}</span>`).join('')}</span>`,
+    hide: v => `<span class="groups"><span class="grp">${`<span class="it">${one(v.item)}</span>`.repeat(v.a)}</span><b class="op">+</b><svg class="cloak" viewBox="0 0 120 90"><path d="M14 80Q6 20 60 12q54 8 46 68-14-12-23 0-12-13-23 0-12-13-23 0-10-12-23 0z" fill="#5a55d6"/><circle cx="46" cy="44" r="7" fill="#fff"/><circle cx="74" cy="44" r="7" fill="#fff"/></svg></span>`,
+    scene: v => { const a = emo(KV.W[v.a].pic), at = { on: [50, 8, 1], under: [50, 68, .8], beside: [12, 46, 1], in: [50, 30, .9] }[v.r];
+      const b = v.b === 'stol' ? '<path d="M34 30h40v9H34zM36 39h7v36h-7zM65 39h7v36h-7zM68 2h7v30h-7z" fill="#b5703c"/>' : '<path d="M28 38h50v38H28z" fill="#d9a066"/>', front = v.b === 'stol' ? '' : '<path d="M28 52h50v24H28zM28 52l-9 8M78 52l9 8" fill="#c98d50" stroke="#a87038" stroke-width="3"/>';
+      return `<span class="scene"><svg viewBox="0 0 100 84">${b}</svg><span class="who" style="left:${at[0]}%;top:${at[1]}%;--k:${at[2]}">${a}</span>${front ? `<svg viewBox="0 0 100 84">${front}</svg>` : ''}</span>`; },
+    dots: v => { const it = one(v.item); if (v.arr === 'dice' && v.n <= 6) return `<span class="dice">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<span>${DICE[v.n].includes(i) ? it : ''}</span>`).join('')}</span>`;
+      if (v.arr === 'ten' || v.arr === 'dice') { const f = Math.max(1, Math.ceil(v.n / 10)); let h = ''; for (let k = 0; k < f; k++) h += `<span class="ten">${[...Array(10)].map((_, i) => { const q = k * 10 + i; return `<span class="${v.split && q >= v.split ? 'alt' : ''}${v.cross && q >= v.n - v.cross ? ' x' : ''}">${q < v.n ? it : ''}</span>`; }).join('')}</span>`; return `<span class="tens">${h}</span>`; }
+      const R = KV.rng(v.n * 7 + (v.item || '').length * 31), cell = i => `<span class="it${v.cross && i >= v.n - v.cross ? ' x' : ''}" style="${v.arr === 'scatter' ? `--dx:${R.int(-14, 14)}%;--dy:${R.int(-16, 16)}%;--r:${R.int(-14, 14)}deg` : ''}">${it}</span>`;
+      return `<span class="dots n${v.n > 6 ? 'many' : v.n > 3 ? 'mid' : 'few'}">${[...Array(v.n)].map((_, i) => cell(i)).join('')}${v.plus ? `<span class="it come">${it}</span>` : ''}</span>`; },
+  };
+  KV.vis = v => v ? (S[v.t] || S.text)(v) : '';
+  // Little heads for profiles and the map; also the four key shapes.
+  const EAR = { fox: '<path d="M14 40L18 6l24 18zM86 40L82 6 58 24z" fill="#e8772e"/><path d="M20 28l2-14 11 10zM80 28l-2-14-11 10z" fill="#4a2f2a"/>', hare: '<ellipse cx="36" cy="20" rx="9" ry="24" fill="#b9aa9c"/><ellipse cx="64" cy="20" rx="9" ry="24" fill="#b9aa9c"/><ellipse cx="36" cy="20" rx="4" ry="17" fill="#f0b7a8"/><ellipse cx="64" cy="20" rx="4" ry="17" fill="#f0b7a8"/>', bear: '<circle cx="24" cy="28" r="14" fill="#8a5a3c"/><circle cx="76" cy="28" r="14" fill="#8a5a3c"/><circle cx="24" cy="28" r="7" fill="#e7c9a4"/><circle cx="76" cy="28" r="7" fill="#e7c9a4"/>', moose: '<path d="M36 34C10 34 2 20 4 6q9 4 10 12 2-11 8-13 1 10 2 15 3-7 8-9 2 14 8 21zM64 34C90 34 98 20 96 6q-9 4-10 12-2-11-8-13-1 10-2 15-3-7-8-9-2 14-8 21z" fill="#e6cfa4"/>' };
+  const FUR = { fox: ['#e8772e', '#fff3e2'], hare: ['#b9aa9c', '#fbf6ee'], bear: ['#8a5a3c', '#e7c9a4'], moose: ['#7c5641', '#d9bfa0'] };
+  KV.ANIMALS = Object.keys(FUR); KV.SCARVES = ['#d9452f', '#2f7fd0', '#f0b01f', '#7b4fc9', '#2f9150', '#e0608f'];
+  KV.face = (a, scarf = 0) => `<svg class="face" viewBox="0 0 100 104">${EAR[a]}<path d="M22 88q28 18 56 0l2 12q-30 10-60 0z" fill="${KV.SCARVES[scarf % 6]}"/><ellipse cx="50" cy="56" rx="38" ry="36" fill="${FUR[a][0]}"/><ellipse cx="50" cy="${a === 'moose' ? 72 : 70}" rx="${a === 'moose' ? 25 : 20}" ry="17" fill="${FUR[a][1]}"/><circle cx="35" cy="51" r="6.5" fill="#2a2330"/><circle cx="65" cy="51" r="6.5" fill="#2a2330"/><circle cx="37" cy="49" r="2" fill="#fff"/><circle cx="67" cy="49" r="2" fill="#fff"/><ellipse cx="50" cy="63" rx="6" ry="4.5" fill="#3a2826"/><path d="M42 72q8 7 16 0" fill="none" stroke="#3a2826" stroke-width="3" stroke-linecap="round"/></svg>`;
+  KV.keySvg = (c, k = 2) => `<svg class="key" viewBox="0 0 40 72"><g fill="${k === 2 ? '#f5b921' : k === 1 ? '#c9d6dc' : 'none'}" stroke="${k ? '#0003' : '#fff8'}" stroke-width="2.5" ${k ? '' : 'stroke-dasharray="5 4"'}><path fill-rule="evenodd" d="M20 3a16 16 0 0 1 5 31v32h-9v-5H9v-7h7v-5h-5v-7h5v-8A16 16 0 0 1 20 3zm0 9a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></g>${k ? `<circle cx="20" cy="19" r="5" fill="${c}"/>` : ''}</svg>`;
+  const I = { map: 'M4 12l14-6 14 6 14-6v32l-14 6-14-6-14 6zM18 6v32M32 12v32', back: 'M30 8L14 25l16 17', play: 'M14 8l28 17-28 17z', check: 'M9 27l11 11 21-26', sound: 'M6 19h9l12-10v32L15 31H6zM34 17q6 8 0 16', mute: 'M6 19h9l12-10v32L15 31H6zM34 19l10 12M44 19L34 31', adult: 'M25 8a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM9 43q2-14 16-14t16 14', close: 'M12 12l26 26M38 12L12 38', undo: 'M17 12L8 21l9 9M8 21h20q12 0 12 11T28 42h-8', home: 'M7 25L25 9l18 16M13 21v20h24V21', right: 'M8 25h32M28 12l13 13-13 13' };
+  KV.icon = n => `<svg class="ico" viewBox="0 0 50 50"><path d="${I[n]}"/></svg>`;
+})();

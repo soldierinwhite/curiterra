@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson storyboards</title><link rel="stylesheet" href="src/style.css">
+<!-- Every lesson as still pictures with the words spoken, for writing, translating and checking.
+     lessons.html#num.add5 shows one lesson, #num one archipelago, #num.add5,sv one lesson in Swedish,
+     #num.add5,sv,3 the fourth way it can be cast, ...,all every way. -->
+<style>html,body{height:auto;overflow:auto;background:#e9f1f2;color:#1c2f36;user-select:text}body{padding:12px}h2{font-size:22px;margin:14px 0 6px}.f{display:flex;flex-wrap:wrap;gap:10px}figure{--u:1.88px;margin:0;width:188px;font:600 12.5px/1.2 var(--font)}figure .stage3{border-radius:8px;box-shadow:0 0 0 1px #0003}figure *{animation:none!important;transition:none!important}figcaption{padding:5px 2px}select{font:inherit;padding:6px}</style>
+<label>Language <select id="l"></select></label><main id="m"></main>
+<script src="src/core.js"></script>
+<script src="src/words.js"></script>
+<script src="src/locales/sv.js"></script>
+<script src="src/locales/en.js"></script>
+<script src="src/locales/af.js"></script>
+<script src="src/generators.js"></script>
+<script src="src/glyphs.js"></script>
+<script src="src/packs/num.js"></script>
+<script src="src/packs/sprak.js"></script>
+<script src="src/packs/logik.js"></script>
+<script src="src/packs/natur.js"></script>
+<script src="src/packs/engelska.js"></script>
+<script src="src/packs/atlas.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/visuals.js"></script>
+<script src="src/film.js"></script>
+<script src="src/lessons/num.js"></script>
+<script src="src/lessons/num2.js"></script>
+<script src="src/lessons/sprak.js"></script>
+<script src="src/lessons/logik.js"></script>
+<script src="src/lessons/natur.js"></script>
+<script src="src/lessons/engelska.js"></script>
+<script src="src/gl.js"></script>
+<script src="src/models.js"></script>
+<script src="src/world.js"></script>
+<script>
+'use strict';
+const show = () => { const [id = '', l = document.getElementById('l').value || 'sv', v = 0] = decodeURIComponent(location.hash.slice(1)).split(','); document.getElementById('l').value = l; KV.load(l); const m = document.getElementById('m'); m.innerHTML = '';
+  for (const n of KV.order.filter(x => KV.Film.of[x] && (!id || x === id || x.split('.')[0] === id || KV.nodes[x].pack.id === id))) { for (const V of v === 'all' ? [...Array(KV.Film.versions(n)).keys()] : [+v || 0]) { const h = document.createElement('h2'), f = document.createElement('div'); f.className = 'f'; h.textContent = `${KV.t(KV.nodes[n].name)} (${n}, version ${V + 1} of ${KV.Film.versions(n)})`; m.append(h, f); let bg;
+    for (const x of KV.Film.frames(n, V)) { const g = document.createElement('figure'); g.innerHTML = '<div class="stage3"><div class="hill a"></div><div class="hill b"></div><i class="cloud"></i><i class="cloud two"></i><div class="lysa">' + (KV.Film.LYSA || '') + '</div></div><figcaption></figcaption>'; f.append(g); const s = g.querySelector('.stage3'); if (bg) s.dataset.bg = bg; KV.Film.paint(s, x); bg = s.dataset.bg; g.querySelector('figcaption').textContent = KV.Film.words(x.beat).cap || KV.Film.words(x.beat).say; } } } };
+for (const [c, v] of Object.entries(KV.L)) document.getElementById('l').add(new Option(v.name, c)); document.getElementById('l').value = 'sv'; document.getElementById('l').onchange = e => { location.hash = location.hash.slice(1).split(',')[0] + ',' + e.target.value; }; onhashchange = show; show();
+</script></html>

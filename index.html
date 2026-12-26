@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Nyckelvärlden</title>
+<meta name="description" content="Learning as an open world: win keys, open gates, watch the islands grow. Free, in Swedish, Afrikaans and English, also for children who cannot read yet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e5f6e'/%3E%3Cg fill='none' stroke='%23ffc531' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='24' cy='24' r='10'/%3E%3Cpath d='M32 32 51 51M43 43l6-6'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="claude:search" content="Nyckelvärlden (Keyworld) is an open-world learning game for children, set in a 3D Swedish archipelago. Every idea is an island behind a gate, and keys earned by solving hands-on puzzles open the way to harder ideas. It covers counting to division, Swedish reading, patterns, nature and first English, speaks aloud, adapts to each player, and has a grown-ups' view with a knowledge map. Similar to an adaptive skill tree or edtech adventure game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+<meta name="theme-color" content="#0e5f6e">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas><div id="labels"></div>
+<div id="hud" hidden>
+  <button type="button" id="home"><svg class="ico" viewBox="0 0 50 50"><path d="M30 8L14 25l16 17"/></svg></button>
+  <button type="button" id="mute"></button>
+  <button type="button" id="adultBtn"><svg class="ico" viewBox="0 0 50 50"><path d="M25 8a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM9 43q2-14 16-14t16 14"/></svg></button><span id="adultHint"></span>
+  <button type="button" id="map"><svg class="ico" viewBox="0 0 50 50"><path d="M4 12l14-6 14 6 14-6v32l-14 6-14-6-14 6zM18 6v32M32 12v32"/></svg><span class="meface"></span></button>
+  <div id="shells"></div><div id="place" hidden></div><div id="bubble" role="status" hidden></div>
+</div>
+<div id="gate" hidden></div>
+<section id="quest" hidden>
+  <div class="qtop"><button type="button" class="round" id="qBack"><svg class="ico" viewBox="0 0 50 50"><path d="M30 8L14 25l16 17"/></svg></button><div id="qSteps"></div><div id="qKey"></div><button type="button" class="round" id="qMic" hidden><svg class="ico" viewBox="0 0 50 50"><path d="M25 6a7 7 0 0 1 7 7v11a7 7 0 0 1-14 0V13a7 7 0 0 1 7-7zM11 23q0 15 14 15t14-15M25 38v7"/></svg></button><button type="button" class="round" id="qFilm" hidden><svg class="ico" viewBox="0 0 50 50"><path d="M5 12h40v26H5zM5 19h40M13 12l5 7M24 12l5 7M35 12l5 7M21 24l9 5-9 5z"/></svg></button><button type="button" class="round" id="qSay"><svg class="ico" viewBox="0 0 50 50"><path d="M6 19h9l12-10v32L15 31H6zM34 17q6 8 0 16"/></svg></button></div>
+  <p id="qAsk"></p>
+  <div class="stage"><div id="qShow"></div><div id="qHelp" hidden></div><div id="qDo"></div></div>
+  <svg id="hand" viewBox="0 0 80 90" hidden><path d="M26 8q8-6 14 2l8 26 6-6q8-4 10 4l3 4q8-2 9 6 4 20-8 34-10 10-26 7-16-4-24-20L6 44q-2-8 6-9 6 0 10 7l4 5-6-31q-1-6 6-8z" fill="#fff" stroke="#24323a" stroke-width="3.500" stroke-linejoin="round"/></svg>
+</section>
+<div id="screen" class="overlay" hidden></div>
+<div id="mapview" hidden></div>
+<div id="film" hidden></div>
+<div id="reward" hidden></div>
+<div id="adult" hidden></div>
+<script src="src/core.js"></script>
+<script src="src/words.js"></script>
+<script src="src/locales/sv.js"></script>
+<script src="src/locales/en.js"></script>
+<script src="src/locales/af.js"></script>
+<script src="src/generators.js"></script>
+<script src="src/glyphs.js"></script>
+<script src="src/packs/num.js"></script>
+<script src="src/packs/sprak.js"></script>
+<script src="src/packs/logik.js"></script>
+<script src="src/packs/natur.js"></script>
+<script src="src/packs/engelska.js"></script>
+<script src="src/packs/atlas.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/sound.js"></script>
+<script src="src/voices.js"></script>
+<script src="src/visuals.js"></script>
+<script src="src/film.js"></script>
+<script src="src/lessons/num.js"></script>
+<script src="src/lessons/num2.js"></script>
+<script src="src/lessons/sprak.js"></script>
+<script src="src/lessons/logik.js"></script>
+<script src="src/lessons/natur.js"></script>
+<script src="src/lessons/engelska.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/gl.js"></script>
+<script src="src/models.js"></script>
+<script src="src/places.js"></script><script src="src/world.js"></script>
+<script src="src/play.js"></script>
+<script src="src/map.js"></script>
+<script src="src/adult.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
