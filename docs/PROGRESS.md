@@ -24,7 +24,8 @@ from here. Last change: 26 December 2026. When something is finished and describ
       On simulated children: a dusty key on 1 day in 100 for those who keep what they learn, on 4 days in 10 for those who forget much.
 - [x] **Verifiers**, not only tests: `verify.html`. Solvers that see only what a child sees and hears answer every kind of puzzle, and laws go through every
       case of the learning engine. They found double answers, sums wider than their cards, wrong Swedish, and islands that could never give gold.
-- [ ] **Depth that suits each learner**: see "Decided by the owner".
+- [ ] **Depth that suits each learner**: studied and planned in [DEPTH.md](DEPTH.md), not built. Quick learners have enough; 53 of 55 islands have too few kinds of
+      exercise for those who need longer. Order of work: the mechanism (`more`, stop for the day, second film), then the five worked-out islands, then the rest of the list.
 - [x] Independent review of all this: 67 confirmed findings, all mended except what waits for sync (clocks of two devices, noted in ACCOUNTS.md) and the
       journey button on the map, which belongs to the first new world. New tests hold most of them in place.
 
@@ -65,7 +66,7 @@ from here. Last change: 26 December 2026. When something is finished and describ
 - **Cheap wins for now.** There is no capital: free tiers and simple solutions first, as long as they are safe.
 - **Large content is loaded in parts**, so that regions can be fetched when needed, also in a later app for Mac, Windows or phones
   ("Loading in parts" in [ARCHITECTURE.md](ARCHITECTURE.md)). Not built.
-- **Depth.** Quick learners are not held up, slow ones get smaller steps and another explanation instead of more of the same, and good free school
+- **Depth** ([DEPTH.md](DEPTH.md)). Quick learners are not held up, slow ones get smaller steps and another explanation instead of more of the same, and good free school
   textbooks are the yardstick for how much and what kind of practice a topic needs.
 
 ## Build first
