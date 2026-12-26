@@ -47,6 +47,8 @@ from here. Last change: 26 December 2026. When something is finished and describ
   later on, and suggests it before it becomes a wall. If the learner is stuck on it, she suggests another way round or something else for a while. She says
   why in one spoken sentence, and shows it in the world. Always a suggestion: the learner can ignore it, and what they love counts too (`recommend()` in
   `engine.js` is where it belongs). Try it on the simulated children first: fewer dead ends, without everybody walking the same way.
+- **Privacy from the start:** whatever is stored outside the device is locked first, with a key only the family has ([ACCOUNTS.md](ACCOUNTS.md)). Open: family code
+  without e-mail (proposed) or e-mail login as well.
 - Physical skills belong in the tree. How to judge them fairly without filming children is still to be worked out.
 - New regions are made from one shared kit, so that they never feel like another product, and each has something of its own to discover.
 

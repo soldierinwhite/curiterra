@@ -35,7 +35,8 @@ Run all eleven test parts before you hand anything over. Why things are built as
    in `generators.js`, or `typed: true`.
 5. **Mistakes cost nothing.** No timers, lives, lost keys or streaks. Rewards follow learning.
 6. **Children's data stays on the device.** No analytics, accounts or outside requests. Anything that could send something
-   asks `KV.may(kind)` first. It is off until a grown-up allows it on that device: online voices, spoken answers.
+   asks `KV.may(kind)` first. It is off until a grown-up allows it on that device: online voices, spoken answers. If saves are ever stored elsewhere, they
+   are locked on the device first with a key that no server gets (`docs/ACCOUNTS.md`).
 7. **Island ids are permanent.** Children's keys are stored under them. Never rename one or use it for another idea. If you
    must rename, split or join islands, list the old ids: `was: ['num.times']`. The keys then move along.
 8. **Secular and scientific.** Facts rest on evidence and can name their source; what is uncertain or disputed is said to be so. Religions and

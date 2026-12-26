@@ -1,3 +1,4 @@
+-- SUPERSEDED: saves are to be locked on the device before they are sent, so `save jsonb` below must become a locked parcel before this is used at all.
 -- The server for optional family accounts: two tables, their rules, and a way to delete the account. NOT IN USE YET, and never run: try it with two separate
 -- accounts before any family relies on it. Why these choices, and what the owner does by hand: docs/ACCOUNTS.md.
 -- A signed-in grown-up reaches their own family's rows and nothing else. Whoever is not signed in reaches nothing.
