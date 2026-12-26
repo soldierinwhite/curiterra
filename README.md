@@ -1,10 +1,10 @@
-# Terra Curiosa
+# Curiterra
 
 Learning as an open world. Every idea is an island behind a gate, and the gate opens with the keys of the ideas it
 rests on: numbers open addition, addition opens multiplication. Win a key and something new grows on the island.
 
 **Play:** https://soldierinwhite.github.io/keyworld/ in a browser with WebGL2, best on a computer. Or open `index.html` from a copy of this
-repository, or share the single file `dist/terra-curiosa.html`. Nothing to install.
+repository, or share the single file `dist/curiterra.html`. Nothing to install.
 
 - 55 playable ideas in Swedish: numbers, reading, patterns and first programming, nature, first English. 43 in Afrikaans
   and 39 in English, where reading is still to come: it cannot be translated and needs its own path in each language.

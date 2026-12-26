@@ -62,7 +62,7 @@ from here. Last change: 26 December 2026. When something is finished and describ
 - New regions are made from one shared kit, so that they never feel like another product, and each has something of its own to discover.
 
 - **Dust, not loss.** Keys may go dusty from repeated mistakes, never from time, and too many dusty keys hold a new door shut.
-- **A spoken introduction** with glimpses of far places, and a better name than Keyworld (working name in the code: Terra Curiosa, which is somebody's trade mark, so not to be published): storyboard, order of work and names in [INTRO.md](INTRO.md). Not built.
+- **A spoken introduction** with glimpses of far places, and a name better than Keyworld: **Curiterra**, chosen 26 December 2026. Storyboard, order of work and how the name was found in [INTRO.md](INTRO.md). Not built.
 - **Cheap wins for now.** There is no capital: free tiers and simple solutions first, as long as they are safe.
 - **Large content is loaded in parts**, so that regions can be fetched when needed, also in a later app for Mac, Windows or phones
   ("Loading in parts" in [ARCHITECTURE.md](ARCHITECTURE.md)). Not built.

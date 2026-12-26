@@ -1,4 +1,4 @@
-# Building Terra Curiosa
+# Building Curiterra
 
 For people and AI agents who add to the game. Everything is plain JavaScript under one global, `KV`, with no
 dependencies and no build step while developing.
@@ -12,7 +12,7 @@ dependencies and no build step while developing.
 | Verifiers | open `verify.html` (`#answers,sv`, `#laws`, `#laws,dust` for one part) |
 | Look at every puzzle as a sheet of pictures | `verify/sheet.html#sv,0` |
 | Missing translations | `python build.py --check` |
-| One-file game | `python build.py` writes `dist/terra-curiosa.html` |
+| One-file game | `python build.py` writes `dist/curiterra.html` |
 | Look at one puzzle | in the browser console: `KV.Play.preview('num.add5', 0)` |
 | See all lessons as pictures | open `lessons.html` (`#num.add5` for one, `#num,af` for a group in Afrikaans) |
 | Photograph the world, or time it | `python tools/shot.py out/x --views home,island,near` (`--time --chip low` for a weak graphics chip) |

@@ -56,7 +56,7 @@ Everything shown is real: such ice, paintings, reefs and glowing mushrooms exist
 
 ## In this order
 
-1. The owner chooses a name and changes the lines until they feel right.
+1. The name is chosen: Curiterra. The owner changes the lines until they feel right.
 2. The gate, the keyhole and **one** place, the waterfall. Look at it on a computer. If it does not make one lean forward, change the idea before making four more.
 3. The voice, first in Swedish. Watch it with the children: do they want to go on, and which place do they ask about?
 4. The other four places and the theme. The place they asked about becomes the first new region.
@@ -76,7 +76,7 @@ The first check had been a quick web search and missed what a trade mark registe
 | Curimira | A German app for learning at school. No trade mark found. |
 | Viamira | A German IT firm, a travel agency, and a Greek medicine trade mark. |
 
-**Proposed now: Curiterra**, curious land in one word. Nothing found on 26 December 2026: no trade mark with it in TMview (which covers many countries, not all), nobody using
+**Chosen by the owner on 26 December 2026: Curiterra**, curious land in one word, the same in every language, said cu-ri-TER-ra. Nothing found on 26 December 2026: no trade mark with it in TMview (which covers many countries, not all), nobody using
 it on the web, and no entry for curiterra .com .org .se .app .world. Nearest neighbours: Curra Terra (wellness) and Cura Terrae (environmental services). Also without
 finds: Mirantica, Curiluna. None of this is legal advice. The order from now on: register first, then web, then people's taste.
 
@@ -91,7 +91,7 @@ and trade marks properly.
 | The Thousand Gates | Tusen grindar | Duisend Hekke | Promises how much there is, says the same in every language, and is line 9 of the film | Longer. Known from the thousand gates of a shrine in Kyoto |
 | Lanternwild | Lyktlandet | Lanternland | Warm, a word of its own, Lysa's light | The languages do not say quite the same |
 | Beyond the Gate | Bortom grinden | Anderkant die Hek | Pure curiosity | Used in many titles, hard to search for |
-| Keyworld (today) | Nyckelvärlden | Sleutelwêreld | Clear, and already on the web address | Uninspiring, says the owner |
+| Keyworld (the first name) | Nyckelvärlden | Sleutelwêreld | Clear, and already on the web address | Uninspiring, says the owner |
 
 "Everkey" was dropped: too close to Everykey, a product for passwords. The name stands in one place in the code (`KV.NAME` in `core.js`), and in the page title, the README and the one-file game's name, so
 changing it is a small job. The web address and saved games are not touched by it.
