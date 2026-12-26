@@ -10,7 +10,7 @@ After the first release these are settled. Tests guard each of them (`tests.html
 
 | Promise | How it is kept |
 |---|---|
-| A key is never lost | Progress is stored by island id. An id is permanent. A renamed, split or joined island lists its old ids in `was`, and the keys move along |
+| A key is never lost | Progress is stored under the key, which has the id of its own island. An id is permanent. A renamed, split or joined island lists its old ids in `was`, and the keys move along |
 | Every old save opens | All saves and backups pass through `KV.Engine.open`, which checks them, upgrades them step by step (`V`, `UP`) and never crashes |
 | Children find their way | Released islands keep their place (`src/places.js`). A new island takes the first free spot and moves nobody |
 | What grew stays | The wonder on an island follows from the island's own id, not from its place in a list |
@@ -27,7 +27,7 @@ drawing or the learning model without touching the rest.
 2. **Learner** (`engine.js`): what somebody knows and what comes next. No screen, no storage, and the clock is passed in.
 3. **Puzzles** (`generators.js` makes a task, `play.js` shows it). A task is plain data; it gives the learner layer `ok`, `guess` and `why`.
 4. **World rules** (`physics.js`, and the walking in `world.js`): works with `env = { inside, edge, solids, ground }`.
-5. **Drawing** (`gl.js`, `models.js`): `GL.frame` takes a list of things to draw.
+5. **Drawing** (`gl.js`, `shaders.js`, `models.js`, `regions.js`): `GL.frame` takes a list of things to draw.
 6. **Flow and people** (`main.js`, `map.js`, `adult.js`, `sound.js`): profiles, screens, voice.
 
 ## Where new things plug in
@@ -41,6 +41,11 @@ drawing or the learning model without touching the rest.
 | Language | `python build.py --new de` | the script lists |
 | Reading path for a language | its own pack with `langs`, and `is: 'read.letters'` and so on | none |
 | Human voice | one file per island and language, fetched when the lesson opens | none (`build.py --voice` writes the index) |
+| Region (how an archipelago looks) | `KV.region`, a recipe; see [DESIGN.md](DESIGN.md) | `regions.js` |
+| World of its own | `KV.world`, and `world` on its packs | none |
+| Another place to earn a key | `key: 'its.id'` on an island | none |
+| Tune | `KV.Music.TUNES`; `tests.html#tunes` checks the craft | `music.js` |
+| Something that reaches the internet | `KV.service`; the grown-ups' page makes the switch | none |
 | Scenery | a model with `g.solid`, `g.wall` or `g.spring` | `models.js` |
 
 ## What we do when each expansion starts
@@ -77,9 +82,19 @@ We build these when they are needed and not before. Each has a known first step.
 - Load only the chosen language. A language is about 115 KB for 55 islands.
 
 **Hundreds of islands**
-- Split making an island's shape from sending it to the graphics card, free islands far away, and draw plants as repeated copies. All 121 islands take 161 MB today, and most of that is copied flowers and trees.
-- A registry for landscapes, so that a subject can bring its own.
+- Split making an island's shape from sending it to the graphics card, and free islands far away. Plants are drawn as copies already.
+- Large branches become worlds of their own (next point), so that no single map has to hold everything.
 - Gather many keys in the tree and flowers at home into larger ones, from about 160 keys.
+
+**Several worlds** (the structure is there and tested on a made-up world, `tests.html#worlds`; no world is built)
+- What exists: each world has its own layout and map, a journey by balloon with keys it needs, gates that ask for keys from anywhere, one key
+  that can be earned in several places, and lights that lead across worlds. Old saves open unchanged: a player without a world is at home.
+- The keys of the journey are added to every island over there, so the ordinary rules decide what is open, what is suggested and what is a detour.
+- First steps with the first real world: a landing place of its own instead of a second home, a map that shows all worlds, and loading a world's
+  files only when somebody travels there.
+- When a key has two places, one of them is its home and gives it its id. Never move the home.
+
+**Accounts and storage:** see [ACCOUNTS.md](ACCOUNTS.md).
 
 **Installing, and playing offline**
 - Publish through a GitHub Action that runs the tests and gives every file a version in its address. Only then add a service worker, or old and new files could mix.

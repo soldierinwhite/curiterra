@@ -65,6 +65,9 @@ def texts(code=None):
         out += [n.strip() for i, n in re.findall(r"^    (\w+\.\w+)\|([^|]+)\|", s, re.M) if mine(i)] + re.findall(r"isle\('\w+', '([^']+)'", s)
     out += [un(x) for x in re.findall(r"needs: '[\w.]+', name: '((?:[^'\\]|\\.)*)'", read('src/generators.js'))]  # ways of answering
     out += [un(x) for x in STR.findall(re.search(r'for \(const \[id, s\] of Object\.entries\(\{(.*?)\}\)', read('src/main.js'))[1])]  # button names
+    for f in sorted((ROOT / 'src').glob('**/*.js')):  # what may reach the internet, and other worlds
+        s = f.read_text(encoding='utf8')
+        for m in re.finditer(r"(?<!\w)KV\.(?:service|world)\(", s): out += [un(x) for x in re.findall(r"\b(?:name|about|cannot): '((?:[^'\\]|\\.)*)'", args(s, m.end() - 1))]
     out += ['fox', 'hare', 'bear', 'moose', 'Go']
     return list(dict.fromkeys(out))
 

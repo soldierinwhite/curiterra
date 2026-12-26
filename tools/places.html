@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Places of the islands</title>
 <style>body{font:16px/1.5 system-ui;margin:24px;max-width:900px}textarea{width:100%;height:60vh;font:13px/1.4 ui-monospace,monospace}</style>
 <h1>Places of the islands</h1><p id="note"></p><textarea id="out" readonly></textarea>
-<script>for (const s of ['core', 'words', 'locales/sv', 'locales/en', 'locales/af', 'generators', 'packs/num', 'packs/sprak', 'packs/logik', 'packs/natur', 'packs/engelska', 'packs/atlas', 'physics', 'gl', 'models', 'places', 'world']) document.write(`<script src="../src/${s}.js"><\/script>`);</script>
+<script>for (const s of ['core', 'words', 'locales/sv', 'locales/en', 'locales/af', 'generators', 'packs/num', 'packs/sprak', 'packs/logik', 'packs/natur', 'packs/engelska', 'packs/atlas', 'physics', 'gl', 'regions', 'models', 'places', 'world']) document.write(`<script src="../src/${s}.js"><\/script>`);</script>
 <script>
 // Run at a release: copy the text into src/places.js. Lines that are there already stay as they are.
 const f = x => +x.toFixed(1); let s = '// Where every released island lies, for each language: children learn the way, so these never change.\n// Made by tools/places.html. Add the new lines at a release; never edit an old one.\n\'use strict\';\nKV.PLACES = {\n', fresh = 0;
-for (const l of Object.keys(KV.L)) { KV.load(l); const old = KV.PLACES?.[l] || {}, L = KV.layout(), now = { ...old }; for (const o of L.all) if (o.n && !old[o.id]) { now[o.id] = [f(o.x), f(o.z)]; fresh++; } s += `  ${l}: {\n${Object.entries(now).map(([k, v]) => `    '${k}': [${v}],`).join('\n')}\n  },\n`; }
+for (const l of Object.keys(KV.L)) { KV.load(l); const old = KV.PLACES?.[l] || {}, now = { ...old }; for (const w of ['home', ...KV.routes.map(r => r.id)]) for (const o of KV.layout(w).all) if (o.n && !old[o.id]) { now[o.id] = [f(o.x), f(o.z)]; fresh++; } s += `  ${l}: {\n${Object.entries(now).map(([k, v]) => `    '${k}': [${v}],`).join('\n')}\n  },\n`; }
 document.getElementById('out').textContent = s + '};\n'; document.getElementById('note').textContent = fresh ? fresh + ' new places. Copy this into src/places.js.' : 'Nothing new: src/places.js is up to date.';
 </script></html>

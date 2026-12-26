@@ -1,5 +1,18 @@
 # Making the world beautiful
 
+> **Rounds 1 to 5 are built** (26 December 2026): room, light, lawn, sea and trees. Rounds 6 (homes and shores) and 7 (air and small life) are left.
+> Sections 1 and 2 describe the world as it was *before*, and why it was changed. How it works now:
+>
+> - `gl.js` draws into a float picture with 2 or 4 samples, adds bloom and finishes with one curve. `GL.LEVELS` holds three levels, chosen by the
+>   chip's name and lowered when frames are slow (`main.js`). Without float pictures the same shaders draw straight to the canvas (`DIRECT`).
+> - `shaders.js` holds all light. What a surface is made of is a number on each corner (`g.of('leaf', ...)` in `models.js`).
+> - Plants are made once in a few shapes (`KV.Build.KINDS`) and shown as copies of 12 numbers each. Grass is thinned out with distance.
+> - Each island has a floor map (where people walk, where it is dark beside a wall) that both the ground and the grass read. The whole
+>   archipelago has one map with the distance to the coast, which the sea reads for shallows and foam.
+> - Look and measure with `python tools/shot.py` (`--time --chip low|high`). Let a built-in chip rest between runs: a hot one is a third slower.
+>
+> **Never read the shadow picture in a vertex shader.** It crashed the graphics driver here (context lost before the first frame) [measured].
+
 A plan for whoever builds it. Target: a computer's browser, static files, plain WebGL2, no libraries. Tablets later. How sure each statement is:
 **[read]** in the code, **[measured]** on 26 Dec 2026, **[guess]** to be tested. Our code was being changed while this was written (physics arrived),
 so look things up by function name, not line number. The technique source is [mabamba](https://github.com/soldierinwhite/mabamba) (three.js). It aims
@@ -131,7 +144,7 @@ A Nordic archipelago in a picture book, late on a summer afternoon that never qu
   alternate: slab, pebble beach, reeds, a small jetty with a rowing boat. Heather, thrift and blueberry between stones.
 - **Buildings:** Falu red, ochre and white with white corners; tiled, tar-black or grass-covered roofs; boathouses on posts; light in windows.
 - **Trees:** birch, wind-bent pine, spruce, rowan with berries. The key tree is an old oak, the largest and most detailed thing in the world.
-- **Each archipelago keeps its own palette** (`BIO`), so a child knows where they are by colour alone.
+- **Each archipelago keeps its own palette** (`regions.js`), so a child knows where they are by colour alone.
 - **Readability comes first.** Nature is mid-bright and moderately coloured. Full colour, near-white and glow belong to gates, keys, signs, hosts and
   Lysa. Gates stay plain, flat paint without texture, on trodden ground with nothing tall within 2 units. Locked means mist.
 - **Calm:** wind and water move slowly; nothing blinks. During a quest the world behind the host is quieter than the puzzle.

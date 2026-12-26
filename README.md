@@ -14,7 +14,8 @@ repository, or share the single file `dist/nyckelvarlden.html`. Nothing to insta
 - Made for children who cannot read: everything is spoken, and new ways of answering are earned like keys.
 - Lysa the firefly finds the starting place, then keeps puzzles at the right level. If something is too hard, she leads
   the way to the idea underneath it first.
-- Several players on one device, each with their own history, path and restart. Names, answers and history stay on the device.
+- Quiet music that takes turns, and a world that looks its best on a graphics card and adapts to weaker ones.
+- Several players on one device, with names if they like, each with their own history, path and restart. Names, answers and history stay on the device.
 
 **For grown-ups:** hold the person button for a moment to see progress, a map through time, tips for home and settings.
 
@@ -26,7 +27,9 @@ voices → Swedish. To lend Lysa your own voice, open `record.html`.
 **Lessons at a glance:** `lessons.html` shows every lesson as still pictures with its words, handy for teachers and translators.
 
 Adding islands, lessons, puzzles or languages: [AGENTS.md](AGENTS.md). The thinking behind it: [docs/PEDAGOGY.md](docs/PEDAGOGY.md).
-The plan for how it grows: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The plan for how it grows: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). How places look and feel: [docs/DESIGN.md](docs/DESIGN.md).
+What the tree still lacks, compared with three countries' curricula: [docs/CURRICULA.md](docs/CURRICULA.md).
+Every key and what it opens, for looking up: [data/keys.json](data/keys.json).
 
 ## Licence
 

@@ -8,15 +8,18 @@ dependencies and no build step while developing.
 | What | How |
 |---|---|
 | Play | open `index.html`, or `python -m http.server 8417` and visit `http://localhost:8417` |
-| Tests | open `tests.html` (add `#graph`, `#hidden`, `#puzzles`, `#texts`, `#lessons`, `#saves`, `#world` or `#learners` for one part; `#world,sv` for one language) |
+| Tests | open `tests.html` (add `#graph`, `#hidden`, `#puzzles`, `#texts`, `#lessons`, `#saves`, `#merge`, `#tunes`, `#worlds`, `#world` or `#learners` for one part; `#world,sv` for one language) |
 | Missing translations | `python build.py --check` |
 | One-file game | `python build.py` writes `dist/nyckelvarlden.html` |
 | Look at one puzzle | in the browser console: `KV.Play.preview('num.add5', 0)` |
 | See all lessons as pictures | open `lessons.html` (`#num.add5` for one, `#num,af` for a group in Afrikaans) |
+| Photograph the world, or time it | `python tools/shot.py out/x --views home,island,near` (`--time --chip low` for a weak graphics chip) |
+| Hear the tunes | `tools/music.html` |
+| Tables of all keys and areas | `python tools/tables.py` writes `data/keys.json` (run it after changing a pack) |
 | Redraw the letters | `python tools/font.py` (needs numpy) after changing a stroke in it |
 | Let the computer play | load `autoplay.js` in the console, then `autoplay.quest('num.add5', .9)` |
 
-Run all eight test parts before you hand anything over. Why things are built as they are, and what comes next: `docs/ARCHITECTURE.md`.
+Run all eleven test parts before you hand anything over. Why things are built as they are, and what comes next: `docs/ARCHITECTURE.md`.
 
 ## Rules that must hold
 
@@ -35,6 +38,18 @@ Run all eight test parts before you hand anything over. Why things are built as 
    asks `KV.may(kind)` first. It is off until a grown-up allows it on that device: online voices, spoken answers.
 7. **Island ids are permanent.** Children's keys are stored under them. Never rename one or use it for another idea. If you
    must rename, split or join islands, list the old ids: `was: ['num.times']`. The keys then move along.
+8. **Secular and scientific.** Facts rest on evidence and can name their source; what is uncertain or disputed is said to be so. Religions and
+   beliefs are taught as history and culture (what people believe and do, and where), never as truth and never mocked. Values such as kindness
+   and fairness are practised and reasoned about, not justified by a belief.
+9. **Learning to learn comes first.** The greatest barrier is knowing how to learn, not what to learn. Reading, writing, numeracy, logic, critical
+   thinking (finding out, and judging which sources to trust) and social and civic skills are *master keys*: they help in every world. They are
+   valued above other keys, and getting better at them is rewarded extra, not only winning them the first time. Whoever holds them should be able to
+   make a start in most worlds, so let the journey to a new world rest on master keys wherever that is honest, not on a long chain in one subject.
+   The extra reward still follows learning (rule 5): never for time spent, speed or being better than somebody else.
+10. **Hands as well as heads.** Practical skills are full branches of the tree, not extras: arts, crafts, repairs, carpentry, plumbing, electrical work,
+   building. Such a key is earned by really doing the work away from the screen. The game teaches, plans and checks understanding, and says honestly what
+   it has not seen. Nothing with a real risk (mains electricity, power tools, heights, gas, load-bearing work) is released before a qualified person in
+   that country has checked it, and what the law reserves for licensed people is taught as knowledge, never as something to do yourself.
 
 ## Map of the code
 
@@ -49,7 +64,9 @@ Run all eight test parts before you hand anything over. Why things are built as 
 | `src/film.js`, `src/lessons/*.js` | spoken lessons with moving pictures |
 | `src/places.js`, `src/voices.js` | made by tools: where released islands lie, and which recordings exist |
 | `src/physics.js` | what is solid, what rolls, how to walk around things; plain numbers, no drawing |
-| `src/gl.js`, `src/models.js`, `src/world.js` | renderer, models, the living map (laid out from the graph) |
+| `src/gl.js`, `src/shaders.js` | renderer, and what light does: water, grass, sky |
+| `src/regions.js`, `src/models.js`, `src/world.js` | how each region looks, the models, the living map (laid out from the graph) |
+| `src/music.js` | the tunes and who plays them |
 | `src/map.js`, `src/adult.js`, `src/main.js`, `src/sound.js` | idea map, grown-ups' page, flow and profiles, voice and sound |
 
 ## Add an island
@@ -74,10 +91,17 @@ Add an object to a pack's `nodes` (or `KV.extend('num', [...])` from a new file 
 - `wonder: 'pond'` chooses what grows there. Without it, the island's id decides.
 - An island without `steps` belongs in `atlas.js` and shows up in mist.
 
+An island with `key: 'other.id'` is one more place to earn a key that exists already. Progress is saved under the key.
+
 A whole archipelago is `KV.pack({ id, name, colour, biome, icon, nodes })`, with `langs: ['sv']` or `not: ['en']` when
 it belongs to certain languages. Wonders, flowers and bridges appear by themselves.
 New islands find a free place by themselves. At a release, open `tools/places.html` and copy its text into `src/places.js`,
 so that they stay there.
+
+## Add a region or a world
+
+How a place looks is a recipe in `src/regions.js`: colours, a planting plan, its tunes and one thing found only there (`own`). `KV.world` makes a
+branch a world of its own, reached by balloon. What must stay the same everywhere and what a region chooses: `docs/DESIGN.md`.
 
 ## Add scenery that is solid
 
@@ -90,7 +114,8 @@ shed(g) { g.wall(2.4, 2, 2); g.box(2.4, 2, 2, '#a93226'); }         // four wall
 ```
 
 `g.spring(r)` bounces the player instead, like the mushrooms. Flowers, grass and anything thinner than a hand have no mark and bend
-out of the way (give them `sway`). Keep the lanes between a gate, the host and the bridges open; `free(x, z, gap)` in `decor` does that.
+out of the way (give them `sway`). Plants are kinds in `KV.Build.KINDS`, made once and shown as copies with `KV.Build.plant(g, 'birch', size)`, so many are cheap.
+`g.of('leaf', () => ...)` says what something is made of: paint, ground, leaf, rock, lamp, petal, bark, blade, birch. Keep the lanes between a gate, the host and the bridges open; `free(x, z, gap)` in `decor` does that.
 `tests.html#world` walks to every host, shell and gate, and leans on the arrow keys for hours to see that nobody gets stuck.
 
 ## Add a puzzle type
