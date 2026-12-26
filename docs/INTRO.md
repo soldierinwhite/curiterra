@@ -63,13 +63,18 @@ Everything shown is real: such ice, paintings, reefs and glowing mushrooms exist
 
 ## The name
 
+**Round one (26 December 2026).** The owner rated 50 names. Best: Curio and Terra Mira (4 of 5), then Vida and Lanternwild (3). Nearly every name that describes the
+game in English got 1, The Thousand Gates too. Wanted: one name that is the same in every language, could become a household name, and is about curiosity,
+exploring and unmapped worlds. *Curio* itself is taken twice in this very field: an AI toy for children, and an EU-funded learning game about a galaxy in haze.
+**Round two** has 20 names of that kind, checked for meaning in 15 languages and for who uses them. Proposed: Terramira. The table below is from before round one.
+
 A good name can be said by a four-year-old, sounds like an adventure rather than school, works in every language, and still fits an adult who learns
 carpentry. A quick web search on 26 December 2026 found no game with these names. That is no guarantee: before a name is used, search app stores, domain names
 and trade marks properly.
 
 | English | Svenska | Afrikaans | For | Against |
 |---|---|---|---|---|
-| **The Thousand Gates** (proposed) | Tusen grindar | Duisend Hekke | Promises how much there is, says the same in every language, and is line 9 of the film | Longer. Known from the thousand gates of a shrine in Kyoto |
+| The Thousand Gates | Tusen grindar | Duisend Hekke | Promises how much there is, says the same in every language, and is line 9 of the film | Longer. Known from the thousand gates of a shrine in Kyoto |
 | Lanternwild | Lyktlandet | Lanternland | Warm, a word of its own, Lysa's light | The languages do not say quite the same |
 | Beyond the Gate | Bortom grinden | Anderkant die Hek | Pure curiosity | Used in many titles, hard to search for |
 | Keyworld (today) | Nyckelvärlden | Sleutelwêreld | Clear, and already on the web address | Uninspiring, says the owner |
