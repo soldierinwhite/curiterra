@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Puzzles as a learner sees them</title><link rel="stylesheet" href="../src/style.css">
+<style>html,body{overflow:auto!important;height:auto!important;background:#e9f2f4!important;margin:0}#S{display:grid;grid-template-columns:repeat(4,390px);gap:12px;padding:12px;position:static}
+.c{position:relative;background:#fffdf7;border:2px solid #9bb;border-radius:12px;padding:8px;height:372px;overflow:hidden;font:15px/1.3 system-ui;color:#234}.c h3{margin:0 0 4px;font:700 17px system-ui;color:#a02}.c .q{font-weight:600;margin-bottom:6px;min-height:38px}
+.c .see,.c .do{zoom:.55}.c .see{display:flex;justify-content:center}[data-n]{position:relative}[data-n]:after{content:attr(data-n);position:absolute;left:2px;top:2px;background:#a02;color:#fff;font:700 26px/34px system-ui;min-width:34px;text-align:center;border-radius:17px;z-index:9;transform:none}</style>
+<!-- For whoever checks the pictures: open sheet.html#sv,0 (language, page). Every puzzle is drawn by the game's own code, with a letter on each choice.
+     Say which letter is right before you look at anything else. sheet.html#sv,0,key prints the answers. -->
+<body><div id="S"></div><script>
+for (const f of 'core words locales/sv locales/en locales/af generators glyphs packs/num packs/sprak packs/logik packs/natur packs/engelska packs/atlas engine visuals film sound play'.split(' ')) document.write(`<script src="../src/${f}.js"><\/script>`);
+document.write('<script src="eyes.js"><\/script>');
+</script><script>
+addEventListener('load', () => { const [lang = 'sv', page = '0', key] = location.hash.slice(1).split(','), PER = 16, box = document.getElementById('S'); document.body.className = ''; KV.load(lang); KV.World ||= {};
+  const all = [...KV.Eyes.all(lang, 2)].filter(q => ['pick', 'build', 'path', 'sort'].includes(q.k.type) && q.k.show?.t !== 'text').map((q, n) => ({ ...q, n: n + 1 })), list = all.slice(page * PER, (+page + 1) * PER), L = i => String.fromCharCode(65 + i);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), right = k => k.type === 'pick' ? L(k.opts.findIndex(o => o.ok)) : k.type === 'sort' ? k.items.map(i => L(i.bin)).join('') : k.type === 'path' ? 'path ' + k.best : k.free ? 'free' : k.slots.map(s => L(k.tiles.findIndex(t => same(t, s)))).join('');
+  document.title = `${Math.ceil(all.length / PER)} pages`; if (key) { const p = document.createElement('pre'); p.id = 'R'; p.textContent = JSON.stringify(Object.fromEntries(all.map(q => [q.n, [q.id + ' step ' + q.i, right(q.k)]])), null, 0); box.replaceWith(p); return; }
+  for (const { n, k } of list) { const c = document.createElement('div'); c.className = 'c'; const say = KV.Eyes.see(k).heard.map(p => p.s).join(''); c.innerHTML = `<h3>${n}</h3><div class="q"></div><div class="see">${k.show ? KV.vis(k.show) : ''}</div><div class="do ${k.type}"></div>`; c.querySelector('.q').textContent = say; box.append(c); const d = c.querySelector('.do');
+    if (k.type === 'sort') { d.innerHTML = `<div class="opts">${k.bins.map((b, i) => `<div class="card" data-n="${L(i)}">${KV.vis(b)}</div>`).join('')}</div><div class="opts">${k.items.map((q, i) => `<div class="card" data-n="${i + 1}">${KV.vis(q.v)}</div>`).join('')}</div>`; continue; }
+    KV.UI[k.type](k, d, { win() {}, miss() {} }); d.querySelectorAll(k.type === 'pick' ? '.card' : '.tile').forEach((e, i) => e.dataset.n = L(i)); }
+  document.fonts?.ready.then(() => document.body.dataset.ready = 1); });
+</script></body></html>

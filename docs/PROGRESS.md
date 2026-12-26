@@ -16,7 +16,15 @@ from here. Last change: 26 December 2026. When something is finished and describ
 - [x] **Accounts prepared, not connected**: [ACCOUNTS.md](ACCOUNTS.md) says what is chosen, why, and what only the owner can do.
 - [x] **Curricula compared**: [CURRICULA.md](CURRICULA.md) lists 55 missing ideas that at least two countries ask for, eight to build first, branches
       beyond school, and a way to handle movement without watching the child.
-- [ ] **Master keys in the game**: mark them, reward improvement extra, and check that they open the worlds. Not built yet.
+- [x] **Master keys in the game**: 21 keys carry the mark `master` (10 can be played in Swedish). Getting better at one after it is won grows a green leaf on
+      it: a new kind of thinking, remembering at a later review, or using it to win a key in another subject. Read the reasons in
+      [PEDAGOGY.md](PEDAGOGY.md). Nothing to play yet in the strands writing, finding out and judging, and social skills: see "Build first".
+- [x] **Dusty keys** (asked for by the owner): repeated mistakes on a won key, not made up for by right answers, make it dusty; time alone never does. A new
+      door opens only when at least two thirds of the keys it needs shine. The key is kept, a door once used stays open, and three right answers are always enough.
+      On simulated children: a dusty key on 1 day in 100 for those who keep what they learn, on 4 days in 10 for those who forget much.
+- [x] **Verifiers**, not only tests: `verify.html`. Solvers that see only what a child sees and hears answer every kind of puzzle, and laws go through every
+      case of the learning engine. They found double answers, sums wider than their cards, wrong Swedish, and islands that could never give gold.
+- [ ] **Depth that suits each learner**: see "Decided by the owner".
 - [x] Independent review of all this: 67 confirmed findings, all mended except what waits for sync (clocks of two devices, noted in ACCOUNTS.md) and the
       journey button on the map, which belongs to the first new world. New tests hold most of them in place.
 
@@ -51,6 +59,26 @@ from here. Last change: 26 December 2026. When something is finished and describ
   without e-mail (proposed) or e-mail login as well.
 - Physical skills belong in the tree. How to judge them fairly without filming children is still to be worked out.
 - New regions are made from one shared kit, so that they never feel like another product, and each has something of its own to discover.
+
+- **Dust, not loss.** Keys may go dusty from repeated mistakes, never from time, and too many dusty keys hold a new door shut.
+- **A spoken introduction** with glimpses of far places, and a better name than Keyworld: storyboard, order of work and names in [INTRO.md](INTRO.md). Not built.
+- **Cheap wins for now.** There is no capital: free tiers and simple solutions first, as long as they are safe.
+- **Large content is loaded in parts**, so that regions can be fetched when needed, also in a later app for Mac, Windows or phones
+  ("Loading in parts" in [ARCHITECTURE.md](ARCHITECTURE.md)). Not built.
+- **Depth.** Quick learners are not held up, slow ones get smaller steps and another explanation instead of more of the same, and good free school
+  textbooks are the yardstick for how much and what kind of practice a topic needs.
+
+## Build first
+
+Islands that the master keys lack, chosen with [CURRICULA.md](CURRICULA.md):
+
+1. `talk.story` Listen and tell again (reading, all languages, 4.5)
+2. `lrn.sure` Sure or unsure (thinking, 4.5)
+3. `soc.feel` Feelings, then `soc.others` How do others feel? (social)
+4. `med.see` How did you find out?, then `med.check` Look for yourself, then `med.who` (thinking)
+5. `log.notthere`, `soc.solve`, `sv.note`
+
+First, with real children: after a leaf, ask "what happened to the key, and why?". If the answer is never "because I ...", change the sentence, not the effect.
 
 ## Afterwards
 

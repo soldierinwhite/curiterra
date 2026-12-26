@@ -54,6 +54,21 @@ combinations of device and browser and not in others, so it may be added beside 
 Sources: [Firefox Sync](https://hacks.mozilla.org/2018/11/firefox-sync-privacy/), [Excalidraw](https://plus.excalidraw.com/blog/end-to-end-encryption),
 [passkeys and PRF](https://www.corbado.com/blog/passkeys-prf-webauthn), [the EU court on pseudonymised data](https://www.cliffordchance.com/insights/resources/blogs/talking-tech/en/articles/2025/09/pseudonymized-data-after-edps-v-srb.html).
 
+## How a family adds a device: three ways
+
+Asked for by the owner on 26 December: friendly, safe, and as cheap as possible for now. The saves are locked in the same way in all three.
+
+| | 1. A parent device (proposed) | 2. A parent device with a passkey | 3. E-mail login |
+|---|---|---|---|
+| What the grown-up does | Holds the family key on their phone or computer. Shows a QR code; the child's device scans it and is in | The same, but face, finger or PIN brings the key to their other devices | Types an address, then a six-digit code, **and** still needs the family key to unlock the saves |
+| If the parent device is lost | Any other device of the family, or the printed card | The passkey itself, where it is copied between the grown-up's devices; otherwise as in 1 | A new login by e-mail; the saves still need another device or the card |
+| Cost | Nothing at our size | Nothing at our size | A domain each year and a mail service |
+| We store | Locked saves | Locked saves | Locked saves and parents' addresses |
+| Weak side | The card must be kept | Does not work on every device and browser yet | Most work, most personal data |
+
+**Proposed: 1 now, 2 as an extra when it works widely, 3 only if families ask for it.** "Parent device" means the one that shows the code, opened with the same press and
+hold as the grown-ups' page. Honestly: that keeps small children out, not a determined older one, so the page asks before anything is removed or the code is changed.
+
 ## Which service: Cloudflare now looks better than Supabase
 
 Supabase came first because a lost login could be recovered by e-mail. With saves only the family can read, e-mail brings back the login but not the
@@ -82,7 +97,7 @@ Sources: [prices](https://supabase.com/pricing), [pausing](https://supabase.com/
 
 ## What only the owner can do
 
-1. Decide: a family code and no e-mail (Cloudflare, proposed), or e-mail login as well (Supabase)? Saves are locked either way.
+1. Decide between the three ways above. The first two fit Cloudflare, the third Supabase. Saves are locked either way.
 2. Settle the web address first. Saved games belong to it.
 3. Then create the account, read and accept the terms, turn on two-step login. **Not needed yet**: the game's part is built and tested first.
 4. Look at the terms for a free children's game, and ask in writing if anything is unclear.
@@ -105,6 +120,9 @@ parcels instead of readable saves.
 - A player this device has seen on the server and who is now missing there was deleted: stop sending that player, keep the local copy, and never put it
   back unless a grown-up asks.
 - Restarts are compared by the clock of each device. Measure each device's difference from the server's time first, and use it for new history rows and `since`.
+- Restarts and undos that cross on two devices do not always end up the same. `verify.html#laws` goes through every short sequence and keeps the four
+  laws that fail marked OPEN: a restart that was cleared may let a key come back, an undo on one device may not reach the other, and fetching after a
+  restart takes the undo away. Merging without crossing restarts holds in every case. Mend these four before syncing is switched on.
 - Deleting is real: the parcels go at once. A parcel nobody has fetched or changed for a long time (say two years) goes by itself, and the notice says so.
 - Before other families are invited: two test families, and A cannot read, change or delete anything of B. Somebody who knows cryptography reads the code.
 - This list is practical advice, not legal advice.

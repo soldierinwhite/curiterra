@@ -25,7 +25,7 @@
     dots: v => { const it = one(v.item); if (v.arr === 'dice' && v.n <= 6) return `<span class="dice">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<span>${DICE[v.n].includes(i) ? it : ''}</span>`).join('')}</span>`;
       if (v.arr === 'ten' || v.arr === 'dice') { const f = Math.max(1, Math.ceil(v.n / 10)); let h = ''; for (let k = 0; k < f; k++) h += `<span class="ten">${[...Array(10)].map((_, i) => { const q = k * 10 + i; return `<span class="${v.split && q >= v.split ? 'alt' : ''}${v.cross && q >= v.n - v.cross ? ' x' : ''}">${q < v.n ? it : ''}</span>`; }).join('')}</span>`; return `<span class="tens">${h}</span>`; }
       const R = KV.rng(v.n * 7 + (v.item || '').length * 31), cell = i => `<span class="it${v.cross && i >= v.n - v.cross ? ' x' : ''}" style="${v.arr === 'scatter' ? `--dx:${R.int(-14, 14)}%;--dy:${R.int(-16, 16)}%;--r:${R.int(-14, 14)}deg` : ''}">${it}</span>`;
-      return `<span class="dots n${v.n > 6 ? 'many' : v.n > 3 ? 'mid' : 'few'}">${[...Array(v.n)].map((_, i) => cell(i)).join('')}${v.plus ? `<span class="it come">${it}</span>` : ''}</span>`; },
+      return `<span class="dots${v.plus ? ' plus' : ''} n${v.n > 6 ? 'many' : v.n > 3 ? 'mid' : 'few'}">${[...Array(v.n)].map((_, i) => cell(i)).join('')}${v.plus ? `<span class="it come">${it}</span>` : ''}</span>`; },
   };
   KV.vis = v => v ? (S[v.t] || S.text)(v) : '';
   // Little heads for profiles and the map; also the four key shapes.

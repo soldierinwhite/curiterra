@@ -100,6 +100,8 @@ KV.words = f => Object.values(KV.W).filter(f || (() => true));
 KV.tag = (...t) => KV.words(w => w.tags.some(x => t.includes(x)));
 const word = w => KV.W[w] || w;
 // Counting phrases differ wildly between languages, so each locale brings its own rule.
+// What a thing also is: an owl is a bird. Then the two never stand side by side when somebody asks for the wider word.
+KV.ISA = { ros: 'blomma', gran: 'träd', svan: 'fågel', anka: 'fågel', uggla: 'fågel', höna: 'fågel', nalle: 'björn' }; KV.unlike = a => b => a !== b && KV.ISA[a] !== b && KV.ISA[b] !== a;
 KV.cnt = (n, w) => KV.L[KV.lang].count(n, word(w));
 KV.a = w => (KV.L[KV.lang].a || (x => KV.cnt(1, x)))(word(w)); // "a lion" in a story
 KV.pl = w => word(w).pl; KV.sg = w => word(w).sg; KV.def = w => word(w).def;

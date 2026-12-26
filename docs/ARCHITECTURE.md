@@ -79,12 +79,36 @@ We build these when they are needed and not before. Each has a known first step.
 - Word forms by reference: puzzles pass `'katt.s'` as lessons already do, so that languages with cases can ask for the form they need.
 - A command that rewords an English sentence and carries its translations along. Until then: never edit an English sentence that has translations by hand.
 - Scripts written right to left: sums and maps already stay left to right. Test the whole game with a mirrored made-up language before the first one.
-- Load only the chosen language. A language is about 115 KB for 55 islands.
+- Load only the chosen language (see "Loading in parts"). A language is about 115 KB for 55 islands.
 
 **Hundreds of islands**
 - Split making an island's shape from sending it to the graphics card, and free islands far away. Plants are drawn as copies already.
 - Large branches become worlds of their own (next point), so that no single map has to hold everything.
 - Gather many keys in the tree and flowers at home into larger ones, from about 160 keys.
+
+**Loading in parts** (asked for by the owner on 26 December 2026; not built)
+
+Today everything is fetched at the start: 0.8 MB, 0.3 MB packed. That is fine for 55 islands. An island costs about 5 KB in one language (its place in the
+tree, its lesson, its texts), so 5,000 islands would be about 25 MB and must not all be loaded. The knowledge tree is big, the engine is not: 0.5 MB
+whatever we add.
+
+| Part | Holds | Loaded |
+|---|---|---|
+| **The map** | id, name, icon, age, needs, area, world, `master`, version of its package. No steps, lessons or texts. About 0.2 KB an island | always; paths, gates, the guide and placement need the whole tree |
+| **A region package** | steps, puzzle types of its own, lessons, texts in one language, its recipe and models | when somebody comes near; the neighbours are fetched ahead |
+| **Voices, film** | one file an island and language | when the lesson opens (built already for voices) |
+| **The engine** | rules, puzzles, drawing, sound | always |
+
+- One door for all loading: `KV.need(package)` returns a promise. In a browser it fetches, in an app it reads from the disk first and downloads what is missing. No other code
+  knows where files come from, so the web, Windows, Mac and phones share everything else.
+- A package says its version, size, licence and a checksum. It is only data and puzzle types that passed our tests; a package that fails its check is not opened.
+- What must work with a region that is not loaded: reviews (a due key may belong to a region far away: fetch before Lysa suggests it, otherwise suggest another), saved games
+  (they hold ids only), the grown-ups' page, gates, and `below`/`above` in the engine, which come from the map.
+- What is far away is let go again: its shapes on the graphics card first, then its lessons. Keep the regions visited last for playing offline.
+- An app ships with the engine, the map and the first region, and fetches the rest when somebody travels there. A family can also choose "bring everything" before a journey.
+- Budget to test against: first picture within 0.5 MB packed, a region within 0.3 MB packed without voices, and no more memory with 5,000 islands than with 500.
+- **First step, when the next region is built:** split `KV.pack` into the map part and the rest with `build.py`, so that authors still write one file. Second: load only the
+  chosen language. Third: regions on demand. A test with a made-up tree of 5,000 islands comes first of all and shows what gets slow.
 
 **Several worlds** (the structure is there and tested on a made-up world, `tests.html#worlds`; no world is built)
 - What exists: each world has its own layout and map, a journey by balloon with keys it needs, gates that ask for keys from anywhere, one key

@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Keyworld verifiers</title>
+<style>body{font:16px/1.5 system-ui;margin:24px;max-width:1000px}.bad{color:#b3261e;font-weight:700}.ok{color:#176b3a}</style>
+<h1>Keyworld verifiers</h1><p>Tests try examples that somebody thought of. Verifiers prove rules for every case within a stated limit, or solve the puzzles on their own and compare.
+Open with #answers,sv (or en, af), #laws, or #laws,name for one of them. Nothing after # runs everything.</p><div id="out"></div>
+<script>for (const f of 'src/core src/words src/locales/sv src/locales/en src/locales/af src/generators src/glyphs src/packs/num src/packs/sprak src/packs/logik src/packs/natur src/packs/engelska src/packs/atlas src/engine src/visuals verify/eyes verify/solve-num verify/solve-lang verify/laws verify/laws-dust'.split(' ')) document.write(`<script src="${f}.js"><\/script>`);</script>
+<script>
+'use strict';
+const out = document.getElementById('out'), lines = [], log = (s, c = '') => { lines.push(s); const p = document.createElement('p'); p.className = c; p.textContent = s; out.append(p); }; let bad = 0, open = 0; const fail = s => { bad++; log(s, 'bad'); };
+addEventListener('error', e => fail('ERROR ' + e.message + ' ' + e.filename + ':' + e.lineno));
+const answers = (lang, times = 25) => { const by = {}; let n = 0, right = 0, skipped = 0;
+  for (const q of KV.Eyes.all(lang, times)) { const seen = KV.Eyes.see(q.k); if (seen.type === 'trace') { skipped++; continue; } n++; const name = id => { const x = KV.lex(id, lang); return { sg: x.sg, pl: x.pl, def: x.def, art: x.art }; };
+    let r = null; try { for (const f of KV.solvers) if (r = f(JSON.parse(JSON.stringify(seen)), lang, name)) break; } catch (e) { r = { unsure: 'solver crashed: ' + e.message }; }
+    const ok = r && r.a !== undefined && KV.Eyes.accepts(q.k, r.a); if (ok) { right++; continue; }
+    const w = !r ? 'NOBODY COULD SOLVE' : r.unsure ? 'UNSURE' : q.k.type === 'pick' && r.a.length > 1 ? 'SEVERAL ANSWERS' : 'ANOTHER ANSWER', b = by[`${w} ${q.id} step ${q.i} (${KV.nodes[q.id].steps[q.i].g})`] ||= { n: 0 }; b.n++; b.eg ||= `${seen.heard.map(p => p.s).join('')} | solver: ${JSON.stringify(r)} | seen: ${JSON.stringify(seen).slice(0, 700)}`; }
+  for (const k in by) fail(`${lang}: ${k}, ${by[k].n} times. ${by[k].eg}`); log(`${lang}: ${n} puzzles solved from sight and sound alone, ${right} agree with the game. Not judged: ${skipped} tracing.`, right === n ? 'ok' : ''); };
+// Laws that do not hold yet, and why that harms nobody today. They are shown every time, and one that begins to hold must leave this list.
+const CROSS = 'only when two devices restart and undo across each other: must hold before syncing is switched on, see docs/ACCOUNTS.md', WAITS = { restartHolds: CROSS, grouping: CROSS, sameClock: CROSS, undoReaches: CROSS };
+addEventListener('load', async () => { const [what, only] = location.hash.slice(1).split(','), t0 = performance.now();
+  if (!what || what === 'answers') for (const l of only ? [only] : ['sv', 'en', 'af']) answers(l);
+  // A law gets say(text) and fail(text), and tells how many cases it went through.
+  if (!what || what === 'laws') for (const [n, f] of Object.entries(KV.laws)) { if (only && what === 'laws' && only !== n) continue; const t = performance.now(), b = bad, w = WAITS[n]; let gap = 0; KV.load('sv'); try { await f({ say: s => log(`${n}: ${s}`, 'ok'), fail: s => { if (w) { gap++; log(`${n}: open, ${s}`); } else if (bad - b < 6) fail(`${n}: ${s}`); else bad++; } }); } catch (e) { fail(`${n} crashed: ${e.stack}`); } if (gap) { open++; log(`${n}: OPEN, ${w} (${Math.round(performance.now() - t)} ms)`); continue; } if (w && bad === b) fail(`${n} holds now: take it off the list WAITS`); log(`${n}: ${bad === b ? 'holds' : 'BROKEN, ' + (bad - b) + ' cases'} (${Math.round(performance.now() - t)} ms)`, bad === b ? 'ok' : 'bad'); }
+  log((bad ? `BROKEN: ${bad}` : 'ALL VERIFIED') + (open ? `, ${open} known open` : ''), bad ? 'bad' : 'ok'); document.title = (bad ? 'BROKEN ' : 'VERIFIED ') + Math.round((performance.now() - t0) / 100) / 10 + ' s'; if (location.search === '?post') fetch('/done', { method: 'POST', body: lines.join('\n') }); });
+</script></html>
