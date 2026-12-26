@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Terra Curiosa verifiers</title>
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Curiterra verifiers</title>
 <style>body{font:16px/1.5 system-ui;margin:24px;max-width:1000px}.bad{color:#b3261e;font-weight:700}.ok{color:#176b3a}</style>
-<h1>Terra Curiosa verifiers</h1><p>Tests try examples that somebody thought of. Verifiers prove rules for every case within a stated limit, or solve the puzzles on their own and compare.
-Open with #answers,sv (or en, af), #laws, or #laws,name for one of them. Nothing after # runs everything.</p><div id="out"></div>
-<script>for (const f of 'src/core src/words src/locales/sv src/locales/en src/locales/af src/generators src/glyphs src/packs/num src/packs/sprak src/packs/logik src/packs/natur src/packs/engelska src/packs/atlas src/engine src/visuals verify/eyes verify/solve-num verify/solve-lang verify/laws verify/laws-dust'.split(' ')) document.write(`<script src="${f}.js"><\/script>`);</script>
+<h1>Curiterra verifiers</h1><p>Tests try examples that somebody thought of. Verifiers prove rules for every case within a stated limit, or solve the puzzles on their own and compare.
+Open with #answers,sv (or en, af), #help, #wrong, #laws, or #laws,name for one of them. Nothing after # runs everything.</p><div id="out"></div>
+<script>for (const f of 'src/core src/words src/locales/sv src/locales/en src/locales/af src/generators src/glyphs src/packs/num src/packs/sprak src/packs/logik src/packs/natur src/packs/engelska src/packs/atlas src/engine src/visuals verify/eyes verify/solve-num verify/solve-lang verify/laws verify/laws-dust verify/laws-exact verify/help'.split(' ')) document.write(`<script src="${f}.js"><\/script>`);</script>
 <script>
 'use strict';
 const out = document.getElementById('out'), lines = [], log = (s, c = '') => { lines.push(s); const p = document.createElement('p'); p.className = c; p.textContent = s; out.append(p); }; let bad = 0, open = 0; const fail = s => { bad++; log(s, 'bad'); };
@@ -17,6 +17,8 @@ const answers = (lang, times = 25) => { const by = {}; let n = 0, right = 0, ski
 const CROSS = 'only when two devices restart and undo across each other: must hold before syncing is switched on, see docs/ACCOUNTS.md', WAITS = { restartHolds: CROSS, grouping: CROSS, sameClock: CROSS, undoReaches: CROSS };
 addEventListener('load', async () => { const [what, only] = location.hash.slice(1).split(','), t0 = performance.now();
   if (!what || what === 'answers') for (const l of only ? [only] : ['sv', 'en', 'af']) answers(l);
+  // What is said and shown around a puzzle (hint, help, afterwards), and which wrong answers are refused: verify/help.js.
+  if (!what || what === 'help' || what === 'wrong') for (const [n, f] of Object.entries(KV.around)) if (!what || n === what) { const t = performance.now(), b = bad; try { await f({ say: s => log(`${n}: ${s}`, 'ok'), fail: s => { if (bad - b < 12) fail(`${n}: ${s}`); else bad++; } }); } catch (e) { fail(`${n} crashed: ${e.stack}`); } log(`${n}: ${bad === b ? 'holds' : 'BROKEN, ' + (bad - b) + ' cases'} (${Math.round(performance.now() - t)} ms)`, bad === b ? 'ok' : 'bad'); }
   // A law gets say(text) and fail(text), and tells how many cases it went through.
   if (!what || what === 'laws') for (const [n, f] of Object.entries(KV.laws)) { if (only && what === 'laws' && only !== n) continue; const t = performance.now(), b = bad, w = WAITS[n]; let gap = 0; KV.load('sv'); try { await f({ say: s => log(`${n}: ${s}`, 'ok'), fail: s => { if (w) { gap++; log(`${n}: open, ${s}`); } else if (bad - b < 6) fail(`${n}: ${s}`); else bad++; } }); } catch (e) { fail(`${n} crashed: ${e.stack}`); } if (gap) { open++; log(`${n}: OPEN, ${w} (${Math.round(performance.now() - t)} ms)`); continue; } if (w && bad === b) fail(`${n} holds now: take it off the list WAITS`); log(`${n}: ${bad === b ? 'holds' : 'BROKEN, ' + (bad - b) + ' cases'} (${Math.round(performance.now() - t)} ms)`, bad === b ? 'ok' : 'bad'); }
   log((bad ? `BROKEN: ${bad}` : 'ALL VERIFIED') + (open ? `, ${open} known open` : ''), bad ? 'bad' : 'ok'); document.title = (bad ? 'BROKEN ' : 'VERIFIED ') + Math.round((performance.now() - t0) / 100) / 10 + ' s'; if (location.search === '?post') fetch('/done', { method: 'POST', body: lines.join('\n') }); });

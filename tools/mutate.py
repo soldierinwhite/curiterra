@@ -16,8 +16,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # The laws one by one, in the order of verify.html, so that a run can stop at the first law that notices.
 # Those on the list WAITS in verify.html are known to be broken, and what breaks them is only told, not counted: they cannot notice a bug, so they are left out.
 OPEN = re.findall(r'(\w+): CROSS', (ROOT / 'verify.html').read_text('utf8'))
-LAWS = [n for f in ('laws', 'laws-dust') for n in re.findall(r'KV\.laws\.(\w+) = ', (ROOT / f'verify/{f}.js').read_text('utf8')) if n not in OPEN]
-CHECKS = [f'tests.html#{p}' for p in 'graph hidden puzzles saves merge worlds learners'.split()] + ['verify.html#answers,sv'] + [f'verify.html#laws,{n}' for n in LAWS]
+LAWS = [n for f in ('laws', 'laws-dust', 'laws-exact') for n in re.findall(r'KV\.laws\.(\w+) = ', (ROOT / f'verify/{f}.js').read_text('utf8')) if n not in OPEN]
+CHECKS = [f'tests.html#{p}' for p in 'graph hidden puzzles saves merge worlds learners'.split()] + ['verify.html#answers,sv', 'verify.html#help', 'verify.html#wrong'] + [f'verify.html#laws,{n}' for n in LAWS]
 E, G, C, P = 'src/engine.js', 'src/generators.js', 'src/core.js', 'src/packs/'
 # (file, exact text that occurs once, what a tired programmer wrote instead, what goes wrong)
 BUGS = [

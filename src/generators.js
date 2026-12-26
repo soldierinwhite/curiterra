@@ -49,9 +49,11 @@
   G.add = (p, d, R) => { const s = Math.max(p.min || 2, upto(3, p.max, d, R)), a = R.int(Math.max(1, s - 10), Math.min(10, s - 1)), b = s - a, it = thing(R);
     const show = p.see ? { t: 'groups', g: [a, b], op: '+', item: it, tap: true } : eq(a, '+', b, '=', '?');
     return numPick(p.see ? t('{things} and {b} more. How many?', { things: KV.cnt(a, it), b }) : t('What is {a} plus {b}?', { a, b }), show, s, 1, p.max, d, R, { must: [Math.max(a, b), s - 1], why: { [a]: p.why, [b]: p.why }, hint: t('Start at {x} and count on {x2}.', { x: Math.max(a, b), x2: Math.min(a, b) }), help: { t: 'groups', g: [a, b], op: '+', item: 'dot' }, after: t('{a} plus {b} is {s}.', { a, b, s }) }); };
+  // Typical wrong answers and the idea they point at. The right answer never points anywhere.
+  const slip = (r, why, ...l) => Object.fromEntries(l.filter(x => x !== r).map(x => [x, why]));
   G.sub = (p, d, R) => { const a = upto(Math.max(3, (p.min || 2)), p.max, d, R), b = R.int(1, Math.min(a - 1, 9)), r = a - b, it = thing(R);
     const show = p.see ? dots(a, it, 'line', { cross: b, tap: true }) : eq(a, '−', b, '=', '?');
-    return numPick(p.see ? t('There were {a}. {b} went away. How many are left?', { a, b }) : t('What is {a} minus {b}?', { a, b }), show, r, 0, p.max, d, R, { must: [b, r + 1], hint: t('Start at {a} and step back {b}.', { a, b }), help: dots(a, 'dot', 'ten', { cross: b }), after: t('{a} minus {b} is {r}.', { a, b, r }) }); };
+    return numPick(p.see ? t('There were {a}. {b} went away. How many are left?', { a, b }) : t('What is {a} minus {b}?', { a, b }), show, r, 0, p.max, d, R, { must: [b, r + 1], why: slip(r, p.why, b, r + 1), hint: t('Start at {a} and step back {b}.', { a, b }), help: dots(a, 'dot', 'ten', { cross: b }), after: t('{a} minus {b} is {r}.', { a, b, r }) }); };
   // One off, but never beyond the numbers this island knows.
   const wrongBy = (r, R, max) => r >= max ? r - 1 : Math.max(0, r + R.pick([-1, 1])) || r + 1;
   // Evaluate: a forest friend claims something. Is it true?
@@ -73,11 +75,11 @@
   // ---- groups, multiplying, sharing -------------------------------------------------------------
   G.groups = (p, d, R) => { const a = R.pick(p.tables), b = R.int(2, d > .5 ? 5 : 3), it = thing(R), r = a * b;
     return numPick(p.see ? t('{b} bags with {a} in each. How many altogether?', { b, a }) : t('What is {b} times {a}?', { b, a }), p.see ? { t: 'groups', g: Array(b).fill(a), item: it, bag: true, tap: true } : eq(b, '×', a, '=', '?'), r, 1, 5 * Math.max(...p.tables), d, R,
-      { must: [a + b, r - a, r + a], why: { [a + b]: p.why }, hint: t('Jump by {a}: {x}.', { a, x: [...Array(b)].map((_, i) => a * (i + 1)).join(', ') }), help: { t: 'groups', g: Array(b).fill(a), item: 'dot', bag: true }, after: t('{b} times {a} is {r}.', { b, a, r }) }); };
+      { must: [a + b, r - a, r + a], why: slip(r, p.why, a + b), hint: t('Jump by {a}: {x}.', { a, x: [...Array(b)].map((_, i) => a * (i + 1)).join(', ') }), help: { t: 'groups', g: Array(b).fill(a), item: 'dot', bag: true }, after: t('{b} times {a} is {r}.', { b, a, r }) }); };
   G.sameadd = (p, d, R) => { const a = R.pick(p.tables), b = R.int(a === 2 ? 3 : 2, 4); return pick(t('Which makes just as many?'), eq(b, '×', a), eq(...Array(b).fill(a).flatMap((x, i) => i ? ['+', x] : [x])), [eq(b, '+', a), eq(...Array(b + 1).fill(a).flatMap((x, i) => i ? ['+', x] : [x]))], R, { hint: t('{b} lots of {a}.', { b, a }) }); };
   G.share = (p, d, R) => { const k = d > .5 ? R.int(2, 3) : 2, e = R.int(1, Math.max(2, Math.floor(p.max / k))), it = thing(R), n = k * e;
     return { type: 'give', share: true, say: t('Share out {things} so everyone gets the same. Nothing may be left over.', { things: KV.cnt(n, it) }), item: it, pool: n, baskets: Array(k).fill(0).map(() => ({ want: e })), guess: .1, hint: t('Give one to each, then one more each.'), after: t('{n} shared by {k} is {e}.', { n, k, e }) }; };
-  G.div = (p, d, R) => { const b = R.pick(p.by || [2]), r = R.int(1, d > .5 ? 5 : 4), a = b * r; return numPick(t('What is {a} divided by {b}?', { a, b }), eq(a, '÷', b, '=', '?'), r, 1, 10, d, R, { must: [b, a - b], hint: t('Split {a} into {b} equal piles.', { a, b }), help: { t: 'groups', g: Array(b).fill(r), item: 'dot', bag: true }, after: t('{a} divided by {b} is {r}.', { a, b, r }) }); };
+  G.div = (p, d, R) => { const b = R.pick(p.by || [2]), r = R.int(1, d > .5 ? 5 : 4), a = b * r; return numPick(t('What is {a} divided by {b}?', { a, b }), eq(a, '÷', b, '=', '?'), r, 1, 10, d, R, { must: [b, a - b], why: slip(r, p.why, b, a - b), hint: t('Split {a} into {b} equal piles.', { a, b }), help: { t: 'groups', g: Array(b).fill(r), item: 'dot', bag: true }, after: t('{a} divided by {b} is {r}.', { a, b, r }) }); };
   G.fair = (p, d, R) => { const truth = R.f() < .5, k = R.int(2, 3), e = R.int(2, 4), g = Array(k).fill(e); if (!truth) g[R.int(0, k - 1)] += R.pick([-1, 1]); return yes(t('Is this shared fairly?'), { t: 'groups', g, item: thing(R), bag: true, tap: true }, truth, R, { hint: t('Count each bag.') }); };
 
   // ---- shape, pattern, order, code ----------------------------------------------------------------
@@ -176,7 +178,7 @@
   // `tools` are the ways of answering this learner has earned; with them, number choices sometimes become typing.
   KV.puzzle = (step, d, R, tools = []) => { const k = G[step.g](step, d, R), num = o => o.v.t === 'text' && /^\d+$/.test(o.v.s), want = k.type === 'pick' && k.opts.find(o => o.ok).v.s;
     const extra = !step.typed && !step.foreign && step.b > 1 && d > .5 && want && k.opts.every(num) && tools.includes('pad') && R.f() < .5;
-    if ((step.typed || extra) && k.type === 'pick') { k.type = 'type'; k.want = k.opts.find(o => o.ok).v.s; k.why = null; delete k.opts; k.guess = .04; k.pad = step.pad || 9; }
+    if ((step.typed || extra) && k.type === 'pick') { k.type = 'type'; k.want = k.opts.find(o => o.ok).v.s; delete k.opts; k.guess = .04; k.pad = step.pad || 9; }
     return k; };
   // Ways of answering are keys too. Listening, tapping, sorting, drumming and tracing are there from the start; the rest
   // is earned. An island may use the tool it teaches. The engine never offers a step whose tool is still locked.

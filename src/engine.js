@@ -179,7 +179,7 @@
     nextStep(id) {
       const steps = KV.nodes[id].steps, s = this.st(id); let i = Math.min(s.r, steps.length - 1);
       if (s.missRep) { // just missed: show the same idea through another medium, no harder than now
-        const alt = steps.map((_, j) => j).filter(j => j <= i && steps[j].rep !== s.missRep);
+        const alt = steps.map((_, j) => j).filter(j => j <= i && steps[j].rep !== s.missRep && this.canUse(id, steps[j]));
         if (alt.length) i = alt[alt.length - 1]; else i = Math.max(0, i - 1);
       }
       // A key is earned by doing, not by recognising: if only that is missing, ask for it.
@@ -231,7 +231,7 @@
       if (s.k < 2 && solid && s.n >= 4 && (s.b & need) === need && (s.m || !n.steps.some(KV.makes))) { s.k = 2; s.g = 0; s.iv = 0; s.due = this.now() + IV[0] * DAY; ev.key = true; this.write(id, { ok: 1 }, 'k'); for (const q of n.needs) if (KV.nodes[q].pack.id !== n.pack.id && this.st(q).k === 2) this.better(q, 1024, ev); if (this.s.detour && this.key(this.s.detour.from) === this.key(id)) this.s.detour = null; } // no helper needed any more
       const det = this.s.detour;
       if (det && this.isShaky(id) && solid && --det.left <= 0) { ev.back = det.from; this.s.detour = null; Object.assign(this.st(det.from), { rec: [], d: .1, r: 0, missRep: null }); }
-      else if (!det && (s.k < 2 || this.dusty(id)) && s.rec.length >= 4 && s.rec.filter(x => !x).length >= 3) ev.detour = this.startDetour(id);
+      else if (!res.ok && !det && (s.k < 2 || this.dusty(id)) && s.rec.length >= 4 && s.rec.filter(x => !x).length >= 3) ev.detour = this.startDetour(id);
       return ev;
     }
 
