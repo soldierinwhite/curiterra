@@ -3,7 +3,7 @@
 Learning as an open world. Every idea is an island behind a gate, and the gate opens with the keys of the ideas it
 rests on: numbers open addition, addition opens multiplication. Win a key and something new grows on the island.
 
-**Play:** https://soldierinwhite.github.io/keyworld/ in a browser with WebGL2, best on a computer. The exercises also fit a
+**Play:** https://soldierinwhite.github.io/curiterra/ in a browser with WebGL2, best on a computer. The exercises also fit a
 phone held upright, but speed on real phones and tablets has not been tried yet. Or open `index.html` from a copy of this
 repository, or share the single file `dist/curiterra.html`. Nothing to install.
 

@@ -1,9 +1,9 @@
 # Work in progress
 
 What is being done right now, what was decided on the way, and what is left. Kept up to date so that anybody, person or AI, can carry on
-from here. Last change: 26 December 2026. When something is finished and described elsewhere, remove it from this page.
+from here. Last change: 27 December 2026. When something is finished and described elsewhere, remove it from this page.
 
-## This round (not on the live page yet: ask the owner before pushing to `main`)
+## This round (live since 27 December 2026 at https://soldierinwhite.github.io/curiterra/; ask the owner before pushing to `main`)
 
 - [x] **Light, water, trees and grass** (rounds 1 to 5 of [GRAPHICS.md](GRAPHICS.md)): `src/shaders.js` is new, `gl.js`, `models.js` and `world.js` are rewritten in part.
       Look with `python tools/shot.py out/x`, time with `--time --chip low|high`.
