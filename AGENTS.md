@@ -9,7 +9,7 @@ dependencies and no build step while developing.
 |---|---|
 | Play | open `index.html`, or `python -m http.server 8417` and visit `http://localhost:8417` |
 | Tests | open `tests.html` (add `#graph`, `#hidden`, `#puzzles`, `#extra`, `#texts`, `#lessons`, `#saves`, `#merge`, `#masters`, `#tunes`, `#worlds`, `#world` or `#learners` for one part; `#world,sv` for one language) |
-| Verifiers | open `verify.html` (`#answers,sv`, `#help`, `#wrong`, `#visits`, `#laws`, `#laws,dust` for one part) |
+| Verifiers | open `verify.html` (`#answers,sv`, `#help`, `#wrong`, `#visits`, `#visits,hands`, `#laws`, `#laws,dust` for one part) |
 | Look at every puzzle as a sheet of pictures | `verify/sheet.html#sv,0` |
 | Missing translations | `python build.py --check` |
 | One-file game | `python build.py` writes `dist/curiterra.html` |
