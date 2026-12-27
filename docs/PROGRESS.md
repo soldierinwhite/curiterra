@@ -3,7 +3,7 @@
 What is being done right now, what was decided on the way, and what is left. Kept up to date so that anybody, person or AI, can carry on
 from here. Last change: 27 December 2026. When something is finished and described elsewhere, remove it from this page.
 
-## This round (live since 27 December 2026 at https://soldierinwhite.github.io/curiterra/; ask the owner before pushing to `main`)
+## First round (live since 27 December 2026 at https://soldierinwhite.github.io/curiterra/; ask the owner before pushing to `main`)
 
 - [x] **Light, water, trees and grass** (rounds 1 to 5 of [GRAPHICS.md](GRAPHICS.md)): `src/shaders.js` is new, `gl.js`, `models.js` and `world.js` are rewritten in part.
       Look with `python tools/shot.py out/x`, time with `--time --chip low|high`.
@@ -35,7 +35,7 @@ from here. Last change: 27 December 2026. When something is finished and describ
 - [x] Independent review of all this: 67 confirmed findings, all mended except what waits for sync (clocks of two devices, noted in ACCOUNTS.md) and the
       journey button on the map, which belongs to the first new world. New tests hold most of them in place.
 
-## On this computer, not live (wait for the owner's yes before pushing)
+## Second round (live since 27 December 2026)
 
 - [x] **Computer islands** `dig.point`, `dig.drag`, `dig.scroll` (asked for by the owner), playable with a mouse or a touchpad, nine puzzles and three films. On a tablet they are left out of
       Lysa's suggestions, and the host says why. Pictures show mouse and touchpad side by side, since a browser cannot tell them apart. Solved by somebody who had not
