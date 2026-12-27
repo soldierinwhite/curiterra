@@ -59,15 +59,29 @@ loudness for all; pace 130. In the game, sound must stay on between lines and no
 **Cast**, approved by the owner after a third hearing ("sounds right"): Sofie is Lysa everywhere (Dragon, heat 1, rate 130). The hosts are of two kinds: big and deep (Grant, rate 114, pitch -1.5) and small and
 quick (Mattias, rate 135, pitch +2). `voice.CAST` holds the settings. Each line is made once, by whoever says it. Letter sounds and words to read stay in one voice.
 
-**English and Afrikaans** (`python tools/voice.py scene --lang en|af|sv` makes a page with one scene and several candidates for each part). Not chosen yet:
+**English and Afrikaans** (`python tools/voice.py scene --lang en|af|sv` makes a page with one scene and several candidates for each part). Chosen so far: Ada as the English Lysa and Adri as the Afrikaans one. For the rest the first of each is a proposal:
 
 | Part | English | Afrikaans |
 |---|---|---|
-| Lysa | Emily, Emily (joyful), Sonia, Ada, Leah (South African) | Adri, Leah, Sofie |
+| Lysa | Ada, Emily, Emily (joyful), Sonia, Leah (South African) | Adri, Leah, Sofie |
 | big host | Harry, Ollie, Luke (South African) | Willem, deep or as he is |
 | small host | Ryan, Ryan (freer), Luke (South African) | Willem, high; Adri, high |
 
 Azure has only two voices that are Afrikaans from the start, Adri and Willem. The others speak it as a second language, so somebody who grew up with Afrikaans has to judge them. For Afrikaans, a person at a microphone may well win.
+
+**The films, recorded** (27 December 2026, live since the same day). `python tools/voice.py films --lang sv|en|af` records every line and goes on where it stopped, `mend` finds
+recordings whose length does not fit their words and does them again, `pack` makes small mp3 files (40 kbit/s) and `out/voices/films-<lang>.html`, a page that plays every film. The game plays them from `src/voice/`; the untouched sound lies in `out/`, on the computer where it was made.
+
+| | Lines | Speech | Size | Voice | Checked by machine |
+|---|---|---|---|---|---|
+| Swedish | 1,773 | 86 min | 26 MB | Sofie | lengths all fit; the words are being checked. Held-out sounds (*sssol*) and names of letters need an ear |
+| English | 1,298 | 64 min | 19 MB | Ada, **chosen by the owner** after comparing four | the same service listened to every line and heard the right words. She had doubled or lost a word in about twenty lines ("come come"), which were done again |
+| Afrikaans | 1,336 | 64 min | 19 MB | Adri, **chosen by the owner** after listening | lengths all fit; the words are being checked |
+
+In the other languages' films the English words are Ada's too. Emily was tried first and was unreliable: one line in five had to be done again. Her recordings lie in `out/voices/films/en/raw-emily`, unused.
+
+**Cost.** The marks around each line (pace, pause, language) are counted
+like words; `--most` stops at a number of characters. All of this took about 800,000 characters, some 16 dollars at 22 dollars a million (15 for Adri), and about 2 dollars for listening.
 
 **In the game.** `KV.Sound.ask(text)` is for what belongs to the exercise: the question, the names of the choices, what was wrong, thank you. The host of the island says it. `KV.Sound.say(text)` is Lysa: counting, hints,
 showing, films, home. `S.role(id)` says whether a host is `big` or `small`; it follows from the island and never changes. Recordings for hosts are given with `KV.voice(lang, lines, from, 'big')`; a line that
@@ -85,7 +99,18 @@ The key and the region are read from `CURITERRA_SPEECH_KEY` and `CURITERRA_SPEEC
 4. **Letter sounds and single words by a person**, with `record.html`. Synthetic voices are at their worst where a child who learns to read needs them to be right.
 5. A sentence without a recording uses the device's voice, as now, so it can be done bit by bit.
 
-To settle before anything is released: whether sound from Azure may be passed on under this game's open licence (ask Microsoft), a written yes from whoever lends their voice, and never a copy of a
+**What Microsoft's terms say** (read 27 December 2026; not legal advice).
+
+- [Product terms](https://www.microsoft.com/licensing/terms/productoffering/MicrosoftAzure/MCA), under Foundry Tools: customers of the paid tier may use the sound of prebuilt neural voices, also commercially.
+- The same place: we may not let others use the sound to make or train a competing service. GPL and CC BY allow every use, so **the recordings cannot be given out under the game's own licence**. They would have to lie
+  beside it, with a notice of their own (`src/voice/NOTICE.md`; the exception is in AGENTS.md, "Outside material").
+- **Previews.** [The list of voices](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts) marks these as public preview: Sofie (Dragon, all our Swedish films), Grant, Emily, Harry, Sonia (HD), Leah (Dragon),
+  Ryan (HD). [The preview terms](https://azure.microsoft.com/en-us/support/legal/preview-supplemental-terms/) say that previews of generative AI are not meant for production. **That is no ban**: we found no text that forbids publishing the sound.
+  The same page does forbid live use for another kind, "early access previews", and these voices are not called that. [The general terms](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all) only say that a preview has no
+  guarantees and may change or disappear, and that what generative services make belongs to the customer. Whether finished sound files count as production is not said; [two answers on Microsoft's forum](https://learn.microsoft.com/en-us/answers/questions/6024221/can-pre-generated-mai-voice-2-1-preview-audio-be-p) disagree. Not marked: Adri, Willem, Mattias, Ada and Ollie (HD), Luke, and the ordinary Sofie, Hillevi, Sonia, Ryan and Leah.
+- [The code of conduct](https://learn.microsoft.com/en-us/legal/ai-code-of-conduct) asks us to say that the voices are made by a computer; [for young children, to their parents](https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/speech-service/text-to-speech/concepts-disclosure-patterns). The grown-ups' page is the place.
+
+The owner decided on 27 December 2026 to use the recordings, also those by preview voices, since the game plays finished files and never uses the service. For voices of people: a written yes from whoever lends their voice, and never a copy of a
 child's voice.
 
 ## What only the owner can do

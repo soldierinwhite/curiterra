@@ -1264,5 +1264,6 @@ låda|boks|bokse|die boks||B|1|`,
     'Arrow down': 'Pyl ondertoe',
     'Arrow to the left': 'Pyl na links',
     'Arrow up': 'Pyl boontoe',
+    'In the films Lysa speaks with a voice made by a computer, called {name}. No person has recorded it. It was made beforehand, so nothing is sent anywhere.': 'In die films praat Lysa met ’n stem wat deur ’n rekenaar gemaak is en {name} heet. Geen mens het dit opgeneem nie. Dit is vooraf gemaak, so niks word êrens heen gestuur nie.',
   },
 });

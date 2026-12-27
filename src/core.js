@@ -28,9 +28,10 @@ window.KV = {
   // Fetch one more script of our own, once. Works from a folder, from a web address and in the tests.
   use(src) { return (KV.used ||= {})[src] ||= new Promise(r => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = r; document.head.append(s); }); },
   // Recorded lines for one language, and who read them; see record.html. `role` is 'big' or 'small' for the hosts, nothing for Lysa.
-  // Each island has its own small file, src/voice/sv/num.add5.js, fetched when its lesson opens. KV.voices lists them.
+  // Each island has its own small file, src/voice/sv/num.add5.js, fetched when the player opens the island. KV.voices lists them, and KV.readers says who reads: { sv: { by, made: 'computer' } }.
+  // A film that says words of another language (English Bay) needs only those: they lie in `words`.
   voice(lang, lines, from, role) { const q = role ? lang + '.' + role : lang; KV.Sound.lines[q] = { ...KV.Sound.lines[q], ...lines }; },
-  voicesFor(id) { return Promise.all([KV.lang, 'en'].flatMap(l => ['common', id].filter(f => KV.voices?.[l]?.includes(f)).map(f => KV.use(`src/voice/${l}/${f}.js`)))); },
+  voicesFor(id) { const want = [...['common', id].map(f => [KV.lang, f]), ...KV.Film.tongues(id).filter(l => l !== KV.lang).flatMap(l => (KV.voices?.[l]?.includes('words') ? ['words'] : ['common', id]).map(f => [l, f]))]; return Promise.all(want.filter(([l, f]) => KV.voices?.[l]?.includes(f)).map(([l, f]) => KV.use(`src/voice/${l}/${f}.js`))); },
   esc(s) { return String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'); },
   clamp(x, a, b) { return Math.max(a, Math.min(b, x)); },
 

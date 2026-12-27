@@ -16,7 +16,7 @@ After the first release these are settled. Tests guard each of them (`tests.html
 | What grew stays | The wonder on an island follows from the island's own id, not from its place in a list |
 | No locked skill is needed | Needs may name a role, such as `read.sentences`. Where a language has no island for it yet, the idea waits in the mist |
 | Nothing leaves the device by itself | Everything that could send something asks `KV.may(kind)` first. It is off until a grown-up allows it on that device |
-| The game stays free | Code under GPL-3.0-or-later. Material from elsewhere carries `from: { by, licence, source }`, and only listed licences are accepted |
+| The game stays free | Code under GPL-3.0-or-later. Material from elsewhere carries `from: { by, licence, source }`, and only listed licences are accepted. Computer voices are the one exception, beside the game with a notice of their own (`src/voice/NOTICE.md`) |
 
 ## The layers
 

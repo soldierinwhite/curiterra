@@ -34,7 +34,8 @@ repository, or share the single file `dist/curiterra.html`. Nothing to install.
 
 **For grown-ups:** hold the person button for a moment to see progress, a map through time, tips for home and settings.
 
-**Voice:** the game needs one, because small children cannot read. Until people have recorded the lines, it uses the voices on your device, and the
+**Voice:** the game needs one, because small children cannot read. The films are read by a computer voice that was made beforehand,
+in Swedish, English and Afrikaans. For everything else, until people have recorded the lines, it uses the voices on your device, and the
 start page says so if there is none for the language. For Swedish on Windows: Settings → Time & language → Speech → Add
 voices → Swedish. To lend Lysa your own voice, open `record.html`.
 
@@ -55,3 +56,5 @@ Every key and what it opens, for looking up: [data/keys.json](data/keys.json).
 
 Free for everyone, under the [GNU General Public License, version 3](LICENSE) or any later version. You may play it, share it, change it
 and build on it. If you share something built from it, you share its source under the same licence, so that it stays free for the next person.
+
+The recorded voices in `src/voice/` are not under that licence. They are made by a computer and have a [notice of their own](src/voice/NOTICE.md). The game works without them.

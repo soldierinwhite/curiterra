@@ -75,8 +75,11 @@ def have(code):
     s = read(f'src/locales/{code}.js')
     return {un(k) for k in re.findall(r"^\s*'((?:[^'\\]|\\.)*)': '(?!',)", s, re.M)}  # an empty text is a missing one
 
+def reader(l, files):  # what the last line of a recording says about it
+    return json.loads(re.search(r', (\{[^{}]*\})\);\s*$', read(f'src/voice/{l}/{files[0]}.js'))[1])
+
 def bundle():
-    h = read('index.html')
+    h = read('index.html').replace('<script src="src/voices.js"></script>\n', '')  # the recordings are files of their own, so the one-file game speaks with the voice of the device
     h = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n', '', h)  # one file has no address of its own to allow
     h = h.replace('<link rel="stylesheet" href="src/style.css">', lambda_css())
     h = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>\n' + read(m[1]).replace('</script', '<\\/script') + '\n</script>', h)
@@ -134,6 +137,6 @@ if __name__ == '__main__':
         sys.exit()
     if '--voice' in sys.argv:
         have_v = {d.name: sorted(f.stem for f in d.glob('*.js')) for d in sorted((ROOT / 'src/voice').glob('*')) if d.is_dir()}
-        (ROOT / 'src/voices.js').write_text("// Which islands have recorded voices. Written by build.py --voice; the files are fetched when a lesson opens.\n'use strict';\nKV.voices = " + json.dumps(have_v) + ';\n', encoding='utf8', newline='\n')
+        (ROOT / 'src/voices.js').write_text("// Which islands have recorded voices. Written by build.py --voice; the files are fetched when a lesson opens.\n'use strict';\nKV.voices = " + json.dumps(have_v) + ';\n// Who reads, and whether it is a person or a computer.\nKV.readers = ' + json.dumps({l: reader(l, f) for l, f in have_v.items() if f}) + ';\n', encoding='utf8', newline='\n')
         print('Recordings in use:', sum(map(len, have_v.values())) or 'none')
     bundle()

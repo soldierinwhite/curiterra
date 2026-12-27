@@ -26,8 +26,11 @@
     // `any` looks at them all, `low` prefers a man's voice among those that are equally good.
     voiceFor(l, any, low) { load(); const code = (KV.L[l]?.speech || l).toLowerCase(), base = code.split('-')[0], rank = v => (/natural|online|premium|enhanced|siri/i.test(v.name) ? 4 : 0) + (v.lang.toLowerCase().replace('_', '-') === code ? 1 : 0) + ((low ? MAN : WOMAN).test(v.name) ? .5 : 0); return voices.filter(v => v.lang.toLowerCase().split(/[-_]/)[0] === base && (any || v.localService !== false || KV.may('voice'))).sort((a, b) => rank(b) - rank(a))[0] || null; },
     hasVoice(l) { return !!this.voiceFor(l) || !!claude && KV.may('voice'); },
-    // Will a child hear what is said? No when the sound is off, when there is no voice, or when the voice has turned out to be silent. Then the words are shown, for whoever sits beside.
-    dumb: false, audible(l) { return !this.mute && !this.dumb && (this.hasVoice(l) || !!Object.keys(this.lines[l] || {}).length); },
+    // Is there a recording of the whole of this? `text` as in say().
+    recorded(text, l = KV.lang) { return (Array.isArray(text) ? text : [{ s: String(text) }]).filter(p => /[\p{L}\p{N}]/u.test(p.s)).every(p => this.lines[p.lang || l]?.[p.s.trim()]); },
+    // Will a child hear what is said in an exercise? No when the sound is off, when there is no voice, or when the voice has turned out to be silent. Then the words are shown, for whoever sits beside.
+    // That some films are recorded does not help here: a recording counts only for its own sentence.
+    dumb: false, audible(l) { return !this.mute && !this.dumb && this.hasVoice(l); },
     // Is there a better voice that would need the internet?
     better(l) { const best = this.voiceFor(l, 1); return !!best && best.localService === false && !KV.may('voice') || !best && !!claude && !KV.may('voice'); },
     // The music steps back while Lysa speaks. It returns a little later, so that it does not swell between two sentences.
@@ -36,7 +39,7 @@
     // Optional spoken answers. Some browsers do this through an online service, so a grown-up switches it on.
     canListen: !!(window.SpeechRecognition || window.webkitSpeechRecognition),
     listen(l) { this.stop(); this.level(.03); return new Promise(r => { try { const x = new (window.SpeechRecognition || webkitSpeechRecognition)(); x.lang = KV.L[l].speech; x.maxAlternatives = 5; x.interimResults = false; x.onresult = e => r([...e.results[0]].map(a => a.transcript)); x.onerror = e => r(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? null : []); x.onend = () => r([]); x.start(); setTimeout(() => { try { x.stop(); } catch { } }, 7000); } catch { r(null); } }).finally(() => this.level(.5, .3, .6)); },
-    // Recorded lines, spoken by a real person: { sv: { 'the exact sentence': audio address } }. Made with record.html.
+    // Recorded lines, spoken by a person (record.html) or made by a computer beforehand (tools/voice.py): { sv: { 'the exact sentence': audio address } }.
     // What a host says lies under 'sv.big' and 'sv.small'.
     lines: {}, async play1(src) { const me = seq; if (ac?.state === 'running') { let b; try { const d = /^data:[^,]*;base64,(.*)$/s.exec(src); b = await ac.decodeAudioData(d ? Uint8Array.from(atob(d[1]), c => c.charCodeAt(0)).buffer : await (await fetch(src)).arrayBuffer()); } catch { } /* recordings lie in the file as text: nothing is fetched */ if (me !== seq) return; if (b) return new Promise(r => { const n = ac.createBufferSource(); n.buffer = b; n.connect(ac.destination); n.onended = () => r(); this.a = { pause() { try { n.stop(); } catch { } r(); } }; n.start(ac.currentTime + .03); }); }
       return new Promise((r, no) => { const a = this.a = new Audio(src); a.onended = () => r(); a.onerror = no; a.onpause = () => r(); a.play().catch(no); }); },

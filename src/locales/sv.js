@@ -1398,5 +1398,6 @@ låda|låda|lådor|lådan|en|L|2|`,
     'Arrow down': 'Pil nedåt',
     'Arrow to the left': 'Pil åt vänster',
     'Arrow up': 'Pil uppåt',
+    'In the films Lysa speaks with a voice made by a computer, called {name}. No person has recorded it. It was made beforehand, so nothing is sent anywhere.': 'I filmerna talar Lysa med en röst som är gjord av en dator och heter {name}. Ingen människa har läst in den. Den är gjord i förväg, så ingenting skickas någonstans.',
   },
 });

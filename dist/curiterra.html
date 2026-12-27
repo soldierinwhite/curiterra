@@ -179,9 +179,10 @@ window.KV = {
   // Fetch one more script of our own, once. Works from a folder, from a web address and in the tests.
   use(src) { return (KV.used ||= {})[src] ||= new Promise(r => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = r; document.head.append(s); }); },
   // Recorded lines for one language, and who read them; see record.html. `role` is 'big' or 'small' for the hosts, nothing for Lysa.
-  // Each island has its own small file, src/voice/sv/num.add5.js, fetched when its lesson opens. KV.voices lists them.
+  // Each island has its own small file, src/voice/sv/num.add5.js, fetched when the player opens the island. KV.voices lists them, and KV.readers says who reads: { sv: { by, made: 'computer' } }.
+  // A film that says words of another language (English Bay) needs only those: they lie in `words`.
   voice(lang, lines, from, role) { const q = role ? lang + '.' + role : lang; KV.Sound.lines[q] = { ...KV.Sound.lines[q], ...lines }; },
-  voicesFor(id) { return Promise.all([KV.lang, 'en'].flatMap(l => ['common', id].filter(f => KV.voices?.[l]?.includes(f)).map(f => KV.use(`src/voice/${l}/${f}.js`)))); },
+  voicesFor(id) { const want = [...['common', id].map(f => [KV.lang, f]), ...KV.Film.tongues(id).filter(l => l !== KV.lang).flatMap(l => (KV.voices?.[l]?.includes('words') ? ['words'] : ['common', id]).map(f => [l, f]))]; return Promise.all(want.filter(([l, f]) => KV.voices?.[l]?.includes(f)).map(([l, f]) => KV.use(`src/voice/${l}/${f}.js`))); },
   esc(s) { return String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'); },
   clamp(x, a, b) { return Math.max(a, Math.min(b, x)); },
 
@@ -1802,6 +1803,7 @@ låda|låda|lådor|lådan|en|L|2|`,
     'Arrow down': 'Pil nedåt',
     'Arrow to the left': 'Pil åt vänster',
     'Arrow up': 'Pil uppåt',
+    'In the films Lysa speaks with a voice made by a computer, called {name}. No person has recorded it. It was made beforehand, so nothing is sent anywhere.': 'I filmerna talar Lysa med en röst som är gjord av en dator och heter {name}. Ingen människa har läst in den. Den är gjord i förväg, så ingenting skickas någonstans.',
   },
 });
 
@@ -3177,6 +3179,7 @@ låda|boks|bokse|die boks||B|1|`,
     'Arrow down': 'Pyl ondertoe',
     'Arrow to the left': 'Pyl na links',
     'Arrow up': 'Pyl boontoe',
+    'In the films Lysa speaks with a voice made by a computer, called {name}. No person has recorded it. It was made beforehand, so nothing is sent anywhere.': 'In die films praat Lysa met ’n stem wat deur ’n rekenaar gemaak is en {name} heet. Geen mens het dit opgeneem nie. Dit is vooraf gemaak, so niks word êrens heen gestuur nie.',
   },
 });
 
@@ -4356,8 +4359,11 @@ KV.pack({
     // `any` looks at them all, `low` prefers a man's voice among those that are equally good.
     voiceFor(l, any, low) { load(); const code = (KV.L[l]?.speech || l).toLowerCase(), base = code.split('-')[0], rank = v => (/natural|online|premium|enhanced|siri/i.test(v.name) ? 4 : 0) + (v.lang.toLowerCase().replace('_', '-') === code ? 1 : 0) + ((low ? MAN : WOMAN).test(v.name) ? .5 : 0); return voices.filter(v => v.lang.toLowerCase().split(/[-_]/)[0] === base && (any || v.localService !== false || KV.may('voice'))).sort((a, b) => rank(b) - rank(a))[0] || null; },
     hasVoice(l) { return !!this.voiceFor(l) || !!claude && KV.may('voice'); },
-    // Will a child hear what is said? No when the sound is off, when there is no voice, or when the voice has turned out to be silent. Then the words are shown, for whoever sits beside.
-    dumb: false, audible(l) { return !this.mute && !this.dumb && (this.hasVoice(l) || !!Object.keys(this.lines[l] || {}).length); },
+    // Is there a recording of the whole of this? `text` as in say().
+    recorded(text, l = KV.lang) { return (Array.isArray(text) ? text : [{ s: String(text) }]).filter(p => /[\p{L}\p{N}]/u.test(p.s)).every(p => this.lines[p.lang || l]?.[p.s.trim()]); },
+    // Will a child hear what is said in an exercise? No when the sound is off, when there is no voice, or when the voice has turned out to be silent. Then the words are shown, for whoever sits beside.
+    // That some films are recorded does not help here: a recording counts only for its own sentence.
+    dumb: false, audible(l) { return !this.mute && !this.dumb && this.hasVoice(l); },
     // Is there a better voice that would need the internet?
     better(l) { const best = this.voiceFor(l, 1); return !!best && best.localService === false && !KV.may('voice') || !best && !!claude && !KV.may('voice'); },
     // The music steps back while Lysa speaks. It returns a little later, so that it does not swell between two sentences.
@@ -4366,7 +4372,7 @@ KV.pack({
     // Optional spoken answers. Some browsers do this through an online service, so a grown-up switches it on.
     canListen: !!(window.SpeechRecognition || window.webkitSpeechRecognition),
     listen(l) { this.stop(); this.level(.03); return new Promise(r => { try { const x = new (window.SpeechRecognition || webkitSpeechRecognition)(); x.lang = KV.L[l].speech; x.maxAlternatives = 5; x.interimResults = false; x.onresult = e => r([...e.results[0]].map(a => a.transcript)); x.onerror = e => r(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? null : []); x.onend = () => r([]); x.start(); setTimeout(() => { try { x.stop(); } catch { } }, 7000); } catch { r(null); } }).finally(() => this.level(.5, .3, .6)); },
-    // Recorded lines, spoken by a real person: { sv: { 'the exact sentence': audio address } }. Made with record.html.
+    // Recorded lines, spoken by a person (record.html) or made by a computer beforehand (tools/voice.py): { sv: { 'the exact sentence': audio address } }.
     // What a host says lies under 'sv.big' and 'sv.small'.
     lines: {}, async play1(src) { const me = seq; if (ac?.state === 'running') { let b; try { const d = /^data:[^,]*;base64,(.*)$/s.exec(src); b = await ac.decodeAudioData(d ? Uint8Array.from(atob(d[1]), c => c.charCodeAt(0)).buffer : await (await fetch(src)).arrayBuffer()); } catch { } /* recordings lie in the file as text: nothing is fetched */ if (me !== seq) return; if (b) return new Promise(r => { const n = ac.createBufferSource(); n.buffer = b; n.connect(ac.destination); n.onended = () => r(); this.a = { pause() { try { n.stop(); } catch { } r(); } }; n.start(ac.currentTime + .03); }); }
       return new Promise((r, no) => { const a = this.a = new Audio(src); a.onended = () => r(); a.onerror = no; a.onpause = () => r(); a.play().catch(no); }); },
@@ -4385,12 +4391,6 @@ KV.pack({
   KV.service({ id: 'voice', name: 'A better voice for Lysa', about: 'Everything Lysa says is sent to the voice service of the browser, for example puzzles and how many keys there are. The player’s name is never sent.' });
   KV.service({ id: 'listen', name: 'Answer by voice', ready: () => S.canListen, cannot: 'This browser cannot recognise speech.', about: 'Adds a microphone button. It listens only when pressed, and a misheard answer never counts as wrong. Some browsers send the sound to an online service to recognise it.' });
 })();
-
-</script>
-<script>
-// Which islands have recorded voices. Written by build.py --voice; the files are fetched when a lesson opens.
-'use strict';
-KV.voices = {};
 
 </script>
 <script>
@@ -4510,6 +4510,8 @@ KV.voices = {};
   // Every line that lessons speak in one language, for recording: [{ s, name }].
   // `id` is the island a line belongs to; a line that several islands share belongs to 'common'.
   F.lines = l => { KV.load(l); const seen = new Map(), out = []; for (const f of F.all()) for (let n = 0, id = F.isle(f); n < F.versions(f); n++) for (const b of F.beats(f, n)) { const w = F.words(b).say; for (const p of Array.isArray(w) ? w : [{ s: w }]) { const s = p.s.trim(); if ((p.lang || l) !== l) continue; const o = seen.get(s); if (o) { if (o.id !== id) o.id = 'common'; } else { const o = { s, id, name: KV.t(KV.nodes[id].name) }; seen.set(s, o); out.push(o); } } } return out; };
+  // Other languages that the films of an island say words in.
+  F.tongues = id => [...new Set([id, id + '~2'].filter(f => F.of[f]).flatMap(f => F.beats(f, 0)).filter(b => b.en).map(() => 'en'))];
   // The whole stage after each beat, as plain data: used to draw, to test and to look at a film as still pictures.
   F.frames = (id, n) => { let on = {}; return F.beats(id, n).map(b => { if (b.fresh) on = {}; on = { ...on }; for (const k in on) on[k] = { ...on[k], fx: undefined }; for (const [k, v] of Object.entries(b.put || {})) { if (!v) { delete on[k]; continue; } const [l, x, y, s, o] = v, was = on[k] || {}; on[k] = { ...was, ...o, look: l || was.look, x: x ?? was.x, y: y ?? was.y, s: s ?? was.s, fx: o?.fx }; } return { on, beat: b }; }); };
   F.paint = (stage, f) => { const has = {}; stage.querySelectorAll('.act').forEach(a => { if (!a.classList.contains('bye')) has[a.dataset.k] = a; });
@@ -4523,11 +4525,11 @@ KV.voices = {};
   F.LYSA = LYSA;
   // Play a film from start to end. Resolves true when it was watched or skipped, false when the player left.
   let run = 0; F.close = () => { run++; const h = el('film'); if (h && !h.hidden) { h.hidden = true; h.innerHTML = ''; S.stop(); } };
-  F.play = async (id, version = 0) => { if (!F.of[id]) return true; F.close(); const me = ++run, h = el('film'), n = KV.nodes[F.isle(id)], fr = F.frames(id, version); let skip, again; await Promise.race([KV.voicesFor(n.id), wait(1500)]); if (me !== run) return false; h.style.setProperty('--c', n.pack.colour);
+  F.play = async (id, version = 0) => { if (!F.of[id]) return true; F.close(); const me = ++run, h = el('film'), n = KV.nodes[F.isle(id)], fr = F.frames(id, version); let skip, again; await Promise.race([KV.voicesFor(n.id), wait(4000)]); if (me !== run) return false; h.style.setProperty('--c', n.pack.colour);
     h.innerHTML = `<div class="cinema"><div class="stage3"><div class="hill a"></div><div class="hill b"></div><i class="cloud"></i><i class="cloud two"></i><div class="lysa">${LYSA}</div></div><p class="cap" aria-live="polite"></p><div class="reel"><button type="button" class="round" data-a="again" aria-label="${e(KV.t('Listen again'))}">${KV.icon('undo')}</button><div class="bar3"><i></i></div><button type="button" class="go" data-a="skip" aria-label="${e(KV.t('Continue'))}">${KV.icon('right')}</button></div></div>`; h.hidden = false;
     const stage = h.querySelector('.stage3'), cap = h.querySelector('.cap'), bar = h.querySelector('.bar3 i'), ly = h.querySelector('.lysa'), done = new Promise(r => { skip = () => r(true); }); h.querySelector('[data-a=skip]').onclick = () => { S.fx('tap'); skip(); }; h.querySelector('[data-a=again]').onclick = () => { S.fx('tap'); again = 1; S.stop(); };
     const roll = async () => { for (let i = 0; i < fr.length; i++) { if (me !== run) return false; const w = F.words(fr[i].beat); F.paint(stage, fr[i]); cap.textContent = w.cap; bar.style.width = (i + 1) / fr.length * 100 + '%'; ly.classList.add('talk'); if (fr[i].beat.n !== undefined) S.fx('pop', fr[i].beat.n - 1); await wait(180);
-        if (me !== run) return false; const t0 = Date.now(), quiet = S.mute || !S.hasVoice(KV.lang), least = fr[i].beat.n !== undefined ? 750 : quiet ? 900 + w.cap.length * 62 : 1500; await S.say(w.say); ly.classList.remove('talk'); while (!again && me === run && Date.now() - t0 < least) await wait(60); if (me !== run) return false; if (again) { again = 0; i = -1; stage.querySelectorAll('.act').forEach(a => a.remove()); continue; } await wait(fr[i].beat.n !== undefined ? 60 : 320); } await wait(500); return true; };
+        if (me !== run) return false; const t0 = Date.now(), quiet = S.mute || !S.hasVoice(KV.lang) && !S.recorded(w.say), least = fr[i].beat.n !== undefined ? 750 : quiet ? 900 + w.cap.length * 62 : 1500; await S.say(w.say); ly.classList.remove('talk'); while (!again && me === run && Date.now() - t0 < least) await wait(60); if (me !== run) return false; if (again) { again = 0; i = -1; stage.querySelectorAll('.act').forEach(a => a.remove()); continue; } await wait(fr[i].beat.n !== undefined ? 60 : 320); } await wait(500); return true; };
     const ok = await Promise.race([done, roll()]); if (me !== run) return false; F.close(); return ok; };
 })();
 
@@ -7753,7 +7755,7 @@ KV.Stage.kinds.pop = {
   addEventListener('resize', () => Play.open && fit());
 
   const stones = (n, i, res) => el('qSteps').innerHTML = [...Array(n)].map((_, j) => `<i class="${j < i ? (res[j] ? 'ok' : 'tried') : j === i ? 'now' : ''}"></i>`).join('');
-  const openPanel = (id, colour) => { Play.open = true; S.host = id === 'hub' ? null : id; KV.World.quest = id; KV.World.mode = 'quest'; el('quest').style.setProperty('--c', colour); el('quest').hidden = false; document.body.classList.add('questing'); el('qFilm').hidden = !KV.Film.of[id]; el('qFilm').classList.remove('pulse'); el('qFilm').onclick = async () => { if (await lesson(id, 'any') && Play.open) Play.again?.(); }; };
+  const openPanel = (id, colour) => { Play.open = true; if (id !== 'hub') KV.voicesFor(id); /* fetched at once, so that it is there when a film begins */ S.host = id === 'hub' ? null : id; KV.World.quest = id; KV.World.mode = 'quest'; el('quest').style.setProperty('--c', colour); el('quest').hidden = false; document.body.classList.add('questing'); el('qFilm').hidden = !KV.Film.of[id]; el('qFilm').classList.remove('pulse'); el('qFilm').onclick = async () => { if (await lesson(id, 'any') && Play.open) Play.again?.(); }; };
   // Every showing is cast a little differently: other animals, things and numbers.
   // An island may have a second film, `id~2`, that explains the same idea with another picture. It is there for whoever got stuck; from then on the button shows them in turn.
   const lesson = async (id, which) => { const s = KV.eng?.s, n = f => s ? (s.films ||= {})[f] || 0 : 0, two = id + '~2', f = KV.Film.of[two] && (which === 2 || which === 'any' && n(two) && n(two) < n(id)) ? two : id, seen = n(f), ok = await KV.Film.play(f, seen); if (ok && s) { s.films[f] = seen + 1; KV.save(); } return ok; };
@@ -7948,6 +7950,7 @@ KV.Adult = (() => {
       <section class="set"><h2>${e(a('Settings'))}</h2><label>${e(a('Learning path'))}<select id="aPath"><option value="">${e(a('Everything'))}</option>${KV.active.filter(p => p.nodes.some(n => n.steps)).map(p => `<option value="${p.id}"${s.path === p.id ? ' selected' : ''}>${e(a(p.name))}</option>`).join('')}</select></label><label>${e(a('Puzzles per visit'))}<select id="aLen"><option value="">${e(a('By age'))}</option>${[3, 4, 5, 6, 8].map(n => `<option${s.len === n ? ' selected' : ''}>${n}</option>`).join('')}</select></label><label>${e(a('Age'))}<select id="aAge">${[...Array(16)].map((_, i) => i + 3).map(n => `<option${Math.min(18, eng.age) === n ? ' selected' : ''}>${n}</option>`).join('')}</select></label><h3>${e(a('May use the internet (this device)'))}</h3>${KV.services.map(v => { const ok = !v.ready || v.ready(); return `<label>${e(a(v.name))}<select data-out="${v.id}"${ok ? '' : ' disabled'}><option value="">${e(a('Off'))}</option><option value="1"${KV.may(v.id) ? ' selected' : ''}>${e(a('On'))}</option></select></label><p class="quiet">${e(a(ok ? v.about : v.cannot))}</p>`; }).join('')}
       <p><b>${e(a('Ways to answer so far'))}:</b> ${e([a('Listening and tapping'), ...KV.TOOLS.filter(x => eng.tools().includes(x.id)).map(x => a(x.name))].join(', '))}</p>
       <p class="voice">${e(KV.Sound.voiceFor(s.lang) ? a('Voice: {name}', { name: KV.Sound.voiceFor(s.lang).name }) : KV.Sound.hasVoice(s.lang) ? a('Voice: Claude') : a('No voice for this language is installed. Add one in the device’s speech settings, because children who cannot read need it.'))} <button type="button" class="txtb" id="aVoice">${e(a('Test the voice'))}</button></p>
+      ${KV.readers?.[s.lang]?.made === 'computer' ? `<p class="voice">${e(a('In the films Lysa speaks with a voice made by a computer, called {name}. No person has recorded it. It was made beforehand, so nothing is sent anywhere.', { name: KV.readers[s.lang].by }))}</p>` : ''}
       ${KV.unsaved() ? `<p class="warn">${e(a('Progress cannot be saved on this device right now. Save a backup file.'))}</p>` : ''}<div class="acts"><button type="button" id="aFile">${e(a('Save backup file'))}</button><button type="button" id="aCopy">${e(a('Copy backup code'))}</button><button type="button" data-re="">${e(a('Restart the whole journey'))}</button>${s.before ? `<button type="button" id="aUndo">${e(a('Undo last restart'))}</button>` : ''}<button type="button" id="aDel" class="bad">${e(a('Delete this player'))}</button></div><p id="aMsg" role="status"></p><p class="quiet">${e(a('Everything is saved only on this device. A backup file keeps it safe and moves a player to another device. Save one now and then, because some tablets clear pages that are not used for a week.'))} ${e(a('The backup contains the name, age and history.'))}</p></section></main><dialog id="aAsk"><p></p><div class="acts"><button type="button" value="n">${e(a('Cancel'))}</button><button type="button" value="y" class="bad"></button></div></dialog>`;
     host.hidden = false; host.scrollTop = 0; const $ = id => document.getElementById(id), msg = m => $('aMsg').textContent = m;
     const ask = (m, y) => new Promise(r => { const d = $('aAsk'); d.querySelector('p').textContent = m; const [n, k] = d.querySelectorAll('button'); k.textContent = y; n.onclick = () => { d.close(); r(false); }; k.onclick = () => { d.close(); r(true); }; d.oncancel = () => r(false); d.showModal(); });
@@ -8022,7 +8025,7 @@ KV.Adult = (() => {
     if (me.age < 5 && !me.warm) { await P.warmup(); me.warm = 1; if (KV.me !== me || W.mode === 'title') return; KV.save(); }
     const got = await P.place(eng); if (!got) { if (KV.me === me && W.mode === 'play' && !me.placed) { if (W.ok) W.goto('hub'); else mapView(); } return; } KV.save(); W.refresh(); W.burst(W.p.x, 3, W.p.z, 60); S.fx('key'); hud(); await say(got.length ? 'Look! You already had {n} keys. The gates are opening!' : 'Now we know where to start!', { n: got.length }); S.fx('gate'); };
   const flat = () => { if (!W.ok && KV.me && W.mode === 'play' && !P.open) mapView(); }; // without 3D the map is the world
-  const guide = () => { const r = eng.recommend()[0]; W.lead = r?.id || null; if (r && W.mode === 'play') say(r.why === 'dust' ? 'A key has gone dusty. Come, let us make it shine again!' : r.why === 'due' ? 'The mist is creeping back over there. Let us chase it away!' : r.why === 'detour' ? 'First we fetch a helper key. Follow the lights!' : 'Follow the lights!'); flat(); };
+  const guide = () => { const r = eng.recommend()[0]; W.lead = r?.id || null; if (r?.why === 'new') KV.voicesFor(r.id); /* the sound of the film, while they walk there */ if (r && W.mode === 'play') say(r.why === 'dust' ? 'A key has gone dusty. Come, let us make it shine again!' : r.why === 'due' ? 'The mist is creeping back over there. Let us chase it away!' : r.why === 'detour' ? 'First we fetch a helper key. Follow the lights!' : 'Follow the lights!'); flat(); };
   const hud = () => { $('mute').innerHTML = KV.icon(S.mute ? 'mute' : 'sound'); $('follow').hidden = !W.ok; $('follow').setAttribute('aria-pressed', follows()); };
   const shells = () => Object.values(KV.me?.shells || {}).reduce((a, m) => a + [0, 1, 2].filter(i => m >> i & 1).length, 0), hatsOpen = () => Math.min(KV.Build.hats.length - 1, Math.floor(shells() / 5));
   // Shells are only a little treasure hunt for whoever likes to look around: five make a new hat. So they are seen when one is found, and in the house, and never else.

@@ -18,6 +18,7 @@ dependencies and no build step while developing.
 | Photograph the world, or time it | `python tools/shot.py out/x --views home,island,near` (`--time --chip low` for a weak graphics chip) |
 | See any exercise in the world | `python tools/shot.py out/x --views task:num.add5/2/7` (the third step, seed 7; `/7/3` after three touches by Lysa) |
 | Compare the stage with the panel, on five sizes of screen | `verify.html#stage` (`#stage,same,pick`, `#stage,seen,390x800`), let fingers slide (`#stage,hands`) and turn the screen (`#stage,turn`); needs WebGL |
+| Make and check the recorded films | `python tools/voice.py films --lang sv`, then `hear`, `mend` and `pack --use`, then `python build.py --voice` |
 | Samples of computer voices | `python tools/voice.py samples`, or a whole scene: `scene --lang sv` (the key stays on the computer of whoever pays) |
 | Play the 3D exercise with a mouse, and hear what goes wrong | `python tools/shot.py out/x --views stage:num.count5` (`--size 390x800` for a phone) |
 | Hear the tunes | `tools/music.html` |
@@ -204,6 +205,9 @@ Use sources as raw input and play them through our own puzzles, so that the feel
 - works without reading where the island does, and
 - has been approved by a native speaker or teacher.
 
+**One exception: computer voices.** The recordings in `src/voice/` may come from a service whose terms do not fit this game's licence, if the owner has agreed, the game works without them, they lie in that
+folder only, `src/voice/NOTICE.md` says what may be done with them, and the grown-ups' page says that a computer reads (`made: 'computer'`). Everything else follows the list above.
+
 Then judge it by results: do learners who used it keep the key at the later reviews?
 
 ## Add a lesson
@@ -260,6 +264,7 @@ with real things, then a picture of the idea, then the symbol only if this islan
 a "not this one". One new word at most. Say what the learner sees at that moment. The rule about locked skills applies.
 
 **A human voice:** `record.html` lists every lesson line in a language, records it in the browser and saves one
-small file for each island, for `src/voice/sv/`. `python build.py --voice` puts them to use, and the game fetches each when its lesson opens. Lines without a recording use the device's voice.
+small file for each island, for `src/voice/sv/`. `python build.py --voice` puts them to use, and the game fetches each when the player is on the way there. Lines without a recording use the device's voice.
+Today a computer voice, made beforehand, reads the films (`docs/VOICES.md`). It is found by the exact sentence: whoever changes a line in a film runs `films`, `hear` and `pack --use` again, or that line falls back to the device's voice.
 
 **Not built yet:** real video by a teacher in the same frame, and an AI teacher who answers questions.
