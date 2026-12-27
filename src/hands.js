@@ -13,7 +13,7 @@
   // By hand, or by Lysa, the keyboard or a helping device.
   const byHand = ev => ev.isTrusted && ev.detail > 0;
   const field = (box, api, c, k) => { const F = div('field ' + c); let slips = 0, finger = false, told = 0; box.append(F);
-    F.addEventListener('pointerdown', ev => { finger = ev.pointerType === 'touch' || ev.pointerType === 'pen'; if (finger && ev.timeStamp - told > 6000) { told = ev.timeStamp; S.say(t('Here we practise with the mouse or the touchpad.')); } }, true);
+    F.addEventListener('pointerdown', ev => { finger = ev.pointerType === 'touch' || ev.pointerType === 'pen'; if (finger && ev.timeStamp - told > 6000) { told = ev.timeStamp; S.ask(t('Here we practise with the mouse or the touchpad.')); } }, true);
     // The other button, or two fingers at once: the browser's own menu stays away. And two fingers that pinch do not make the page bigger.
     F.addEventListener('contextmenu', ev => { ev.preventDefault(); ev.stopPropagation(); if (!finger && ev.button === 2) api.tip?.(k.how === 'over' ? k.hint : t('Try the other button, or just one finger.')); }); F.addEventListener('wheel', ev => { api.busy?.(); if (ev.ctrlKey) ev.preventDefault(); }, { passive: false }); F.addEventListener('pointermove', () => api.busy?.());
     return { F, finger: () => finger, slip(e, what) { if (++slips % 4) api.tip?.(what); else api.miss(e); } }; };

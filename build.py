@@ -37,7 +37,7 @@ def texts(code=None):
     mine = lambda id: not (code and other and id.startswith('sv.') and code != 'sv')
     # every script of ours may hold texts, also puzzle types that somebody adds in a file of their own
     skip = {'core', 'words', 'engine', 'places', 'gl', 'models', 'world', 'physics', 'film', 'sound', 'glyphs', 'map'}
-    for f in sorted((ROOT / 'src').glob('*.js')) + sorted((ROOT / 'src/lessons').glob('*.js')) + sorted((ROOT / 'src/puzzles').glob('*.js')):
+    for f in sorted((ROOT / 'src').glob('*.js')) + sorted((ROOT / 'src/lessons').glob('*.js')) + sorted((ROOT / 'src/puzzles').glob('*.js')) + sorted((ROOT / 'src/stage').glob('*.js')):
         if f.stem in skip and f.parent.name == 'src' or f.stem in other and f.parent.name == 'lessons': continue
         s = f.read_text(encoding='utf8')
         for m in re.finditer(r"(?<![\w.])(?:KV\.)?(?:t|a|say|ask)\(", s):

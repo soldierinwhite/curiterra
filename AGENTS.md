@@ -9,13 +9,16 @@ dependencies and no build step while developing.
 |---|---|
 | Play | open `index.html`, or `python -m http.server 8417` and visit `http://localhost:8417` |
 | Tests | open `tests.html` (add `#graph`, `#hidden`, `#puzzles`, `#extra`, `#texts`, `#lessons`, `#saves`, `#merge`, `#masters`, `#tunes`, `#worlds`, `#world` or `#learners` for one part; `#world,sv` for one language) |
-| Verifiers | open `verify.html` (`#answers,sv`, `#help`, `#wrong`, `#visits`, `#visits,hands`, `#laws`, `#laws,dust` for one part) |
+| Verifiers | open `verify.html` (`#answers,sv`, `#help`, `#wrong`, `#visits`, `#visits,hands`, `#stage`, `#laws`, `#laws,dust` for one part) |
 | Look at every puzzle as a sheet of pictures | `verify/sheet.html#sv,0` |
 | Missing translations | `python build.py --check` |
 | One-file game | `python build.py` writes `dist/curiterra.html` |
 | Look at one puzzle | in the browser console: `KV.Play.preview('num.add5', 0)` |
 | See all lessons as pictures | open `lessons.html` (`#num.add5` for one, `#num,af` for a group in Afrikaans) |
 | Photograph the world, or time it | `python tools/shot.py out/x --views home,island,near` (`--time --chip low` for a weak graphics chip) |
+| See any exercise in the world | `python tools/shot.py out/x --views task:num.add5/2/7` (the third step, seed 7; `/7/3` after three touches by Lysa) |
+| Compare the stage with the panel, on five sizes of screen | `verify.html#stage` (`#stage,same,pick`, `#stage,seen,390x800`), let fingers slide (`#stage,hands`) and turn the screen (`#stage,turn`); needs WebGL |
+| Samples of computer voices | `python tools/voice.py samples`, or a whole scene: `scene --lang sv` (the key stays on the computer of whoever pays) |
 | Play the 3D exercise with a mouse, and hear what goes wrong | `python tools/shot.py out/x --views stage:num.count5` (`--size 390x800` for a phone) |
 | Hear the tunes | `tools/music.html` |
 | Tables of all keys and areas | `python tools/tables.py` writes `data/keys.json` (run it after changing a pack) |
@@ -68,7 +71,8 @@ Run all thirteen test parts and `verify.html` before you hand anything over. Why
 | `src/puzzles/*.js` | puzzle types in files of their own; `steps.js` holds the smaller steps for whoever gets stuck |
 | `src/engine.js` | what the learner knows, what comes next, placement, detours, review |
 | `src/play.js`, `src/visuals.js`, `src/glyphs.js` | puzzles you touch, their pictures, strokes for tracing |
-| `src/stage.js`, `src/things.js` | the stage: an exercise played in the world itself with solid things, and the models of those things. So far `give` |
+| `src/stage.js`, `src/stage/*.js` | the stage: exercises played in the world itself with solid things. The first holds what all share (place, camera, pieces, carrying), `stage/kit.js` pieces of models that several kinds use, and each kind has a file of its own |
+| `src/solid.js`, `src/looks.js`, `src/things.js` | what stands on the stage: any picture, letter or shape cut out as a solid piece; the plain descriptions of `visuals.js` as solid things; and the real models |
 | `src/hands.js`, `src/puzzles/pointer.js`, `src/packs/dator.js` | using a computer: pointing, dragging, scrolling |
 | `src/film.js`, `src/lessons/*.js` | spoken lessons with moving pictures |
 | `src/places.js`, `src/voices.js` | made by tools: where released islands lie, and which recordings exist |
@@ -161,9 +165,22 @@ element to touch next; Lysa uses it to demonstrate, to help, and to do one toget
 **Where the hand is what is learned** (`aim`, `drag`, `scroll` in `hands.js`) a press beside everything is a slip and gets a tip; only every fourth counts. A finger on the screen is neither right nor
 wrong. `show: { t: 'gear', do: 'press' }` draws a mouse and a touchpad side by side, since a browser cannot tell which one is used.
 
-**On the stage.** `KV.Stage.can(k)` decides whether a task is played in the world (`stage.js`) or on the panel, which must always work too: without WebGL there is no stage. A new thing to hold is a
-model in `things.js` under its picture word, standing on y = 0, looking towards +z, about .6 wide; `alive` says whether it hops, flops or rolls. Every thing has an unseen button where it lies on the
-screen, so that Lysa, the keyboard and the verifiers use both in the same way. Words and picture must agree: the voice says basket, so it is a basket.
+**On the stage.** `KV.Stage.can(k)` decides whether a task is played in the world or on the panel (`KV.UI`), which must always work too: without WebGL there is no stage. Both are the same exercise, and
+`verify.html#stage` proves it with the same presses on both. A kind is `KV.Stage.kinds.name = { can, play: (K, k, box, api) => ({ next }) }` in `src/stage/name.js`, where `K` is the kit from `stage.js`:
+
+- `K.add({ look, u, v, h, s })` is a piece that falls down, bounces and lives; `q.go(u, v, h)` lets it fly in a bow, `q.hop()`, `q.shake()`. `u` is to the right, `v` towards the host, `h` up. `K.prop` is something that only stands there,
+  `K.table` a table, `K.show(k.show)` what the question shows, on a bench.
+- `K.button(q, 'card', name, tap)` lays an unseen button over a piece, with the same class as on the panel, so that Lysa, the keyboard, a screen reader and the verifiers use both in the same way. `q.drag` makes it possible to carry it.
+- `S.ask(text)` for what the host says (question, names of choices, what was wrong, thank you), `S.say(text)` for Lysa (counting, hints, showing). See `docs/VOICES.md`.
+- What can be carried is also pressed: a finger that slides less than 24 px has pressed. `q.drop` hears that a carry was broken off, `q.loose` marks what is otherwise laid down where it is let go.
+- What is right follows from the presses, never from the pictures: nobody may have to wait for a frame, and a computer that draws slowly is no worse at arithmetic.
+- `KV.Look.of(v)` gives the solid look of anything a puzzle can show. Words with a model in `things.js` use it, all others are cut out from their picture (`solid.js`), so a new word needs nothing.
+  A model stands on y = 0, looks towards +z and is about .6 wide; `alive` says whether it hops, flops or rolls. A `key` must name everything its model depends on.
+- `K.half` and `K.near` say how much room is needed; the camera moves back until all of it is seen (`KV.Stage.fit` for a kind that wants to choose the whole view), and on a low screen until it is seen below the words (`K.top`, `K.must`). Work out nothing from the size of the screen that must still hold when it is turned. The table looks for a free spot near the host, and
+  the renderer clears away whatever of the island would stick up through it or hide it.
+- A new kind also belongs in `CLS` in `verify/stage.js`, so that it is compared with the panel.
+- Words and picture must agree: the voice says basket, so it is a basket.
+- The islands about the mouse stay flat, because the arrow on a flat screen is what they teach.
 
 ## Adding a language
 

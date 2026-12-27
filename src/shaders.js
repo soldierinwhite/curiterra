@@ -59,9 +59,10 @@
     model: [PLACE + `layout(location=1)in vec4 N;layout(location=3)in vec4 X;layout(location=6)in vec4 T;out vec3 w,n,c;flat out vec3 tint,root;flat out int m;out float k;
       void main(){vec3 q=place();w=q;n=mat3(uM)*turn(N.xyz);c=C.rgb;tint=T.rgb;m=int(X.x*255.+.5);k=X.y;root=vec3((uM*vec4(I.xyz,1.)).xz,J.z);gl_Position=uVP*vec4(q,1.);}`,
     // The materials: 0 paint, 1 ground, 2 leaves, 3 rock, 4 a lamp, 5 petals, 6 bark, 7 a blade of grass, 8 birch bark
-    LIGHT + `in vec3 w,n,c;flat in vec3 tint,root;flat in int m;in float k;uniform vec4 uTint;uniform float uMist,uGlow;uniform vec4 uWho,uSee;` + LAWN + OUT + `
+    LIGHT + `in vec3 w,n,c;flat in vec3 tint,root;flat in int m;in float k;uniform vec4 uTint;uniform float uMist,uGlow;uniform vec4 uWho,uSee,uRug,uRugs;` + LAWN + OUT + `
       // Whatever hides the walker opens up in a round window: a fine grid of dots, so it needs no sorting.
-      void window(){if(uWho.w<=0.||w.y<uWho.y+.45)return;float d=distance(gl_FragCoord.xy,uSee.xy)/uSee.w;if(d>1.||gl_FragCoord.z>uSee.z)return;ivec2 p=ivec2(gl_FragCoord.xy)&3;int k=((p.x^p.y)&1)*8+(p.y&1)*4+(((p.x^p.y)>>1)&1)*2+(p.y>>1&1);if(float(k)<14.*(1.-smoothstep(.55,1.,d)))discard;}
+      // On the stage (stage.js) nothing of the island sticks up through the table, and what hides it is gone, not only thin.
+      void window(){if(uWho.w>0.&&uRugs.w>0.&&w.y>uRugs.w-1.34){vec2 a=w.xz-uRug.xy;float r=dot(a,uRug.zw);if(r>uRugs.y-.1&&r<uRugs.z&&abs(a.y*uRug.z-a.x*uRug.w)<(r>-.2?1.75:uRugs.x+.1))discard;}if(uWho.w<=0.||w.y<uWho.y+.45)return;float d=distance(gl_FragCoord.xy,uSee.xy)/uSee.w;if(d>1.||gl_FragCoord.z>uSee.z)return;ivec2 p=ivec2(gl_FragCoord.xy)&3;int k=((p.x^p.y)&1)*8+(p.y&1)*4+(((p.x^p.y)>>1)&1)*2+(p.y>>1&1);if(float(k)<(uRugs.w>0.?17.*(1.-smoothstep(.78,1.,d)):14.*(1.-smoothstep(.55,1.,d))))discard;}
       vec3 rock(vec3 b,vec2 q){b*=.74+.46*ns(q*1.2)+.16*(ns(q*7.)-.5);b*=1.-.38*smoothstep(.035,.0,abs(ns(q*.85+5.)-.5))*step(.4,ns(q*.6));
         float fine=ns(q*12.);b=mix(b,vec3(.58,.58,.47),smoothstep(.58,.86,ns(q*5.3+20.)*.7+fine*.3)*.35);b=mix(b,vec3(.60,.32,.08),smoothstep(.72,.9,ns(q*2.6+40.)*.65+fine*.35)*.6);
         float y=w.y+(ns(q*2.)-.5)*.16;b*=mix(.42,1.,smoothstep(.06,.30,y));b=mix(b,vec3(.10,.17,.08),.6*smoothstep(.20,.04,y));

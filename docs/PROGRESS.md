@@ -44,8 +44,30 @@ from here. Last change: 27 December 2026. When something is finished and describ
       each gate it opened, up to three; a press goes on, Escape ends it.
 - [x] **A sample of exercises with depth and movement** (the owner: "very b-grade, 2 dimensionality, no animation"): `give` is played in the world, `stage.js` and `things.js`. Things
       drop onto a table, hop, flop and roll, are thrown or carried into a basket and counted aloud. Tried from 390 x 800 to 1366 x 768 and faster than the ordinary view on a weak chip.
-      **The owner judges the look first; then the other kinds follow.** `give` with several baskets or a picture is still flat.
-- [x] **Voices compared**, nothing chosen: [VOICES.md](VOICES.md). Next: samples to listen to, which needs a yes to a download or an account.
+      The owner approved the look, and then the other kinds followed:
+- [x] **Every kind of exercise in the world** (`src/stage/`): picking, giving, a train to load, number stones and a slate, toy chests to sort in, pairs, a path of tiles, a brook with lily pads as number line,
+      places in, on and under, a drum, letters in a sand tray, and bubbles for the very first minute. Any picture word, letter or shape is cut out as a solid piece (`solid.js`, `looks.js`), so new words need
+      nothing. The flat panel stays for computers without WebGL and for the islands about the mouse. `verify.html#stage` plays both with the same presses and looks at every button on five sizes of screen.
+      On a weak chip an exercise takes 9 to 13 ms a picture, less than the island itself (15). Not tried by a child, or with a finger on a real telephone or tablet.
+- [x] **Four reviews of these exercises**, by readers who had not built them, each followed by somebody who tried to prove the findings wrong: 27 of 28 held and are mended, the last one eased. The worst: ten boxes drawn
+      where there were seven, a help picture that lay over the answers, a telephone lying down where the question hid what it was about, and a press that did nothing when the finger slid a little.
+      `verify.html#stage,seen`, `#stage,hands` and `#stage,turn` keep watch over them now.
+- [x] **Different speakers**: the host of an island asks and answers, Lysa explains and helps. Until there are recordings, the device's own voices are made deeper or lighter.
+- [x] **Voices compared**: [VOICES.md](VOICES.md). The Swedish cast and its settings are approved by the owner. English and Afrikaans samples are made and wait for the owner's choice. Nothing is made in bulk before a yes.
+- [x] **Unsolved problems are off the map** (the owner: too early, the tree is far from the edge of what is known). See "Kept for the edge" below.
+
+## Kept for the edge
+
+Islands about what nobody knows yet belong where the tree reaches the edge of human knowledge, and are out of `atlas.js` until its branches get there. Their ids stay reserved: never use them for something else.
+
+| Id | About | Comes back when |
+|---|---|---|
+| `num.riemann` | the Riemann hypothesis | the way there is built: primes, complex numbers, analysis. Reported as proved in November 2026 and checked by computer, while the review goes on ([overview](https://en.wikipedia.org/wiki/Alp%C3%B6ge's_proof_of_the_Riemann_hypothesis), [Lean community](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)): look up where it stands before writing a word |
+| `code.pnp` | P and NP | algorithms and how long they take can be played |
+| `nat.mind` | what consciousness is | the brain and the senses can be played |
+| `phy.grav` | gravity and quantum physics together | both can be played, each for itself |
+
+That something is not known, and how people find out, can be taught early all the same, with small questions.
 
 ## Decided by the owner
 

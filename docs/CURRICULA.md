@@ -147,11 +147,11 @@ come from people in each trade and from the vocational curricula of each country
 
 - Rule of thumb (my suggestion): a branch becomes a world when about 20 of its keys can be played, over a wide age span, and when it has its own light and discovery. Until then it is a region at home. No branch is there yet.
 - 1. Long ago. The tree has hist.stone, hist.viking and hist.modern, and the three countries add at least ten more: first cities, African kingdoms, Bronze and Iron Age, Rome, the Middle Ages, ships and colonies, democracy. Journey keys: hist.day and hist.clue. A good first world, with clear places to discover.
-- 2. Space. nat.sky, phy.solar, phy.rel, phy.quant and phy.grav are there already, plus six astronomy keys. Journey keys: nat.sky and ast.turn. The most natural journey, but thin between 8 and 12.
+- 2. Space. nat.sky, phy.solar, phy.rel and phy.quant are there already, plus six astronomy keys. Journey keys: nat.sky and ast.turn. The most natural journey, but thin between 8 and 12.
 - 3. The Earth and its peoples. Globe, climate, countries, languages, sign languages, and what people believe and celebrate. Journey keys: hist.map and earth.globe.
-- 4. The hall of questions. Philosophy, logic, ethics and judging sources, all the way to log.proof and nat.mind. Journey keys: phi.why and log.notthere. The first keys stay at home, so that five-year-olds meet them.
+- 4. The hall of questions. Philosophy, logic, ethics and judging sources, all the way to log.proof. Journey keys: phi.why and log.notthere. The first keys stay at home, so that five-year-olds meet them.
 - 5. The workshop. Making, mending, cooking, mechanisms, electricity and code. Journey keys: art.build and phy.push.
-- 6. High mathematics. From alg.var to num.riemann, for teenagers and adults. Journey keys: num.tables and num.frac.
+- 6. High mathematics. From alg.var to num.crypto, for teenagers and adults. Journey keys: num.tables and num.frac.
 - Not worlds: movement, health, feelings, conversation, music and first reading. They belong to every day and stay at home. Movement may get one more place to be practised in each world.
 
 ## Which documents are in force

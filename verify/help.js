@@ -316,7 +316,7 @@ KV.around = {};
     if (glow !== [...k.places].sort().join()) return `the places glow ${glow}, and not ${k.places}`; await press(k, a); if (want) return shown() !== a ? `somebody put ${a} is drawn ${shown()}` : told && k.after !== told ? 'what is said afterwards is about another place' : '';
     return shown() ? 'nobody is taken away after a miss' : await press.again() ? '' : 'after a miss the right place does not win'; };
   const buttons = async f => { const old = window.setTimeout, stop = window.clearTimeout, sound = KV.Sound, line = new Map(); let id = 0;
-    if (!KV.UI) { KV.Sound = { fx() { }, say: async () => { }, stop() { } }; await KV.use('src/play.js'); await KV.use('src/hands.js'); KV.Sound = sound; }
+    if (!KV.UI) { KV.Sound = { fx() { }, say: async () => { }, ask: async () => { }, stop() { } }; await KV.use('src/play.js'); await KV.use('src/hands.js'); KV.Sound = sound; }
     // Nobody waits here: whatever the game wants to do later is done at once, in the same order.
     const rest = async () => { for (; ;) { for (let i = 0; i < 6; i++) await 0; const [x] = line; if (!x) return; line.delete(x[0]); x[1](); } };
     const box = document.createElement('div'); box.style.display = 'none'; document.body.append(box); window.setTimeout = g => (line.set(++id, g), id); window.clearTimeout = i => line.delete(i);

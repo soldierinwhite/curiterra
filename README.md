@@ -12,12 +12,13 @@ repository, or share the single file `dist/curiterra.html`. Nothing to install.
 - Every idea opens with a short lesson: Lysa explains it out loud while things move on a little stage.
 - Answers are more than picking one of four: drag, build, sort, drum, trace, find the way, lay words, and speak, if a grown-up allows it.
 - Choose the language at the top of the start page. Each player keeps their own.
-- 70 more ideas are charted in the mist, from writing on a keyboard to today's unsolved questions.
+- 66 more ideas are charted in the mist, from writing on a keyboard to quantum mechanics.
 - Made for children who cannot read: every question is spoken by itself, and new ways of answering are earned like keys. The first time a child
   meets one, Lysa shows how. Where no voice can be heard, the question is written out for whoever sits beside.
 - Pointing, dragging and scrolling are islands of their own, where a mouse or a touchpad is at hand. A slip of the hand is no mistake there.
 - When a new key opens gates, the camera goes there and shows them opening.
-- One kind of exercise is played in the world itself, with things that have weight and shadow; the others are still flat and follow later.
+- Exercises are played in the world itself, with things that have weight and shadow: load a train, sort into toy chests, let a frog leap along a brook of numbers,
+  write in sand. Without WebGL, and where the mouse itself is what one learns, they are flat.
 - Small children need not steer: with the firefly button on, the player follows Lysa to the next place. It starts switched on under the age of seven.
 - Lysa the firefly finds the starting place, then keeps puzzles at the right level. If something is too hard, she leads
   the way to the idea underneath it first.

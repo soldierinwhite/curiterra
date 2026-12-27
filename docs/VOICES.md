@@ -1,8 +1,8 @@
 # Better voices
 
 The voice is the most important thing in a game for children who cannot read, and the voices that come with a device are often poor. This page compares ways
-to get better ones. Written 27 December 2026. **Nothing is chosen, bought, installed or recorded yet**, and nobody has listened to the candidates: it rests on what
-the makers say on their own pages. Prices and terms change, and the notes on licences are not legal advice.
+to get better ones. Written 27 December 2026. **The Swedish cast is chosen**, see "Cast"; English and
+Afrikaans wait for the owner. Nothing is made in bulk before a yes. The comparison below rests on what the makers say on their own pages. Prices and terms change, and the notes on licences are not legal advice.
 
 ## How much there is to say
 
@@ -42,6 +42,40 @@ language is no trouble on GitHub Pages (a site may be 1 GB); ten languages with 
 Whatever is made, it is made once, listened to, and put in the game as files. The game never sends a child's words to anybody (rule 6 in [AGENTS.md](../AGENTS.md)), and it costs
 nothing to play.
 
+## Samples
+
+`python tools/voice.py check` says one word, to see that the key works. `python tools/voice.py samples` lets eight voices say the same seven sentences and writes `out/voices/index.html`, one page
+that holds all its sound: the voices are called A to H, each gets 1 to 5, and a button shows who is who. `--only Harper,Sofie`, `--rate 100,92,85` and `--pitch 0,1` make a
+second round around a favourite. A round of all eight is about 3,400 characters. The finest voices may not follow rate and pitch; listen rather than trust the setting.
+`--style` and `--heat` change the way of speaking for the few voices that have it, and every sentence is marked as Swedish, since some voices guess the language of a short one.
+
+**Heard so far** (27 December 2026, by one adult): better than the computer's own voice, still a little like a robot. Voices that say Swedish words the English way are out. Going on: Sofie (Dragon), Grant and
+Mattias, in slower, brighter and freer versions. Grant has no styles on the free tier; all three follow a change of pace. Recording people remains the aim for later.
+
+**Second hearing:** too slow by about 30%, and Lysa's first sound was lost each time. Measured: the first consonant is in the recordings, so it is probably lost when playing starts (a loudspeaker or headset that has
+to wake up; not proved). The voices also pause up to 1.2 seconds between sentences. `voice.whole()` therefore gives a line a run-up that is cut away again, pauses of at most .4 seconds, no waiting silence and the same
+loudness for all; pace 130. In the game, sound must stay on between lines and not start anew for each.
+
+**Cast**, approved by the owner after a third hearing ("sounds right"): Sofie is Lysa everywhere (Dragon, heat 1, rate 130). The hosts are of two kinds: big and deep (Grant, rate 114, pitch -1.5) and small and
+quick (Mattias, rate 135, pitch +2). `voice.CAST` holds the settings. Each line is made once, by whoever says it. Letter sounds and words to read stay in one voice.
+
+**English and Afrikaans** (`python tools/voice.py scene --lang en|af|sv` makes a page with one scene and several candidates for each part). Not chosen yet:
+
+| Part | English | Afrikaans |
+|---|---|---|
+| Lysa | Emily, Emily (joyful), Sonia, Ada, Leah (South African) | Adri, Leah, Sofie |
+| big host | Harry, Ollie, Luke (South African) | Willem, deep or as he is |
+| small host | Ryan, Ryan (freer), Luke (South African) | Willem, high; Adri, high |
+
+Azure has only two voices that are Afrikaans from the start, Adri and Willem. The others speak it as a second language, so somebody who grew up with Afrikaans has to judge them. For Afrikaans, a person at a microphone may well win.
+
+**In the game.** `KV.Sound.ask(text)` is for what belongs to the exercise: the question, the names of the choices, what was wrong, thank you. The host of the island says it. `KV.Sound.say(text)` is Lysa: counting, hints,
+showing, films, home. `S.role(id)` says whether a host is `big` or `small`; it follows from the island and never changes. Recordings for hosts are given with `KV.voice(lang, lines, from, 'big')`; a line that
+is missing falls back on Lysa's recording, and then on the device's voice, made deeper or lighter. A hum far below hearing keeps the loudspeaker awake between lines, so that no first sound is lost.
+`verify.html#visits` checks that every question is asked by the host and that help comes from Lysa.
+
+The key and the region are read from `CURITERRA_SPEECH_KEY` and `CURITERRA_SPEECH_REGION` on the computer of whoever pays, and are never written to a file here.
+
 ## Proposal
 
 1. **Listen first**, to the same script from each: an excited sentence, a comforting one, a question with a number, and the hard ones: *sju, tjugo, stjärna, kyrka, anden*, the
@@ -56,7 +90,8 @@ child's voice.
 
 ## What only the owner can do
 
-- **Azure**: open an account and make a "Speech" resource on the free tier (F0). A card may be asked for. The key stays on that computer, never in the repository or in a chat.
+- **Azure**: done, 27 December 2026. The account and its key belong to the owner; the key stays on that computer, never in the repository or in a chat.
+- **Listen** to the samples, and say which voice, and whether slower, brighter or warmer.
 - **VoxCPM2**: say yes to downloading it (several GB, from huggingface.co/openbmb/VoxCPM2). A graphics card with 4 GB is too small for it; without one it is slow, and that is untried.
 - Without either: play with the makers' [demo](https://huggingface.co/spaces/OpenBMB/VoxCPM-Demo) and [samples](https://openbmb.github.io/voxcpm2-demopage) in a browser. Not opened by us yet.
 

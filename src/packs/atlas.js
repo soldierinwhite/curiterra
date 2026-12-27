@@ -1,9 +1,7 @@
 // The horizon: ideas that are charted but not built yet. They are real places on the map, in mist,
-// all the way out to questions nobody has answered. Give one `steps` and it becomes playable.
+// a good way out from what can be played. Give one `steps` and it becomes playable. Problems that nobody has solved are not here yet: they come when the tree reaches
+// all the way to them (docs/PROGRESS.md lists the ones that were taken out, and their ids stay reserved).
 // id | English | age | needs | master (which of KV.STRANDS, if it is a master key)
-// num.riemann: proof released 20 November 2026 and certified by the Lean FRO and Mathlib the day after; the review by
-// people is still going on. See https://en.wikipedia.org/wiki/Alp%C3%B6ge's_proof_of_the_Riemann_hypothesis and
-// https://leanprover-community.github.io/blog/posts/riemann-hypothesis/ (looked up 2026-12-26; look again at a release).
 'use strict';
 (() => {
   const rows = s => s.trim().split('\n').map(l => { const [id, name, age, needs, master] = l.split('|').map(x => x.trim()); return { id, name, icon: '', age: +age, needs: needs ? needs.split(' ') : [], ...(master ? { master } : {}) }; });
@@ -26,8 +24,7 @@
     cal.diff|Derivatives|17|alg.func geo.trig
     cal.int|Integrals|18|cal.diff
     lin.alg|Linear algebra|19|alg.func geo.trig
-    num.crypto|Number theory and cryptography|20|num.prime alg.func
-    num.riemann|The Riemann hypothesis (proved 2026)|25|num.crypto cal.int`));
+    num.crypto|Number theory and cryptography|20|num.prime alg.func`));
   KV.extend('sprak', rows(`
     sv.stories|Reading stories alone|8|sv.sentence sv.readlong|read
     sv.write|Writing your own stories|8|sv.readlong|write
@@ -41,7 +38,6 @@
     code.vars|Variables in code|10|code.if
     code.algo|Algorithms|13|code.vars
     code.ml|Machine learning|18|code.algo
-    code.pnp|P = NP? (unsolved)|22|code.algo
     log.proof|Logic and proof|14|log.pattern2|logic`));
   KV.extend('nat', rows(`
     nat.chain|Food chains|7|nat.grow
@@ -50,15 +46,13 @@
     nat.dna|Heredity and DNA|14|nat.cell
     nat.evo|Evolution|13|nat.chain
     nat.neuro|The brain|16|nat.cell
-    nat.mind|What is consciousness? (unsolved)|22|nat.neuro
     phy.force|Forces|10|nat.float
     phy.energy|Energy|12|phy.force
     phy.atom|Atoms|12|nat.states
     phy.chem|Chemical reactions|14|phy.atom
     phy.solar|The solar system|8|nat.sky
     phy.rel|Relativity|19|phy.energy phy.solar
-    phy.quant|Quantum mechanics|20|phy.atom phy.energy
-    phy.grav|Quantum gravity (unsolved)|25|phy.rel phy.quant`));
+    phy.quant|Quantum mechanics|20|phy.atom phy.energy`));
   KV.extend('eng', rows(`
     eng.talk|Small talk in English|7|eng.things eng.colours
     eng.read|Reading English|9|eng.talk`));
