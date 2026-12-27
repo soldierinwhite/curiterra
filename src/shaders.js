@@ -47,11 +47,13 @@
     vec2 floorAt(vec2 p){return uFloor.z>0.?textureLod(uMap,(p-uFloor.xy)/(2.*uFloor.z)+.5,0.).rg:vec2(0.,1.);}`;
 
   // Every model. A copy has its own place (I: x y z turn), size (J: width, height, seed) and tint (T).
-  const PLACE = `layout(location=0)in vec3 P;layout(location=2)in vec4 C;layout(location=4)in vec4 I;layout(location=5)in vec4 J;uniform mat4 uVP,uM;uniform float uT;uniform vec4 uWho;
+  const PLACE = `layout(location=0)in vec3 P;layout(location=2)in vec4 C;layout(location=4)in vec4 I;layout(location=5)in vec4 J;uniform mat4 uVP,uM;uniform float uT;uniform vec4 uWho,uRug,uRugs;
     vec3 turn(vec3 p){float s=sin(I.w),c=cos(I.w);return vec3(c*p.x+s*p.z,p.y,c*p.z-s*p.x);}
     // Wind in slow gusts, and leaves and grass that make way for the walker.
     vec3 place(){vec3 q=(uM*vec4(turn(P*J.xyx)+I.xyz,1.)).xyz;float s=C.a;if(s>0.){float g=.55+.45*sin(q.x*.11+q.z*.07-uT*.7);q.xz+=s*J.y*g*vec2(sin(uT*1.5+q.x*.6+q.z*.35+J.z),cos(uT*1.15+q.z*.6+J.z))*.17+s*J.y*g*vec2(.06,.02);
-      vec2 v=q.xz-uWho.xz;float d=length(v),y=q.y-uWho.y;if(uWho.w>0.&&d<1.1&&y>.04&&y<1.1){float k=(1.1-d)*min(y,.6)*smoothstep(1.1,.7,y);q.xz+=v/max(d,.05)*k*1.1;q.y-=k*.45;}}return q;}`;
+      vec2 v=q.xz-uWho.xz;float d=length(v),y=q.y-uWho.y;if(uWho.w>0.&&d<1.1&&y>.04&&y<1.1){float k=(1.1-d)*min(y,.6)*smoothstep(1.1,.7,y);q.xz+=v/max(d,.05)*k*1.1;q.y-=k*.45;}
+      // Under the table and the box of the stage (stage.js) plants lie flat. uRug: middle and direction, uRugs: half width, from, to, up to this height.
+      vec2 a=q.xz-uRug.xy;float r=dot(a,uRug.zw);if(q.y<uRugs.w&&r>uRugs.y&&r<uRugs.z&&abs(a.y*uRug.z-a.x*uRug.w)<(r>-.2?1.75:uRugs.x))q.y=min(q.y,.97);}return q;}`;
 
   const S = KV.SHADERS = {
     model: [PLACE + `layout(location=1)in vec4 N;layout(location=3)in vec4 X;layout(location=6)in vec4 T;out vec3 w,n,c;flat out vec3 tint,root;flat out int m;out float k;

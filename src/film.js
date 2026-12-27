@@ -43,6 +43,8 @@
       case 'line': { const lo = +a[0], hi = +a[1], ev = +a[2] || 1; return `<span class="fline" style="width:${u(s)};font-size:${u(3.4)}">${[...Array(hi - lo + 1)].map((_, i) => `<i style="left:${i / (hi - lo) * 100}%">${(i + lo) % ev ? '' : `<b>${i + lo}</b>`}</i>`).join('')}</span>`; }
       case 'grid': return `<span class="fgrid" style="width:${u(s)};--w:${a[0]};--h:${a[1]}">${'<i></i>'.repeat(a[0] * a[1])}</span>`;
       case 'me': return `<span style="display:block;width:${u(s)}">${KV.face(KV.me?.animal || 'fox', KV.me?.color)}</span>`;
+      case 'mouse': case 'pad': return `<span style="display:block;width:${u(s)}">${KV.gear(a[0] || 'none', k)}</span>`; // mouse.press, pad.roll: what the hand does
+      case 'pointer': return box(s, s * 1.3, '<path d="M6 4v82l21-19 16 38 18-8-16-36 29-2z" fill="#fff" stroke="#24323a" stroke-width="6" stroke-linejoin="round"/>', '0 0 80 110');
       case 'key': return `<span style="display:block;width:${u(s)}">${KV.keySvg('#d9452f')}</span>`;
     }
     return `<span style="font-size:${u(s * .86)}">${KV.W[v]?.pic || e(v)}</span>`; };

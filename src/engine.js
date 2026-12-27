@@ -22,6 +22,7 @@
   // A key goes with the archipelago it is named after, wherever it was earned.
   const keyOf = id => KV.nodes[id]?.key || id, packOf = id => KV.nodes[keyOf(id)]?.pack.id, bits = (a, b) => { const o = { ...a }; for (const id in b) o[id] = (o[id] || 0) | b[id]; return o; };
 
+  KV.pointer ??= true; // whether this device has a mouse or a touchpad: main.js finds out
   KV.Engine = class {
     constructor(state, now) { this.s = state; this.now = now || (() => Date.now()); this.adopt(); }
 
@@ -86,6 +87,8 @@
     isOpen(id) { const n = KV.nodes[id], s = this.s.n[this.key(id)]; return !n.outline && n.needs.every(q => this.hasKey(q)) && (!!s?.k || n.steps.slice(0, 3).every(q => this.canUse(id, q)) && (!!s?.n || this.bright(n.needs))); }
     // Dust is mistakes on a key already won that right answers have not made up for: `g` goes up by one for each mistake and down by one for each right
     // answer, between 0 and CAKED. From DUSTY on the key is dusty. Time never does this: a key that has waited long only gets a review.
+    // An island for a mouse or a touchpad, on a device that has none: it waits. Nobody is led there, and nothing is asked about it.
+    lacks(id) { return KV.nodes[id]?.hand === 'pointer' && !KV.pointer; }
     dusty(id) { const s = this.s.n[this.key(id)]; return !!s?.k && s.g >= DUSTY; }
     dull(id) { return this.dusty(id) ? .4 + .6 * (this.st(id).g - DUSTY) / (CAKED - DUSTY) : 0; }
     bright(needs) { return needs.filter(q => !this.dusty(q)).length >= needs.length * BRIGHT - 1e-9; }
@@ -130,6 +133,7 @@
     // The question that asks about an island before anything has been earned: only listening and tapping, never a way of
     // answering that needs a key. Sums that are typed later are asked with choices here. Null: this island cannot be asked.
     placeStep(id) {
+      if (KV.nodes[id].hand) return null; // what the hands can do is seen on the island itself
       for (const s of KV.nodes[id].steps.slice(0, 3).reverse()) { if (s.g === 'trace') continue; const q = s.typed ? { ...s, typed: false } : s; if (!KV.toolOf(q)) return q; }
       return null;
     }
@@ -173,7 +177,7 @@
     placeDone() {
       const got = [];
       for (const id of this.playable()) { const s = this.st(id);
-        if (!s.k && s.p >= .74 && this.placeStep(id) && KV.nodes[id].needs.every(q => this.hasKey(q))) { s.k = 1; got.push(id); this.write(id, { ok: 1 }, 's'); } }
+        if (!s.k && s.p >= .74 && (KV.nodes[id].hand ? !this.lacks(id) && this.age >= KV.nodes[id].age + 5 : this.placeStep(id)) && KV.nodes[id].needs.every(q => this.hasKey(q))) { s.k = 1; got.push(id); this.write(id, { ok: 1 }, 's'); } }
       this.s.placed = true; this.asked = null; return got;
     }
 
@@ -219,7 +223,7 @@
     // A quest is a handful of puzzles, with an older idea mixed in when one is due (interleaving).
     questPlan(id) {
       const len = this.s.len || (this.age < 5 ? 4 : this.age < 8 ? 5 : 7), plan = Array(len).fill(id);
-      const old = [...this.dust().map(o => o.id), ...this.due()].filter(q => this.key(q) !== this.key(id) && !this.resting(q));
+      const old = [...this.dust().map(o => o.id), ...this.due()].filter(q => this.key(q) !== this.key(id) && !this.resting(q) && !this.lacks(q));
       if (old.length && len > 3) plan[Math.floor(len / 2)] = old[0];
       return plan;
     }
@@ -263,7 +267,9 @@
     }
     // Kinds of thinking that the usual road never asks for do not light a gem.
     own(id, res) { return !res.more || KV.nodes[id].steps.some(q => q.b === res.b); }
-    under(id, ev) { const s = this.st(id); if (this.s.detour) return; s.hm = s.hr = 0; ev.detour = this.startDetour(id); s.h = ev.detour ? 0 : 1; }
+    // A helper key that needs a mouse is no help on a device without one: then a new way may be found.
+    get det() { const d = this.s.detour; return d && !this.lacks(d.to) ? d : null; }
+    under(id, ev) { const s = this.st(id); if (this.det) return; s.hm = s.hr = 0; ev.detour = this.startDetour(id); s.h = ev.detour ? 0 : 1; }
     stuck(s) { return s.rec.slice(-2).join('') === '00' || s.rec.filter(x => !x).length >= 3; }
     openHelp(s) { if (s.h) return; s.h = 1; s.hr = 0; s.helped = (s.helped || 0) + 1; s.w ||= EXPLAIN[s.helped - 1]; }
     // What waits to be explained, if anything: 'with' do one together, 'film' another film, 'start' one together where only the first move is shown,
@@ -301,7 +307,7 @@
       const need = n.steps.slice(0, 3).reduce((m, q) => m | 1 << (q.b - 1), 0);
       const solid = s.p >= MASTER && s.rec.slice(-3).join('').endsWith('11') && (!deep || s.rec.slice(-3).every(x => x) && s.rec.filter(x => !x).length < 2);
       if (s.k < 2 && solid && s.n >= 4 && (s.b & need) === need && (s.m || !n.steps.some(KV.makes))) { s.k = 2; s.g = 0; s.iv = 0; for (const x of ['w', 'rest', 'h', 'hr', 'hm', 'flat', 'mark']) delete s[x]; s.due = this.now() + IV[0] * DAY; ev.key = true; this.write(id, { ok: 1 }, 'k'); for (const q of n.needs) if (KV.nodes[q].pack.id !== n.pack.id && this.st(q).k === 2) this.better(q, 1024, ev); if (this.s.detour && this.key(this.s.detour.from) === this.key(id)) this.s.detour = null; } // no helper needed any more
-      const det = this.s.detour;
+      const det = this.det;
       if (det && this.isShaky(id) && solid && --det.left <= 0) { ev.back = det.from; this.s.detour = null; Object.assign(this.st(det.from), { rec: [], d: .1, r: 0, missRep: null }, KV.nodes[det.from].more ? { h: 0, hr: 0, hm: 0 } : {}); }
       // With extra help there is something to try first, unless wrong answers have pointed twice at the same idea underneath.
       else if (deep && s.k < 2) { const w = !res.ok && res.why && this.key(res.why); if (w && s.why[w] >= 2 && !det) this.under(id, ev); else if (!res.ok && this.stuck(s)) this.openHelp(s); }
@@ -312,7 +318,7 @@
     // Struggling? Look underneath for the idea most likely to be missing.
     startDetour(id) {
       const n = KV.nodes[id], s = this.st(id); let best = null, top = -1;
-      for (const [a, dist] of n.above) { const q = this.where(a); if (!q || !this.isOpen(q) || this.resting(q)) continue; const t = this.st(q), v = (1 - t.p) * (t.k === 1 ? 1.6 : 1) + .15 * Math.min(3, s.why[a] || 0) + .12 / dist; if (v > top) { top = v; best = q; } }
+      for (const [a, dist] of n.above) { const q = this.where(a); if (!q || !this.isOpen(q) || this.resting(q) || this.lacks(q)) continue; const t = this.st(q), v = (1 - t.p) * (t.k === 1 ? 1.6 : 1) + .15 * Math.min(3, s.why[a] || 0) + .12 / dist; if (v > top) { top = v; best = q; } }
       s.rec = []; s.why = {};
       if (!best) { s.d = 0; s.r = 0; return null; }
       const t = this.st(best); t.p = Math.min(t.p, .6); t.rec = []; t.d = .1;
@@ -322,13 +328,13 @@
 
     // ---- where should the lights lead? ---------------------------------------------------------
     recommend() {
-      const out = [], add = (id, why) => { if (id && !this.resting(id) && !out.some(o => o.id === id)) out.push({ id, why }); };
-      if (this.s.detour) add(this.s.detour.to, 'detour');
+      const out = [], add = (id, why) => { if (id && !this.resting(id) && !this.lacks(id) && !out.some(o => o.id === id)) out.push({ id, why }); };
+      if (this.det) add(this.det.to, 'detour');
       const dust = this.dust(); if (dust[0]?.shut) add(dust[0].id, 'dust');
       const due = this.due(); if (due.length > 2) add(due[0], 'due');
       const last = this.s.log.length ? KV.nodes[this.s.log[this.s.log.length - 1][1]]?.pack.id : null;
       this.fringe().map(id => { const n = KV.nodes[id], s = this.st(id);
-        return { id, v: (s.n ? .8 : 0) + s.p - .08 * Math.max(0, n.age - this.age) - (n.pack.id === last && !s.n ? .35 : 0) + (n.world === this.world ? .4 : 0) + .02 * Math.min(10, [...n.below.keys()].filter(q => !KV.nodes[q].outline).length) + this.onPath(n) }; })
+        return { id, v: (s.n ? .8 : 0) + s.p - .08 * Math.max(0, n.age - this.age) - (n.pack.id === last && !s.n ? .35 : 0) + (n.world === this.world ? .4 : 0) + (n.hand && !n.needs.length ? .3 : 0) /* here everything else is answered with it */ + .02 * Math.min(10, [...n.below.keys()].filter(q => !KV.nodes[q].outline).length) + this.onPath(n) }; })
         .sort((a, b) => b.v - a.v).forEach(o => add(o.id, 'new'));
       dust.forEach(o => add(o.id, 'dust')); due.forEach(id => add(id, 'due'));
       const held = this.keys().filter(id => this.hasKey(id)).map(id => this.where(id)).filter(id => this.isOpen(id));

@@ -44,7 +44,7 @@
     for (const p of KV.active) { let g = new KV.Geo(p.id); KV.Build.key(g, p.colour); W.keys[p.id] ||= GL.mesh(g); g = new KV.Geo(p.id); KV.Build.door(g, p.colour); W.doors[p.id] ||= GL.mesh(g); }
     for (const o of W.isles) { o.shut = 1; o.sol = o.nav = null; o.joy = o.hm = o.turn = undefined; } for (const el of W.labels.values()) el.remove(); W.labels.clear();
     W.refresh(true); if (W.coasts !== L) { W.coasts = L; GL.shore(shoreMap(W.isles)); }
-    W.cam = null; W.path = []; W.then = W.bump = null; cells.clear(); W.toys = toys();
+    W.cam = null; W.endTour(); W.path = []; W.then = W.bump = null; cells.clear(); W.toys = toys();
   };
   // How far each place in the sea is from land, up to 12 steps, so that shallows and foam follow every bay.
   const shoreMap = isles => { const n = 1024, x0 = Math.min(...isles.map(o => o.x - o.r)) - 26, z0 = Math.min(...isles.map(o => o.z - o.r)) - 26, size = Math.max(Math.max(...isles.map(o => o.x + o.r)) + 26 - x0, Math.max(...isles.map(o => o.z + o.r)) + 26 - z0), px = size / n, D = new Float32Array(n * n).fill(12);
@@ -103,6 +103,16 @@
   const flights = () => { const add = (id, to) => { const o = W.byId[id]; if (!o || o.fly?.some(f => f.to === to)) return; (o.fly ||= []).push({ to }); o.mesh = null; }; for (const r of KV.routes) if (!r.closed) { if (r.from === W.world) add(r.door, r.id); if (r.id === W.world) add('hub', r.from); } };
   // Read what the learner has unlocked. Gates open and mist lifts with an animation unless `now`.
   W.refresh = now => { for (const o of W.isles) { o.st = o === W.hub ? 'gold' : W.eng.status(o.id); o.free = o.st !== 'locked' && o.st !== 'outline'; o.fog = o.free ? (o.st === 'due' ? .28 : 0) : o.st === 'outline' ? .85 : .62; o.dull = o.n && !o.n.outline ? W.eng.dull(o.id) : 0; o.leaf = o.n && !o.n.outline ? W.eng.leaves(o.id) : 0; o.won = o !== W.hub && (o.st === 'gold' || o.st === 'due' && W.eng.st(o.id).k === 2); if (!o.won) o.bloom = 0; if (now) { o.mist = o.fog; o.shut = o.free ? 0 : 1; if (o.won) o.bloom = 1; } } };
+  // The doors that a new key opened are shown one after the other: the camera goes there, and only then does the door swing open. `hold` keeps them shut until
+  // somebody is looking. `each(id)` says what it is and resolves when it has been said; whoever presses something goes on at once.
+  W.hold = (ids = []) => { for (const o of W.isles) o.hold = ids.includes(o.id); };
+  // A press goes on to the next door, `W.skip(true)` ends it all, and so does everything that leaves the world (W.endTour): the start page, the map, another player.
+  W.endTour = () => { W.touring = W.show = W.skip = null; W.hold(); };
+  W.tour = async (ids, each) => { const me = W.touring = {}, on = () => W.touring === me && W.mode === 'play'; if (!W.ok) { for (const id of ids) if (on()) { KV.Sound.fx('gate'); await each(id); } }
+    else for (const id of ids.filter(id => W.byId[id]?.par)) { if (!on()) break; const o = W.byId[id]; let since = performance.now(); const step = p => { since = performance.now(); return Promise.race([p, new Promise(r => { W.skip = all => { if (all === true) { W.endTour(); r(); } else if (performance.now() - since > 700) r(); }; })]); }, nap = ms => new Promise(r => setTimeout(r, ms));
+      // On a slow computer the camera needs longer: the door waits for it, but never more than five seconds.
+      W.halt(); W.show = o; me.near = false; await step(nap(1500).then(async () => { for (let i = 0; i < 35 && !me.near && on(); i++) await nap(100); })); if (!on()) break; o.hold = false; W.burst(o.x - o.dir[0] * (o.r - 1.1), 2.6, o.z - o.dir[1] * (o.r - 1.1), 40); KV.Sound.fx('gate'); await step(Promise.all([each(id), nap(2400)])); }
+    if (W.touring === me) W.endTour(); };
   W.setHero = (animal, colour, hat) => { if (!W.ok) return; const g = KV.Build.hero(animal, KV.SCARVES[colour % 6]); W.hero = Object.fromEntries(Object.entries(g).map(([k, v]) => [k, GL.mesh(v)])); W.hat = hat || 0; };
 
   // ---- moving ----------------------------------------------------------------------------------------
@@ -178,7 +188,7 @@
     // up and down: hops, and mushrooms that throw you into the air
     const g = height(p.x, p.z); if (p.up) { p.vy -= 22 * dt; p.y += p.vy * dt; if (p.y <= g && p.vy < 0) { p.y = g; p.up = 0; p.vy = 0; if (play) KV.Sound.fx('step'); } } else p.y += (g - p.y) * Math.min(1, dt * 14);
     if (play && o.springs) for (const s of o.springs) if (p.y < UP + .3 && p.vy <= 0 && P.touch(s, p.x, p.z, ME * .5)) { if (W.path.length) p.boing = 0; if ((p.boing = p.boing || 0) < 4) { p.up = 0; W.hop(9.5 - 2 * p.boing++); } }
-    if (o.shells && d < 0) { const m = W.eng.s.shells[o.id] || 0; o.shells.forEach(([x, z], i) => { if (!(m >> i & 1) && hyp(p.x - x, p.z - z) < 1) { W.eng.s.shells[o.id] = (W.eng.s.shells[o.id] || 0) | 1 << i; W.burst(x, 1.4, z, 14); KV.Sound.fx('shell'); W.onShell?.(); } }); } };
+    if (o.shells && d < 0 && !W.stage) { const m = W.eng.s.shells[o.id] || 0; o.shells.forEach(([x, z], i) => { if (!(m >> i & 1) && hyp(p.x - x, p.z - z) < 1) { W.eng.s.shells[o.id] = (W.eng.s.shells[o.id] || 0) | 1 << i; W.burst(x, 1.4, z, 14); KV.Sound.fx('shell'); W.onShell?.(); } }); } };
 
   // ---- playthings: a ball on every island, two at home. They never block anybody, and they always come back. -------
   const toys = () => [{ o: W.hub, r: .62, c: '#ef5b4c', at: [4, 3.4] }, { o: W.hub, r: .36, c: '#4f8fe8', at: [-3.4, 6] }, ...W.isles.filter(o => o.n && !o.n.outline).map(o => ({ o, r: .42, c: o.n.pack.colour }))];
@@ -194,6 +204,8 @@
 
   W.burst = (x, y, z, n = 30, col) => { if (!W.ok) return; for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = 1 + Math.random() * 3; W.bursts.push({ x, y, z, vx: Math.cos(a) * s, vy: 2 + Math.random() * 4, vz: Math.sin(a) * s, t: 0, c: col || [[1, .8, .3], [1, .55, .45], [.5, .85, 1], [.7, 1, .6]][i % 4] }); } };
   W.lead = null; // island id the lights lead to
+  // Models that are made once and kept, for whoever draws in the world besides this file; and a small nod from a host.
+  W.kit = (k, f) => model(k, f); W.solids = (x, z) => env.solids(x, z); W.level = (x, z) => height(x, z); W.nod = o => { o.nod = W.t; };
   W.cheer = (id, sad) => { const o = W.byId[id]; if (o) { o.joy = sad ? 0 : W.t; o.hm = sad ? W.t : 0; } };
 
   // ---- one frame -----------------------------------------------------------------------------------------
@@ -203,30 +215,34 @@
     // A key as somebody has it, with the leaves it has grown.
     const coat = o => o.dull ? [.5, .47, .43, .3 + .55 * o.dull] : o.st === 'silver' ? [.86, .92, .96, .8] : null; // dusty, silver or gold
     const putKey = (o, m, how) => { put(W.keys[o.n.pack.id], m, how); if (o.leaf) put(model('sprig' + o.leaf, g => KV.Build.sprig(g, o.leaf)), m, { ...how, tint: null }); };
-    move(dt); const y = p.y, low = W.low = (W.low ?? 1) + (height(p.x, p.z) - (W.low ?? 1)) * Math.min(1, dt * 9); for (const b of W.play(dt)) put(model('toy' + b.c, g => KV.Build.toy(g, b.c)), M.mul(M.trs(b.x, b.y, b.z), M.mul(b.m, M.trs(0, 0, 0, 0, b.r))), {});
+    move(dt); const y = p.y, low = W.low = (W.low ?? 1) + (height(p.x, p.z) - (W.low ?? 1)) * Math.min(1, dt * 9); for (const b of W.play(dt)) if (!W.stage || hyp(b.x - W.stage.o.x, b.z - W.stage.o.z) > W.stage.o.r) put(model('toy' + b.c, g => KV.Build.toy(g, b.c)), M.mul(M.trs(b.x, b.y, b.z), M.mul(b.m, M.trs(0, 0, 0, 0, b.r))), {});
     // camera: a wide drifting view for the title, over the shoulder in play, close to the host in a puzzle
     const wide = GL.c.clientWidth > GL.c.clientHeight * 1.05; let at, eye, fov = .72, shift = [0, 0], q = W.quest && W.byId[W.quest];
     if (W.mode === 'title') { const a = 1.2 + Math.sin(t * .05) * .35; at = [0, 4.6, -2]; eye = [Math.sin(a - 1.1) * 30, 7.2, Math.cos(a - 1.1) * 30 - 2]; fov = wide ? .62 : .95; shift = wide ? [-.3, .05] : [0, -.3]; }
     else if (q) { const b = q === W.hub ? [p.x, p.z] : [q.hx - q.dir[0] * 1.2, q.hz - q.dir[1] * 1.2]; at = [b[0], 2, b[1]]; eye = [b[0] + (wide ? 1.6 : 0), 6.2, b[1] + 10.5]; fov = .6; shift = wide ? [.56, 0] : [0, -.62]; if (q !== W.hub) { const [a, c] = side(q), far = wide ? 1 : KV.clamp(1.15 / (GL.c.clientWidth / GL.c.clientHeight), 1.15, 2.1); eye = [b[0] + a * far, 3 + 2.4 * far, b[1] + c * far]; } }
-    else { const z = wide ? 15 : 19; at = [p.x, low + .9, p.z - 1.2]; eye = [p.x, low + z * .86, p.z + z]; }
+    if (W.stage && q === W.stage.o) ({ at, eye, fov, shift } = W.stage.view(wide));
+    else if (!q && W.mode !== 'title') { const z = wide ? 15 : 19; at = [p.x, low + .9, p.z - 1.2]; eye = [p.x, low + z * .86, p.z + z]; }
+    if (W.show && W.mode === 'play' && !q) { const o = W.show, f = 1.1 - o.r, gx = o.x + o.dir[0] * f, gz = o.z + o.dir[1] * f, z = wide ? 1 : 1.35; at = [gx + o.dir[0] * 2, 2.5, gz + o.dir[1] * 2]; eye = [gx - o.dir[0] * 9.5 * z + o.dir[1] * 3.5, 5.4 * z, gz - o.dir[1] * 9.5 * z - o.dir[0] * 3.5]; fov = .74; if (W.touring) W.touring.near = W.cam && Math.hypot(...W.cam.eye.map((v, i) => v - eye[i])) < 1.6; }
     // the light turns with the picture: from behind the trees on the title, from the side while playing
-    const sun = W.mode === 'title' ? KV.LOOK.title : KV.worlds.find(w => w.id === W.world)?.light || KV.LOOK.play, near1 = W.jump || !W.look ? 1 : 1 - Math.exp(-dt * 2.2); W.look = Object.fromEntries(['sun', 'disc'].map(k => [k, sun[k].map((v, i) => { const a = W.look?.[k][i] ?? v; return a + (v - a) * near1; })]));
+    const sun = W.stage && q === W.stage.o ? { ...KV.LOOK.play, sun: W.stage.sun } : W.mode === 'title' ? KV.LOOK.title : KV.worlds.find(w => w.id === W.world)?.light || KV.LOOK.play, near1 = W.jump || !W.look ? 1 : 1 - Math.exp(-dt * 2.2); W.look = Object.fromEntries(['sun', 'disc'].map(k => [k, sun[k].map((v, i) => { const a = W.look?.[k][i] ?? v; return a + (v - a) * near1; })]));
     if (!W.cam) W.cam = { at: [...at], eye: [...eye], fov, shift: [...shift] }; const k = 1 - Math.exp(-dt * (W.jump ? 60 : 3.6)), C = W.cam; W.jump = 0; for (const n of ['at', 'eye', 'shift']) C[n] = C[n].map((v, i) => v + ({ at, eye, shift }[n][i] - v) * k); C.fov += (fov - C.fov) * k; W.view = C;
 
     const nearest = [], S = GL.vp && GL.sides(GL.vp), t0 = performance.now(); let fresh = 0; for (const o of W.isles) if (frustum(o)) nearest.push([hyp(o.x - C.at[0], o.z - C.at[2]) - o.r, o]); nearest.sort((a, b) => a[0] - b[0]);
     for (const [near, o] of nearest) { const dd = near + o.r;
-      o.mist += (o.fog - o.mist) * Math.min(1, dt * 1.1); o.shut = KV.clamp(o.shut + (o.free ? -dt : dt) * .7, 0, 1);
+      if (!o.hold) o.mist += (o.fog - o.mist) * Math.min(1, dt * 1.1); o.shut = KV.clamp(o.shut + (o.free && !o.hold ? -dt : dt) * .7, 0, 1);
       const far = dd > 60; if (S && !GL.sees(S, { m: M.id(), mesh: { mid: [o.x, 2, o.z], rad: Math.max(o.r + 8, o.par ? o.len - o.par.r + 3 : 0) } })) { if (o.won) o.bloom = Math.min(1, (o.bloom || 0) + dt * .55); continue; }
       // Making an island takes a moment, so only a few are made in one frame and the far ones appear a little later.
       if (!o.mesh) { if (fresh && performance.now() - t0 > 8) continue; fresh++; }
       const here = M.trs(o.x, 0, o.z); put(meshOf(o), here, { mist: o.mist, far, floor: o.floor }); for (const c of o.more) if (c.share === undefined || !far) put(c.mesh, here, { mist: o.mist, far, floor: o.floor, share: c.share && KV.clamp(1.25 - near / 38, .12, 1) }); if (o.free && !far) for (const f of o.fly || []) if (f.x !== undefined) { const up = canFly(f.to) ? .5 + Math.sin(t * .7) * .28 : 0; put(model('balloon', g => KV.Build.WONDERS.balloon(g)), M.trs(o.x + f.x, .97 + up, o.z + f.z, t * .1, 1.15), { mist: up ? o.mist : .5 }); if (up) pts.push(o.x + f.x, 1.6 + up, o.z + f.z, 3, 1, .8, .4, -.2); } if (o.won) o.bloom = Math.min(1, (o.bloom || 0) + dt * .55); if (o.sow && o.free && !far) drawWonder(o, t, put, pts);
-      if (o.par && !far) { const open = 1 - o.shut, ry = Math.atan2(o.dir[0], o.dir[1]), gx = o.x - o.dir[0] * (o.r - 1.1), gz = o.z - o.dir[1] * (o.r - 1.1), sw = open * open * (3 - 2 * open) * 1.75;
+      if (o.par && !far && W.stage?.o !== o) { const open = 1 - o.shut, ry = Math.atan2(o.dir[0], o.dir[1]), gx = o.x - o.dir[0] * (o.r - 1.1), gz = o.z - o.dir[1] * (o.r - 1.1), sw = open * open * (3 - 2 * open) * 1.75;
         for (const s of [0, 1]) { const side = s ? 1 : -1, rx = Math.cos(ry) * side * 1.12, rz = -Math.sin(ry) * side * 1.12; put(W.doors[o.n.pack.id], M.trs(gx + rx, .95, gz + rz, ry + (s ? Math.PI : 0) + (s ? 1 : -1) * -sw), { mist: o.mist * .5 }); }
         if (o.shut > .02) put(W.common.lock, M.trs(gx - o.dir[0] * .28, 2.1 - open * 3, gz - o.dir[1] * .28, ry + Math.PI, 1.05, 0, Math.sin(t * 2 + o.x) * .06 + open * 2), {}); }
-      if (hosted(o) && !far) { const j = t - (o.joy || -9), h = t - (o.hm || -9), hop = j < 1.6 ? Math.abs(Math.sin(j * 8)) * .8 * (1 - j / 1.6) : 0, br = Math.sin(t * 2.2 + o.x) * .025, raw = o === p.isle ? Math.atan2(p.x - o.hx, p.z - o.hz) : o.face, to = q === o ? raw : KV.clamp(raw, -1.1, 1.1), d = to - (o.turn ?? to), look = o.turn = (o.turn ?? to) + Math.atan2(Math.sin(d), Math.cos(d)) * (1 - Math.exp(-dt * 8)); /* turns towards you, but never its back to the camera */ put(folkOf(o), M.trs(o.hx, 1 + hop, o.hz, look, 1.12 + br, 0, h < 1.2 ? Math.sin(h * 9) * .13 : 0, 1.12 - br), { mist: o.mist, whole: 1 });
-        const m = W.eng.s.shells[o.id] || 0; o.shells.forEach(([x, z], i) => { if (!(m >> i & 1)) put(W.common.shell, M.trs(x, 1.2 + Math.sin(t * 2 + i) * .06, z, Math.atan2(C.eye[0] - x, C.eye[2] - z) + Math.sin(t * .9 + i) * .6, 1.15, 1), { glow: .25 }); });
+      if (hosted(o) && !far) { const j = t - (o.joy || -9), h = t - (o.hm || -9), hop = j < 1.6 ? Math.abs(Math.sin(j * 8)) * .8 * (1 - j / 1.6) : 0, br = Math.sin(t * 2.2 + o.x) * .025, eyes = W.stage?.o === o && W.stage.look(), nd = t - (o.nod ?? -9), raw = eyes ? Math.atan2(eyes[0] - o.hx, eyes[2] - o.hz) : W.stage?.o === o ? W.stage.face : o === p.isle ? Math.atan2(p.x - o.hx, p.z - o.hz) : o.face, to = q === o && W.stage?.o === o ? W.stage.face + KV.clamp(Math.atan2(Math.sin(raw - W.stage.face), Math.cos(raw - W.stage.face)), -.7, .7) : q === o ? raw : KV.clamp(raw, -1.1, 1.1), d = to - (o.turn ?? to), look = o.turn = (o.turn ?? to) + Math.atan2(Math.sin(d), Math.cos(d)) * (1 - Math.exp(-dt * 8)); /* turns towards you, but never its back to the camera */ put(folkOf(o), M.trs(o.hx, 1 + hop + (nd < .35 ? Math.sin(nd * 8.98) * .16 : 0), o.hz, look, 1.12 + br, 0, h < 1.2 ? Math.sin(h * 9) * .13 : 0, 1.12 - br), { mist: o.mist, whole: 1 });
+        const m = W.eng.s.shells[o.id] || 0; o.shells.forEach(([x, z], i) => { if (!(m >> i & 1) && W.stage?.o !== o) put(W.common.shell, M.trs(x, 1.2 + Math.sin(t * 2 + i) * .06, z, Math.atan2(C.eye[0] - x, C.eye[2] - z) + Math.sin(t * .9 + i) * .6, 1.15, 1), { glow: .25 }); });
         if (o.st === 'gold' || o.st === 'silver' || o.st === 'due') putKey(o, M.trs(o.hx, 3.95 + Math.sin(t * 1.7 + o.z) * .14 + hop, o.hz, Math.atan2(C.eye[0] - o.hx, C.eye[2] - o.hz) + Math.sin(t * 1.1 + o.z) * .7, .8), { whole: 1, glow: .35 * (1 - .9 * o.dull), tint: coat(o) }); }
       if (o.mist > .06 && dd < 85) { const R = KV.rng('m' + o.id), n = o.st === 'outline' ? 5 : 8; for (let i = 0; i < n; i++) { const a = R.f() * 6.28 + t * .05 * (i % 2 ? 1 : -1), d = R.f() * o.r * .9; pts.push(o.x + Math.cos(a) * d, 1.6 + R.f() * 2.2 + Math.sin(t * .5 + i) * .3, o.z + Math.sin(a) * d, 5.5 + R.f() * 3.5, .86, .93, .96, Math.min(.42, o.mist * .5) * KV.clamp((85 - dd) / 25, 0, 1)); } } }
+
+    if (W.stage && q === W.stage.o) { const s = W.stage; if (s.stand) { const e = 1 - Math.exp(-dt * 5); p.x += (s.stand[0] - p.x) * e; p.z += (s.stand[2] - p.z) * e; p.ry = Math.atan2(q.hx - p.x, q.hz - p.z) * .6; } s.draw(dt, put); }
 
     // every gold or silver key hangs in the tree at home
     if (hyp(C.at[0], C.at[2]) < 48) { let i = 0; for (const o of W.isles) if (o.n && (o.st === 'gold' || o.st === 'silver' || o.st === 'due')) { const a = i * 2.4, r = 2.3 + (i % 5) * .46, h = 4.1 - (i % 4) * .22, x = Math.cos(a) * r, z = -5 + Math.sin(a) * r; put(model('thread', g => g.cyl(.02, .02, 1.9, 5, '#7a5641')), M.trs(x, h + .4, z), {}); putKey(o, M.trs(x, h, z, Math.sin(t * .5 + i * 2.4) * .7, .52, 0, Math.sin(t * 1.3 + i) * .14), { glow: .25 * (1 - .9 * o.dull), tint: coat(o) }); if (i % 2 === 0) pts.push(Math.cos(a) * r, h, -5 + Math.sin(a) * r, .9, 1, .8, .35, -.35); i++; } }
@@ -247,7 +263,7 @@
     if (W.mark && t - W.mark.t < .6) pts.push(W.mark.x, 1.15, W.mark.z, 1 + (t - W.mark.t) * 4, 1, 1, .9, -.7 * (1 - (t - W.mark.t) / .6));
     W.bursts = W.bursts.filter(b => (b.t += dt) < 1.3); for (const b of W.bursts) { b.vy -= 7 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt; pts.push(b.x, b.y, b.z, .6, ...b.c, -(1 - b.t / 1.3)); }
     for (let i = 0; i < 5; i++) { const a = t * .16 + i * 1.3, r = 20 + i * 5; put(W.common.bird, M.trs(C.at[0] + Math.cos(a) * r, 9 + i * 1.3 + Math.sin(t + i), C.at[2] - 8 + Math.sin(a) * r, -a, .9, 0, Math.sin(t * 5 + i) * .12, .9 * (1 + Math.sin(t * 7 + i) * .7)), {}); }
-    GL.frame({ eye: C.eye, at: C.at, fov: C.fov, shift: C.shift, t, draws, pts, q: W.q, look: W.look, who: W.mode === 'play' ? [p.x, y, p.z] : null });
+    GL.frame({ eye: C.eye, at: C.at, fov: C.fov, shift: C.shift, t, draws, pts, q: W.q, look: W.look, who: W.mode === 'play' && !W.show ? [p.x, y, p.z] : null, rug: W.stage && q === W.stage.o ? W.stage.rug : null });
     W.drawLabels(nearest);
   };
 

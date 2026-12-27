@@ -2,7 +2,7 @@
 <style>body{font:16px/1.5 system-ui;margin:24px;max-width:1000px}.bad{color:#b3261e;font-weight:700}.ok{color:#176b3a}</style>
 <h1>Curiterra verifiers</h1><p>Tests try examples that somebody thought of. Verifiers prove rules for every case within a stated limit, or solve the puzzles on their own and compare.
 Open with #answers,sv (or en, af), #help, #wrong, #visits (whole visits in the real game), #laws, or #laws,name for one of them. Nothing after # runs everything.</p><div id="out"></div>
-<script>for (const f of 'src/core src/words src/locales/sv src/locales/en src/locales/af src/generators src/puzzles/steps src/glyphs src/packs/num src/packs/sprak src/packs/logik src/packs/natur src/packs/engelska src/packs/atlas src/engine src/visuals verify/eyes verify/solve-num verify/solve-lang verify/solve-more verify/laws verify/laws-dust verify/laws-exact verify/help verify/visits'.split(' ')) document.write(`<script src="${f}.js"><\/script>`);</script>
+<script>for (const f of 'src/core src/words src/locales/sv src/locales/en src/locales/af src/generators src/puzzles/steps src/puzzles/pointer src/glyphs src/packs/num src/packs/sprak src/packs/logik src/packs/natur src/packs/engelska src/packs/dator src/packs/atlas src/engine src/visuals verify/eyes verify/solve-num verify/solve-lang verify/solve-more verify/solve-hands verify/laws verify/laws-dust verify/laws-exact verify/help verify/visits'.split(' ')) document.write(`<script src="${f}.js"><\/script>`);</script>
 <script>
 'use strict';
 const out = document.getElementById('out'), lines = [], log = (s, c = '') => { lines.push(s); const p = document.createElement('p'); p.className = c; p.textContent = s; out.append(p); }; let bad = 0, open = 0; const fail = s => { bad++; log(s, 'bad'); };

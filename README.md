@@ -7,14 +7,17 @@ rests on: numbers open addition, addition opens multiplication. Win a key and so
 phone held upright, but speed on real phones and tablets has not been tried yet. Or open `index.html` from a copy of this
 repository, or share the single file `dist/curiterra.html`. Nothing to install.
 
-- 55 playable ideas in Swedish: numbers, reading, patterns and first programming, nature, first English. 43 in Afrikaans
-  and 39 in English, where reading is still to come: it cannot be translated and needs its own path in each language.
+- 58 playable ideas in Swedish: numbers, reading, patterns and first programming, nature, first English, using a mouse. 46 in Afrikaans
+  and 42 in English, where reading is still to come: it cannot be translated and needs its own path in each language.
 - Every idea opens with a short lesson: Lysa explains it out loud while things move on a little stage.
 - Answers are more than picking one of four: drag, build, sort, drum, trace, find the way, lay words, and speak, if a grown-up allows it.
 - Choose the language at the top of the start page. Each player keeps their own.
-- 73 more ideas are charted in the mist, from using a computer to today's unsolved questions.
+- 70 more ideas are charted in the mist, from writing on a keyboard to today's unsolved questions.
 - Made for children who cannot read: every question is spoken by itself, and new ways of answering are earned like keys. The first time a child
   meets one, Lysa shows how. Where no voice can be heard, the question is written out for whoever sits beside.
+- Pointing, dragging and scrolling are islands of their own, where a mouse or a touchpad is at hand. A slip of the hand is no mistake there.
+- When a new key opens gates, the camera goes there and shows them opening.
+- One kind of exercise is played in the world itself, with things that have weight and shadow; the others are still flat and follow later.
 - Small children need not steer: with the firefly button on, the player follows Lysa to the next place. It starts switched on under the age of seven.
 - Lysa the firefly finds the starting place, then keeps puzzles at the right level. If something is too hard, she leads
   the way to the idea underneath it first.

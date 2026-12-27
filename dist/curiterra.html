@@ -21,7 +21,7 @@ h1,h2,h3{font-family:var(--big);font-weight:800;line-height:1.05;margin:0;text-w
 .round,#hud>button{width:62px;height:62px;border-radius:50%;background:#fff;color:var(--sea);box-shadow:0 5px 0 #0b46532e,0 5px 0 #b9d3d6;display:grid;place-items:center}.round:active,#hud>button:active{transform:translateY(4px);box-shadow:0 1px 0 #b9d3d6}
 #hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto;position:absolute}#home{left:16px;top:16px}#mute{left:92px;top:16px}#follow{left:168px;top:16px;opacity:.75}.questing #follow{display:none}#follow[aria-pressed=true]{opacity:1;background:#fff3b8;box-shadow:0 5px 0 #e0ab1c,0 0 0 4px #ffc531}#adultBtn{right:16px;top:16px;width:52px!important;height:52px!important;opacity:.82;overflow:hidden}#adultBtn,.holdit{touch-action:manipulation;user-select:none;-webkit-user-select:none}.holdit{position:relative;overflow:hidden}.holdit::after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:#ffc53188}.holdit.hold::after{width:100%;transition:width 1.4s linear}#adultBtn::after{content:"";position:absolute;inset:auto 0 0;height:0;background:#ffc53199}#adultBtn.hold::after{height:100%;transition:height 1.4s linear}
 #map{right:20px;bottom:22px;width:88px!important;height:88px!important;background:var(--sun)!important;color:#5b3900!important;box-shadow:0 6px 0 #c98f0c!important}#map .meface{position:absolute;width:40px;left:-10px;top:-10px}
-#shells{left:16px;bottom:22px;display:flex;align-items:center;gap:8px;font:800 28px var(--big);text-shadow:0 2px 6px #06303acc}#shells svg{width:42px}
+#shells{left:16px;bottom:22px;padding:8px 14px;border-radius:24px;background:#fffdf7;box-shadow:0 4px 0 #0000001f;animation:shells .4s}@keyframes shells{0%{opacity:0;translate:0 30px}}#shells[hidden]{display:none}.shellrow{display:flex;align-items:center;justify-content:center;gap:6px}.shellrow svg{width:34px}.shellrow .hat{width:44px;margin-left:8px}.shellrow .none{filter:grayscale(1);opacity:.28}
 #place{left:50%;top:22px;transform:translateX(-50%);font:800 clamp(24px,4vw,40px)/1.05 var(--big);text-shadow:0 3px 14px #06303a,0 1px 3px #06303a;text-align:center;pointer-events:none;width:min(60vw,700px);animation:in .4s}
 #bubble{left:50%;bottom:30px;transform:translateX(-50%);max-width:min(620px,calc(100vw - 230px));background:#fffdf4;color:#24323a;padding:14px 22px;border-radius:26px;font-size:clamp(17px,2.2vw,22px);line-height:1.35;text-align:center;box-shadow:0 0 0 6px #ffe08a66,0 8px 30px #06303a55;text-wrap:balance}
 @keyframes in{from{opacity:0;translate:0 12px}}
@@ -104,6 +104,21 @@ h1,h2,h3{font-family:var(--big);font-weight:800;line-height:1.05;margin:0;text-w
 @media(max-aspect-ratio:21/20){#screen .title:has(.who):not(.pickone):not(.box){padding-top:96px}}
 /* a new player's name */
 .nameit{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:14px}.nameit .face{width:112px;flex:none}.nameit input{width:min(56vw,420px);min-width:0;height:84px;border:0;border-radius:28px;background:#fff;color:#24323a;font:800 40px var(--big);text-align:center;padding:0 18px;box-shadow:0 7px 0 #c4d7da}.nameit input:focus{outline:6px solid var(--sun)}.naming p{margin:0 auto 18px;max-width:34em}.naming .go{margin:0 auto;display:grid}
+/* Pointing, dragging and scrolling (src/hands.js). --s is how wide a thing is, in percent of the field. */
+.do.aim,.do.drag,.do.scroll{--fw:min(100%,92vh,760px)}.field{position:relative;width:var(--fw);aspect-ratio:8/5;max-height:52vh;border-radius:32px;overflow:hidden;box-shadow:0 8px 0 #0000001f;container-type:inline-size;user-select:none;-webkit-user-select:none;cursor:default}
+.field.meadow{background:linear-gradient(#bfe6f2,#e6f5e4 34%,#9fce74 35%,#7fb95a)}.field.night{background:linear-gradient(#1d2a55,#3d4b86 62%,#2c4a4e 63%,#223b3a)}
+.it2{position:absolute;translate:-50% -50%;width:calc(var(--s)*1cqw);aspect-ratio:1;display:grid;place-items:center;background:none;border:0;border-radius:50%;padding:0;cursor:inherit;color:inherit;transition:filter .3s,scale .25s}.it2 .pic{font-size:calc(var(--s)*.82cqw);line-height:1;pointer-events:none}.it2 svg{width:100%;pointer-events:none}
+.it2.dim{filter:grayscale(1) brightness(.62);opacity:.75}.it2.near{scale:1.12;filter:grayscale(.5) brightness(.9);opacity:1}.it2.lit{animation:pop2 .5s;filter:drop-shadow(0 0 14px #ffe48a)}.it2.grown{filter:none}@keyframes pop2{40%{scale:1.3}}
+.do.drag .free{cursor:grab;touch-action:none;z-index:2;filter:drop-shadow(0 4px 3px #0a2a3340)}.do.drag .held{cursor:grabbing;z-index:4;scale:1.14;filter:drop-shadow(0 12px 8px #0a2a3355)}.do.drag .in{z-index:1}.do.drag .goal .pic{filter:drop-shadow(0 4px 3px #0a2a3340)}.do.drag[inert] .free{transition:left .5s,top .5s,scale .25s}
+.field.own:before{content:"";position:absolute;inset:0 auto 0 0;width:18%;background:#fffdf7;border-right:5px dashed #cdbf9a}
+.field.window{border:12px solid #a5683f;max-height:50vh}.view{position:absolute;inset:0;overflow-y:scroll;overscroll-behavior:contain;scrollbar-width:auto;scrollbar-color:#e8980c #fff3d6}.view::-webkit-scrollbar{width:26px;background:#fff3d6}.view::-webkit-scrollbar-thumb{background:#e8980c;border-radius:13px;border:4px solid #fff3d6}
+.page{position:relative;width:100%;background:linear-gradient(#a9dcf3,#dff2ea 60%,#e9f5dc 84%)}.tree{position:absolute;inset:0;width:100%;height:100%}.page .gone{visibility:hidden}
+.edge{position:absolute;left:50%;translate:-50% 0;width:74px;height:74px;padding:7px;border-radius:50%;background:#fffdf7;opacity:0;pointer-events:none}.edge.glow{position:absolute;opacity:1}.edge.up{top:10px}.edge.down{bottom:10px}.edge svg{width:100%}.carried{position:absolute;left:14px;top:14px;width:78px;height:78px;border-radius:50%;background:#fffdf7;display:grid;place-items:center;font-size:46px;box-shadow:0 4px 0 #0000001f;animation:pop2 .5s}.carried .pic{font-size:1em}
+.field.glow{outline-offset:-8px}.go:disabled{filter:grayscale(.8);opacity:.45;cursor:default}#qShow:has(.gear){padding:8px 18px;border-radius:24px}#qShow .gear{height:min(84px,11vh);display:block}#qShow.pulse{animation:nod .5s 2}@keyframes nod{50%{scale:1.14}}#hand .arrow2{display:none}#hand[data-act]:not([data-act=""]) .palm{display:none}#hand[data-act]:not([data-act=""]) .arrow2{display:block}#hand[data-act=press] .arrow2 path,#hand[data-act=hold] .arrow2 path{fill:#f5b921}#hand[data-act=roll]:not([data-act=""]) .arrow2{display:none}.field .go{position:absolute;right:14px;bottom:18px;width:76px;height:76px;z-index:2}.field .go.ripe{animation:nod .5s 3}
+@media(max-width:760px){.do.aim,.do.drag,.do.scroll{--fw:100%}.field{border-radius:22px}.edge{width:58px;height:58px}.carried{width:58px;height:58px;font-size:34px}}
+#adultHint{right:80px;top:20px;max-width:min(60vw,300px);padding:9px 16px;border-radius:20px;background:#fffdf7;color:#24323a;font-size:17px;box-shadow:0 4px 0 #0000001f;pointer-events:none}#adultHint:empty{display:none}
+#quest.world{inset:0;background:none;border-radius:0;box-shadow:none;animation:none;pointer-events:none}#quest.world::before{display:none}#quest.world>*,#quest.world .stage>*{pointer-events:auto}#quest.world{padding:14px 18px;align-content:start;gap:8px}#quest.world .qtop{pointer-events:none}#quest.world .qtop>*{pointer-events:auto}#quest.world #qSteps{flex:0 0 auto;margin:0 auto;background:var(--c);border-radius:24px;padding:8px 16px}#quest.world #qKey{background:var(--c);border-radius:24px;padding:2px 10px}#quest.world #qAsk{justify-self:center;align-self:start;background:#fffdf7;color:#24323a;border-radius:28px;padding:12px 26px;box-shadow:0 6px 0 #0000001f;max-width:min(92vw,820px)}#quest.world .stage{position:static;overflow:visible;padding:0;pointer-events:none}#quest.world #qHelp{position:absolute;left:22px;bottom:22px;max-width:min(40vw,380px)}
+.world #qDo{position:fixed;inset:0;pointer-events:none!important;z-index:0}.world .qtop,.world #qAsk,.world #qHelp,.world #hand{z-index:2}.real,.zone{position:absolute;left:0;top:0;margin:0;translate:-50% -50%;background:none;border:0;padding:0;border-radius:50%;pointer-events:auto;cursor:grab;touch-action:none}.zone{pointer-events:none;border-radius:20px}.real.held{cursor:grabbing}.real:focus-visible{outline:5px solid #ffc531}.real.glow{box-shadow:0 0 0 6px #ffc531,0 0 34px 10px #ffc531aa;animation:none}.world #qDo .go{position:absolute;right:max(28px,6vw);bottom:28px;margin:0;pointer-events:auto}.questing:has(#quest.world) #hud{visibility:hidden}
 </style>
 </head>
 <body>
@@ -114,14 +129,14 @@ h1,h2,h3{font-family:var(--big);font-weight:800;line-height:1.05;margin:0;text-w
   <button type="button" id="follow"><svg class="ico" viewBox="0 0 50 50"><circle cx="36" cy="13" r="7" fill="#ffd24a"/><path d="M36 1v2M48 13h-2M44.500 4.500L43 6M27.500 4.500L29 6"/><path d="M6 44q2-12 12-13t9-10" stroke-dasharray="5 7"/></svg></button>
   <button type="button" id="adultBtn"><svg class="ico" viewBox="0 0 50 50"><path d="M25 8a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM9 43q2-14 16-14t16 14"/></svg></button><span id="adultHint"></span>
   <button type="button" id="map"><svg class="ico" viewBox="0 0 50 50"><path d="M4 12l14-6 14 6 14-6v32l-14 6-14-6-14 6zM18 6v32M32 12v32"/></svg><span class="meface"></span></button>
-  <div id="shells"></div><div id="place" hidden></div><div id="bubble" role="status" hidden></div>
+  <div id="shells" class="shellrow" hidden></div><div id="place" hidden></div><div id="bubble" role="status" hidden></div>
 </div>
 <div id="gate" hidden></div>
 <section id="quest" hidden>
   <div class="qtop"><button type="button" class="round" id="qBack"><svg class="ico" viewBox="0 0 50 50"><path d="M30 8L14 25l16 17"/></svg></button><div id="qSteps"></div><div id="qKey"></div><button type="button" class="round" id="qMic" hidden><svg class="ico" viewBox="0 0 50 50"><path d="M25 6a7 7 0 0 1 7 7v11a7 7 0 0 1-14 0V13a7 7 0 0 1 7-7zM11 23q0 15 14 15t14-15M25 38v7"/></svg></button><button type="button" class="round" id="qFilm" hidden><svg class="ico" viewBox="0 0 50 50"><path d="M5 12h40v26H5zM5 19h40M13 12l5 7M24 12l5 7M35 12l5 7M21 24l9 5-9 5z"/></svg></button><button type="button" class="round" id="qSay"><svg class="ico" viewBox="0 0 50 50"><path d="M6 19h9l12-10v32L15 31H6zM34 17q6 8 0 16"/></svg></button></div>
   <p id="qAsk"></p>
   <div class="stage"><div id="qShow"></div><div id="qHelp" hidden></div><div id="qDo"></div></div>
-  <svg id="hand" viewBox="0 0 80 90" hidden><path d="M26 8q8-6 14 2l8 26 6-6q8-4 10 4l3 4q8-2 9 6 4 20-8 34-10 10-26 7-16-4-24-20L6 44q-2-8 6-9 6 0 10 7l4 5-6-31q-1-6 6-8z" fill="#fff" stroke="#24323a" stroke-width="3.500" stroke-linejoin="round"/></svg>
+  <svg id="hand" viewBox="0 0 80 90" hidden><g class="arrow2"><path d="M26 8v52l13-12 11 24 11-5-11-23 18-2z" fill="#fff" stroke="#24323a" stroke-width="4" stroke-linejoin="round"/></g><path class="palm" d="M26 8q8-6 14 2l8 26 6-6q8-4 10 4l3 4q8-2 9 6 4 20-8 34-10 10-26 7-16-4-24-20L6 44q-2-8 6-9 6 0 10 7l4 5-6-31q-1-6 6-8z" fill="#fff" stroke="#24323a" stroke-width="3.500" stroke-linejoin="round"/></svg>
 </section>
 <div id="screen" class="overlay" hidden></div>
 <div id="mapview" hidden></div>
@@ -748,7 +763,7 @@ låda|låda|lådor|lådan|en|L|2|`,
     'First we fetch a helper key. Follow the lights!': 'Först hämtar vi en hjälpnyckel. Följ ljusen!',
     'Follow the lights!': 'Följ ljusen!',
     'A new hat! You can change it in your house.': 'En ny hatt! Du kan byta i ditt hus.',
-    'That door was heavy! We fetch a helper key first. Follow the lights!': 'Den dörren var tung! Vi hämtar en hjälpnyckel först. Följ ljusen!',
+    'That gate was heavy! We fetch a helper key first. Follow the lights!': 'Den grinden var tung! Vi hämtar en hjälpnyckel först. Följ ljusen!',
     'Now you are stronger! Let us go back and try again.': 'Nu har du blivit starkare! Vi går tillbaka och provar igen.',
     'You lit a new gem on the key!': 'Du tände en ny ädelsten på nyckeln!',
     'Good work! The key is growing.': 'Bra jobbat! Nyckeln växer.',
@@ -1724,6 +1739,63 @@ låda|låda|lådor|lådan|en|L|2|`,
     'Write and mend a word': 'Skriv och rätta ett ord',
     'Save it and find it again': 'Spara och hitta igen',
     'Safe on the net: when to ask': 'Trygg på nätet: när du ska fråga',
+    'This gate is open now: {name}!': 'Den här grinden är öppen nu: {name}!',
+    'More gates have opened as well!': 'Och fler grindar har öppnats!',
+    'A shell! Find five, and you get a new hat.': 'En snäcka! Hitta fem, så får du en ny hatt.',
+    // Using a computer
+    'Here we practise with the mouse or the touchpad.': 'Här övar vi med musen eller styrplattan.',
+    'Oops, you let go a little too early. Take it again and go on!': 'Oj, du släppte lite för tidigt. Ta tag igen och fortsätt!',
+    'A tall picture. Scroll to see more.': 'En hög bild. Rulla för att se mer.',
+    'Here we practise with a mouse or a touchpad. Come back when you play on a computer that has one!': 'Här övar vi med mus eller styrplatta. Kom tillbaka när du spelar på en dator som har en sådan!',
+    'Put the arrow on the bubbles and press. Pop!': 'Sätt pilen på bubblorna och tryck. Poff!',
+    'Put the arrow on the light. Hold the button down and follow the path!': 'Sätt pilen på ljuset. Håll ner knappen och följ vägen!',
+    'This is a mouse as well. But it does not eat cheese!': 'Det här är också en mus. Men den äter ingen ost!',
+    'Slide it around on the table, and the arrow moves along.': 'Flytta musen på bordet, så följer pilen med.',
+    'Some computers have a touchpad. There you slide with one finger.': 'En del datorer har en styrplatta. Där låter du ett finger glida.',
+    'Put the arrow on the star. Look, it lights up!': 'Sätt pilen på stjärnan. Titta, den lyser!',
+    'Now press once, on the mouse button or on the pad. Click!': 'Tryck nu en gång, på musens knapp eller på plattan. Klick!',
+    '{A} jumps! The arrow was on it when you pressed.': '{A} hoppar! Pilen var på den när du tryckte.',
+    'Did you miss? Then nothing happens.': 'Missade du? Då händer det ingenting.',
+    '{A} wants to go to {b}. We help!': '{A} ska till {b}. Vi hjälper till!',
+    'Put the arrow on {a} and press the button down.': 'Sätt pilen på {a} och tryck ner knappen.',
+    'Do not let go! Keep the button down while you drag.': 'Släpp inte! Håll ner knappen medan du drar.',
+    'Look, {a} comes along, all the way.': 'Titta, {a} följer med hela vägen.',
+    'Now let go. There it stays!': 'Släpp nu. Där stannar den!',
+    'Did you let go too early? Then it waits where it is.': 'Släppte du för tidigt? Då stannar den där och väntar på dig.',
+    'That does not matter! Just take it again and go on.': 'Det gör ingenting! Ta bara tag igen och fortsätt.',
+    'Here is a tall picture. At the very top we see {a}.': 'Här är en hög bild. Högst upp ser vi {a}.',
+    'But the picture goes on further down! The rest is only hidden.': 'Men bilden fortsätter längre ner! Resten är bara gömd.',
+    'Roll the wheel on the mouse with your finger.': 'Rulla på hjulet på musen med ett finger.',
+    'On a touchpad you slide two fingers up or down.': 'På en styrplatta låter du två fingrar glida uppåt eller neråt.',
+    'The picture is scrolling! There is {a}.': 'Bilden rullar! Där är {a}.',
+    'A little more. Right at the bottom lives {a}!': 'Lite till. Allra längst ner bor {a}!',
+    'And up again the same way. {A} is still there!': 'Och upp igen på samma sätt. {A} är kvar!',
+    'Put the arrow on every star. Then they light up!': 'Sätt pilen på varje stjärna. Då börjar de lysa!',
+    'Move the arrow slowly, and let it rest on the star.': 'Flytta pilen sakta och låt den vila på stjärnan.',
+    'Put the arrow on {a} and press!': 'Sätt pilen på {a} och tryck!',
+    'First the arrow, then the button. Press once!': 'Först pilen, sedan trycker du. Bara en gång!',
+    'Press every pile of earth, and something will grow there!': 'Tryck på varje jordhög, så växer det upp något där!',
+    'What a lovely garden you made!': 'Vilken fin trädgård du har gjort!',
+    'Press the button down and keep it down while you drag. Let go when you are there.': 'Tryck ner knappen och håll den nere medan du drar. Släpp när du är framme.',
+    'Drag {a} to {b}. Keep the button down all the way!': 'Dra {a} till {b}. Håll ner knappen hela vägen!',
+    'Drag {a} to {b}.': 'Dra {a} till {b}.',
+    'Drag all the {things} to {b}. Leave the rest where they are!': 'Dra alla {things} till {b}. Låt resten ligga kvar!',
+    'Now it is tidy here!': 'Nu är det städat här!',
+    'Make a picture of your own! Drag things out onto the grass. Press the big tick when you are done.': 'Gör en egen bild! Dra ut saker på gräset. Tryck på den stora gula knappen när du är klar.',
+    'What a picture! Tell somebody about it.': 'Vilken bild! Berätta om den för någon.',
+    'Roll the wheel on the mouse, or slide two fingers on the touchpad.': 'Rulla på hjulet på musen, eller låt två fingrar glida på styrplattan.',
+    '{A} lives at the very bottom. Scroll down and press it!': '{A} bor allra längst ner. Rulla ner och tryck på den!',
+    'Find {a} and press it! Is it higher up or further down?': 'Var är {a}? Rulla uppåt eller neråt och tryck på {a}!',
+    '{A} is hungry. Fetch {b} from the very bottom. Then go up again and press {a}!': '{A} är hungrig. Hämta {b} längst ner. Rulla sedan upp och tryck på {a}!',
+    'Yum! Thank you for your help.': 'Mums! Tack för hjälpen.',
+    'Let your child move the arrow to something on the screen. Take your time, and do not take over the mouse.': 'Låt barnet själv flytta pilen till något på skärmen. Ta god tid på er, och låt bli att ta över musen.',
+    'Open a drawing program and draw a long line together without letting go.': 'Öppna ett ritprogram och rita en lång linje tillsammans utan att släppa.',
+    'Move the arrow a little, and press again.': 'Flytta pilen lite och tryck igen.',
+    'Try the other button, or just one finger.': 'Prova den andra knappen, eller bara ett finger.',
+    'That is {a}. Look for {b}!': 'Det där är {a}. Leta efter {b}!',
+    'Only the {things} go there.': 'Det är bara {things} som ska dit.',
+    'Good! Now go up again to {a}, and press!': 'Bra! Rulla nu upp till {a}, och tryck!',
+    'Together, look at a long web page with pictures. What is at the very bottom?': 'Titta tillsammans på en lång webbsida med bilder. Vad finns allra längst ner?',
   },
 });
 
@@ -2170,7 +2242,7 @@ låda|boks|bokse|die boks||B|1|`,
     'Follow the lights!': 'Volg die liggies!',
     'A new hat! You can change it in your house.': '\'n Nuwe hoed! In jou huis kan jy \'n ander hoed kies.',
     'Look! Something new is growing here.': 'Kyk! Hier groei iets nuuts.',
-    'That door was heavy! We fetch a helper key first. Follow the lights!': 'Daardie deur was swaar! Ons gaan haal eers \'n hulpsleutel. Volg die liggies!',
+    'That gate was heavy! We fetch a helper key first. Follow the lights!': 'Daardie hek was swaar! Ons gaan haal eers \'n hulpsleutel. Volg die liggies!',
     'Now you are stronger! Let us go back and try again.': 'Nou is jy sterker! Kom ons gaan terug en probeer weer.',
     'You lit a new gem on the key!': 'Jy het \'n nuwe edelsteen op die sleutel laat skyn!',
     'Good work! The key is growing.': 'Mooi gewerk! Die sleutel groei.',
@@ -3041,6 +3113,63 @@ låda|boks|bokse|die boks||B|1|`,
     'Write and mend a word': 'Skryf en maak ’n woord reg',
     'Save it and find it again': 'Stoor dit en vind dit weer',
     'Safe on the net: when to ask': 'Veilig op die net: wanneer om te vra',
+    'This gate is open now: {name}!': 'Hierdie hek is nou oop: {name}!',
+    'More gates have opened as well!': 'Nog hekke het ook oopgegaan!',
+    'A shell! Find five, and you get a new hat.': '’n Skulp! Kry vyf, dan kry jy ’n nuwe hoed.',
+    // Using a computer
+    'Here we practise with the mouse or the touchpad.': 'Hier oefen ons met die muis of die raakpaneel.',
+    'Oops, you let go a little too early. Take it again and go on!': 'Oeps, jy het ’n bietjie te vroeg gelos. Vat dit weer en gaan aan!',
+    'A tall picture. Scroll to see more.': '’n Hoë prent. Rol om meer te sien.',
+    'Here we practise with a mouse or a touchpad. Come back when you play on a computer that has one!': 'Hier oefen ons met ’n muis of ’n raakpaneel. Kom terug wanneer jy op ’n rekenaar speel wat een het!',
+    'Put the arrow on the bubbles and press. Pop!': 'Sit die pyltjie op die borrels en druk. Plop!',
+    'Put the arrow on the light. Hold the button down and follow the path!': 'Sit die pyltjie op die liggie. Hou die knoppie in en volg die pad!',
+    'This is a mouse as well. But it does not eat cheese!': 'Dit is ook ’n muis. Maar hy eet nie kaas nie!',
+    'Slide it around on the table, and the arrow moves along.': 'Skuif dit op die tafel rond, dan beweeg die pyltjie saam.',
+    'Some computers have a touchpad. There you slide with one finger.': 'Party rekenaars het ’n raakpaneel. Daar skuif jy met een vinger.',
+    'Put the arrow on the star. Look, it lights up!': 'Sit die pyltjie op die ster. Kyk, hy skyn!',
+    'Now press once, on the mouse button or on the pad. Click!': 'Druk nou een keer: die muis se knoppie of die paneel. Klik!',
+    '{A} jumps! The arrow was on it when you pressed.': '{A} spring! Die pyltjie was daar toe jy gedruk het.',
+    'Did you miss? Then nothing happens.': 'Het jy gemis? Dan gebeur daar niks.',
+    '{A} wants to go to {b}. We help!': '{A} wil na {b} toe gaan. Ons help!',
+    'Put the arrow on {a} and press the button down.': 'Sit die pyltjie op {a} en druk die knoppie in.',
+    'Do not let go! Keep the button down while you drag.': 'Moenie los nie! Hou die knoppie in terwyl jy sleep.',
+    'Look, {a} comes along, all the way.': 'Kyk, {a} kom die hele pad saam.',
+    'Now let go. There it stays!': 'Los nou. Daar bly dit!',
+    'Did you let go too early? Then it waits where it is.': 'Het jy te vroeg gelos? Dan wag dit net daar.',
+    'That does not matter! Just take it again and go on.': 'Dit maak nie saak nie! Vat dit net weer en gaan aan.',
+    'Here is a tall picture. At the very top we see {a}.': 'Hier is ’n hoë prent. Heel bo sien ons {a}.',
+    'But the picture goes on further down! The rest is only hidden.': 'Maar die prent gaan onder nog verder! Die res is net weggesteek.',
+    'Roll the wheel on the mouse with your finger.': 'Rol die wieletjie op die muis met jou vinger.',
+    'On a touchpad you slide two fingers up or down.': 'Op ’n raakpaneel skuif jy twee vingers op of af.',
+    'The picture is scrolling! There is {a}.': 'Die prent rol! Daar is {a}.',
+    'A little more. Right at the bottom lives {a}!': 'Nog ’n bietjie. Heel onder woon {a}!',
+    'And up again the same way. {A} is still there!': 'En weer op, net so. {A} is nog daar!',
+    'Put the arrow on every star. Then they light up!': 'Sit die pyltjie op elke ster. Dan begin hulle skyn!',
+    'Move the arrow slowly, and let it rest on the star.': 'Skuif die pyltjie stadig en laat dit op die ster rus.',
+    'Put the arrow on {a} and press!': 'Sit die pyltjie op {a} en druk!',
+    'First the arrow, then the button. Press once!': 'Eers die pyltjie, dan die knoppie. Druk een keer!',
+    'Press every pile of earth, and something will grow there!': 'Druk op elke hopie grond, dan groei daar iets!',
+    'What a lovely garden you made!': 'Wat ’n pragtige tuin het jy gemaak!',
+    'Press the button down and keep it down while you drag. Let go when you are there.': 'Druk die knoppie in en hou dit in terwyl jy sleep. Los wanneer jy daar is.',
+    'Drag {a} to {b}. Keep the button down all the way!': 'Sleep {a} na {b} toe. Hou die knoppie die hele pad in!',
+    'Drag {a} to {b}.': 'Sleep {a} na {b} toe.',
+    'Drag all the {things} to {b}. Leave the rest where they are!': 'Sleep al die {things} na {b} toe. Laat die res lê!',
+    'Now it is tidy here!': 'Nou is dit netjies hier!',
+    'Make a picture of your own! Drag things out onto the grass. Press the big tick when you are done.': 'Maak jou eie prent! Sleep dinge tot op die gras. Druk op die groot regmerkie wanneer jy klaar is.',
+    'What a picture! Tell somebody about it.': 'Wat ’n prent! Vertel iemand daarvan.',
+    'Roll the wheel on the mouse, or slide two fingers on the touchpad.': 'Rol die wieletjie op die muis, of skuif twee vingers op die raakpaneel.',
+    '{A} lives at the very bottom. Scroll down and press it!': '{A} woon heel onder. Rol af en druk daar!',
+    'Find {a} and press it! Is it higher up or further down?': 'Soek {a} en druk daar! Hoër op of verder af?',
+    '{A} is hungry. Fetch {b} from the very bottom. Then go up again and press {a}!': '{A} is honger. Gaan haal {b} heel onder. Gaan dan weer op en druk op {a}!',
+    'Yum! Thank you for your help.': 'Njam! Dankie vir jou hulp.',
+    'Let your child move the arrow to something on the screen. Take your time, and do not take over the mouse.': 'Laat jou kind self die pyltjie na iets op die skerm skuif. Vat julle tyd, en moenie die muis oorneem nie.',
+    'Open a drawing program and draw a long line together without letting go.': 'Maak ’n tekenprogram oop en trek saam ’n lang lyn sonder om te los.',
+    'Move the arrow a little, and press again.': 'Skuif die pyltjie ’n bietjie en druk weer.',
+    'Try the other button, or just one finger.': 'Probeer die ander knoppie, of net een vinger.',
+    'That is {a}. Look for {b}!': 'Dit is {a}. Soek {b}!',
+    'Only the {things} go there.': 'Net die {things} moet soontoe.',
+    'Good! Now go up again to {a}, and press!': 'Mooi! Gaan nou weer op na {a} toe, en druk!',
+    'Together, look at a long web page with pictures. What is at the very bottom?': 'Kyk saam na ’n lang webblad met prente. Wat is heel onder?',
   },
 });
 
@@ -3225,11 +3354,11 @@ låda|boks|bokse|die boks||B|1|`,
   KV.kindOf = s => [s.g, s.typed && 'type', s.see === true && 'see', s.read && 'read', s.judge && 'judge', s.kind, s.op && s.op !== 'n' && s.op, typeof s.by === 'string' && s.by, s.mid && 'mid', s.fix && 'fix', s.words && 'words', s.from, s.sym && 'sym'].filter(Boolean).join(':');
   // What a puzzle is about, as a short name: another animal or another order of the cards does not make it another puzzle.
   KV.sig = k => { const bare = v => Array.isArray(v) ? v.map(bare) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([q]) => q !== 'item' && q !== 'tap' && (q !== 'r' || v.t === 'scene')).map(([q, x]) => [q, bare(x)])) : v, j = v => JSON.stringify(bare(v ?? null)), all = l => l.map(j).sort().join();
-    const s = k.type + (k.show?.t === 'ear' ? '' : j(k.show)) + (k.opts ? j(k.opts.find(o => o.ok).v) + (k.opts.length < 3 ? j(k.say) : '') : k.type === 'spot' ? k.on + k.want + k.who : k.want !== undefined ? k.want : k.baskets ? j(k.baskets) : k.glyph || (k.n !== undefined ? k.n : k.free ? j(k.say) + all(k.tiles) : k.slots ? j(k.slots) : k.items ? all(k.items.map(x => x.v)) : k.pairs ? all(k.pairs.map(p => all(p.map(x => x.v)))) : k.best ? j([k.start, k.goal, k.walls]) : ''));
+    const s = k.type + (k.show?.t === 'ear' ? '' : j(k.show)) + (k.opts ? j(k.opts.find(o => o.ok).v) + (k.opts.length < 3 ? j(k.say) : '') : k.things ? j(k.say) + j(k.things.map(o => [o.v, Math.round(o.x / 9), Math.round(o.y / 9)])) : k.type === 'spot' ? k.on + k.want + k.who : k.want !== undefined ? k.want : k.baskets ? j(k.baskets) : k.glyph || (k.n !== undefined ? k.n : k.free ? j(k.say) + all(k.tiles) : k.slots ? j(k.slots) : k.items ? all(k.items.map(x => x.v)) : k.pairs ? all(k.pairs.map(p => all(p.map(x => x.v)))) : k.best ? j([k.start, k.goal, k.walls]) : ''));
     let h = 5381; for (let i = 0; i < s.length; i++) h = h * 33 + s.charCodeAt(i) >>> 0; return h.toString(36); };
 
   // One door into all puzzles. `typed: true` on any number puzzle swaps the choices for a number pad.
-  const HANDS = new Set('give build sort path trace line clap type pairs spot'.split(' '));
+  const HANDS = new Set('give build sort path trace line clap type pairs spot aim drag scroll'.split(' '));
   // `tools` are the ways of answering this learner has earned; with them, number choices sometimes become typing.
   KV.puzzle = (step, d, R, tools = []) => { const k = G[step.g](step, d, R), num = o => o.v.t === 'text' && /^\d+$/.test(o.v.s), want = k.type === 'pick' && k.opts.find(o => o.ok).v.s;
     const extra = !step.typed && !step.foreign && step.b > 1 && d > .5 && want && k.opts.every(num) && tools.includes('pad') && R.f() < .5;
@@ -3304,6 +3433,58 @@ låda|boks|bokse|die boks||B|1|`,
   // Different animals, and both a chair and a box to be at. The two stars are at the same thing, so that nobody can sort by chair and box instead.
   G('sortwhere', (p, d, R) => { const [x, y] = R.shuffle(R.pick([['on', 'under'], ['on', 'in'], ['on', 'beside'], ['under', 'beside'], ['in', 'beside']])), at = R.pick(Object.keys(AT).filter(b => AT[b].includes(x) && AT[b].includes(y))), box = r => r === 'in' ? 'låda' : r === 'under' ? 'stol' : R.pick(['låda', 'stol']), f = (r, bin) => R.sample(WHO, 3).map(a => { const b = box(r); return { v: scene(r, a, b), bin, say: told(r, a, b) }; });
     return { type: 'sort', say: t('Here are two stars. Put each picture with the star in the same place!'), bins: [x, y].map(r => scene(r, STAR, at)), items: R.shuffle([...f(x, 0), ...f(y, 1)]), guess: .1, hint: t('Take one picture at a time. Which star is in the same place?') }; }, make);
+})();
+
+</script><script>
+// Using a mouse or a touchpad: pointing, dragging and scrolling. The widgets for these tasks are in src/hands.js.
+// The picture of what the hand does (`show`) stands there from the start: if it came later, the field would move away under the arrow.
+// Everything lies in a field: x and y are the middle of a thing in percent of it, and s is how wide it is in percent of the width.
+'use strict';
+(() => {
+  const t = KV.t, G = KV.puzzleType, pic = id => ({ t: 'pic', id }), gear = what => ({ t: 'gear', do: what }), low = (a, b, d) => a + (b - a) * d;
+  const WHO = ['katt', 'hund', 'groda', 'kanin', 'ko', 'gris', 'anka', 'apa', 'igelkott', 'elefant'], TOYS = ['boll', 'nalle', 'bil', 'docka', 'robot', 'bok', 'äpple', 'banan', 'päron'], TO = ['låda', 'hus', 'båt', 'träd', 'stol'];
+  // n places for things that are s wide, side by side or in two rows, so that nothing covers anything else. A field is 8 by 5: what is s wide is 1.6 s high there.
+  // `y` is from where to where they may reach: on the grass by default, so that nobody hangs in the sky.
+  const lay = (n, s, R, { x = [5, 95], y = [32, 98] } = {}) => { const c = n > 4 ? 3 : n * s <= x[1] - x[0] ? n : 2, r = Math.ceil(n / c), w = (x[1] - x[0]) / c, h = (y[1] - y[0]) / r, up = s * .8;
+    return R.shuffle([...Array(c * r)].map((_, i) => { const lo = y[0] + h * (i / c | 0) + up, hi = lo + h - 2 * up; return [x[0] + w * (i % c + .5) + (R.f() - .5) * .6 * Math.max(0, w - s), hi > lo ? lo + R.f() * (hi - lo) : (lo + hi) / 2]; })).slice(0, n).map(p => p.map(v => +v.toFixed(1))); };
+  // The hand did right, but it is the wrong one: say what that is, and what to look for. (The hint is about the hand.)
+  const other = (a, b) => t('That is {a}. Look for {b}!', { a: KV.a(a), b: KV.def(b) });
+  const some = (l, n, R) => { const out = []; for (const w of R.shuffle([...l])) if (out.length < n && out.every(KV.unlike(w))) out.push(w); return out; };
+
+  // ---- pointing ------------------------------------------------------------------------------
+  // The arrow alone: nothing is pressed. A star lights up when the arrow has rested on it for a moment.
+  G('aimover', (p, d, R) => { const n = R.int(2, d > .5 ? 5 : 3), s = Math.round(low(20, 11, d)); return { type: 'aim', how: 'over', night: true, guess: .3, say: t('Put the arrow on every star. Then they light up!'), hint: t('Move the arrow slowly, and let it rest on the star.'), show: gear('point'),
+    things: lay(n, s, R, { y: [4, 66] }).map(([x, y]) => ({ v: pic('stjärna'), x, y, s, want: true })) }; });
+  // The arrow and the button. Another animal is a wrong answer; a press beside everything is only a slip.
+  G('aimclick', (p, d, R) => { const l = some(WHO, d > .5 ? 5 : 3, R), s = Math.round(low(22, l.length > 3 ? 11 : 14, d)); return { type: 'aim', how: 'press', guess: 1 / l.length, say: t('Put the arrow on {a} and press!', { a: KV.def(l[0]) }), hint: t('First the arrow, then the button. Press once!'), wrong: i => other(l[i], l[0]), show: gear('press'),
+    things: lay(l.length, s, R).map(([x, y], i) => ({ v: pic(l[i]), x, y, s, want: i === 0 })) }; });
+  // Every heap of earth, one after the other: the garden is made by whoever presses.
+  G('aimplant', (p, d, R) => { const n = R.int(3, d > .5 ? 6 : 4), s = Math.round(low(19, 11, d)), f = R.shuffle(['blomma', 'ros', 'svamp', 'gran']); return { type: 'aim', how: 'press', guess: .1, say: t('Press every pile of earth, and something will grow there!'), hint: t('First the arrow, then the button. Press once!'), show: gear('press'), after: t('What a lovely garden you made!'),
+    things: lay(n, s, R).map(([x, y], i) => ({ v: { t: 'heap' }, to: pic(f[i % f.length]), x, y, s, want: true })) }; }, { makes: true });
+
+  // ---- dragging ------------------------------------------------------------------------------
+  const HOLD = () => t('Press the button down and keep it down while you drag. Let go when you are there.');
+  G('dragto', (p, d, R) => { const a = R.pick([...WHO, ...TOYS]), b = R.pick(TO), left = R.f() < .5, s = Math.round(low(18, 12, d)), y = () => R.int(28, 72), far = low(26, 12, d);
+    return { type: 'drag', guess: .2, say: t('Drag {a} to {b}. Keep the button down all the way!', { a: KV.def(a), b: KV.def(b) }), hint: HOLD(), show: gear('hold'), things: [{ v: pic(a), x: Math.round(left ? far : 100 - far), y: y(), s, to: 0 }], goals: [{ v: pic(b), x: Math.round(left ? 100 - far : far), y: y(), s: Math.round(low(30, 22, d)) }] }; });
+  G('dragwhere', (p, d, R) => { const a = R.pick([...WHO, ...TOYS]), g = R.sample(TO, d > .5 ? 4 : 3), s = Math.round(low(17, 12, d)), w = R.int(0, g.length - 1);
+    return { type: 'drag', guess: 1 / g.length, say: t('Drag {a} to {b}.', { a: KV.def(a), b: KV.def(g[w]) }), hint: HOLD(), wrong: (i, j) => other(g[j], g[w]), show: gear('hold'), things: [{ v: pic(a), x: 50, y: 78, s, to: w }], goals: g.map((q, i) => ({ v: pic(q), x: Math.round((i + .5) / g.length * 88 + 6), y: 27, s: 20 })) }; });
+  // Everything of one kind goes along, and the rest stays where it is.
+  G('dragtidy', (p, d, R) => { const [a, ...no] = some(TOYS, 3, R), b = R.pick(['låda', 'båt']), n = d > .5 ? 3 : 2, s = Math.round(low(15, 11, d)), all = R.shuffle([...Array(n).fill(a), ...no.slice(0, d > .3 ? 2 : 1)]), at = lay(all.length, s, R, { x: [3, 64] });
+    return { type: 'drag', guess: .1, say: t('Drag all the {things} to {b}. Leave the rest where they are!', { things: KV.pl(a), b: KV.def(b) }), hint: HOLD(), wrong: () => t('Only the {things} go there.', { things: KV.pl(a) }), show: gear('hold'), after: t('Now it is tidy here!'), things: all.map((q, i) => ({ v: pic(q), x: at[i][0], y: at[i][1], s, ...(q === a ? { to: 0 } : {}) })), goals: [{ v: pic(b), x: 81, y: 52, s: 30 }] }; }, { makes: true });
+  // A picture of one's own. Whatever is dragged out onto the grass belongs there, wherever it is.
+  G('dragscene', (p, d, R) => { const l = [...some(WHO, 3, R), ...R.sample(['träd', 'hus', 'blomma', 'sol', 'boll', 'båt', 'svamp', 'bil'], 3)]; return { type: 'drag', open: 2, guess: .3, say: t('Make a picture of your own! Drag things out onto the grass. Press the big tick when you are done.'), hint: HOLD(), show: gear('hold'), after: t('What a picture! Tell somebody about it.'),
+    things: l.map((q, i) => ({ v: pic(q), x: 9, y: Math.round((i + .5) / l.length * 90 + 5), s: 10 })), goals: [] }; }, { makes: true });
+
+  // ---- scrolling -----------------------------------------------------------------------------
+  // A tall picture behind a low window: `tall` windows high, `from` is where the window stands at the start (0 top, 1 bottom). y is counted in percent of the whole picture.
+  // `order`: which things are pressed, one after the other. The first of them is never to be seen at the start.
+  const UP = ['fågel', 'apa', 'fjäril', 'bi'], MID = ['katt', 'uggla', 'orm', 'björn', 'löv'], DOWN = ['igelkott', 'groda', 'räv', 'kanin'] /* not the mouse: here that is the thing under the hand */, ROLL = () => t('Roll the wheel on the mouse, or slide two fingers on the touchpad.');
+  const tower = (R, d, up, mid, down) => { if (up === 'fågel') mid = mid.map(m => m === 'uggla' ? MID.find(x => x !== m && !mid.includes(x)) : m); /* an owl is a bird too */ const tall = d > .5 ? 5 : 3, at = [[10, up, 34], [36.5, mid[0], 31], [51, mid[1], 72], [65.5, mid[2], 34], [92, down, 50]] /* on the branches of the tree in hands.js */, use = tall > 3 ? at : [at[0], at[2], at[4]]; return { tall, things: use.map(([y, id, x]) => ({ v: pic(id), x: x + R.int(-3, 3) * (y === 10 || y === 92 ? 3 : 1), y, s: 15 })) }; };
+  G('scrolldown', (p, d, R) => { const down = R.pick(DOWN), k = tower(R, d, R.pick(UP), some(MID, 3, R), down); return { type: 'scroll', ...k, from: 0, order: [k.things.length - 1], guess: .2, wrong: i => other(k.things[i].v.id, down), say: t('{A} lives at the very bottom. Scroll down and press it!', { A: KV.cap(KV.def(down)) }), hint: ROLL(), show: gear('roll') }; });
+  // Up or down? The window stands in the middle, and only looking tells.
+  G('scrollfind', (p, d, R) => { const up = R.pick(UP), down = R.pick(DOWN), k = tower(R, d, up, some(MID, 3, R), down), top = R.f() < .5; return { type: 'scroll', ...k, from: .5, order: [top ? 0 : k.things.length - 1], guess: .2, wrong: i => other(k.things[i].v.id, top ? up : down), say: t('Find {a} and press it! Is it higher up or further down?', { a: KV.def(top ? up : down) }), hint: ROLL(), show: gear('roll') }; });
+  // Down for a thing and up again with it.
+  G('scrollfetch', (p, d, R) => { const who = R.pick(['apa', 'fågel']), a = R.pick(['äpple', 'banan', 'jordgubbe', 'päron']), k = tower(R, d, who, some(MID, 3, R), a); return { type: 'scroll', ...k, from: 0, order: [k.things.length - 1, 0], guess: .1, then: t('Good! Now go up again to {a}, and press!', { a: KV.def(who) }), wrong: (i, step) => other(k.things[i].v.id, step ? who : a), say: t('{A} is hungry. Fetch {b} from the very bottom. Then go up again and press {a}!', { A: KV.cap(KV.def(who)), b: KV.def(a), a: KV.def(who) }), hint: ROLL(), show: gear('roll'), after: t('Yum! Thank you for your help.') }; }, { makes: true });
 })();
 
 </script>
@@ -3564,6 +3745,23 @@ KV.pack({
 
 </script>
 <script>
+// Using a computer. What the hands do comes first and needs no reading.
+// `hand: 'pointer'`: such an island needs a mouse or a touchpad. Where there is none, nobody is led there and nothing is asked about it (engine.js); a finger
+// on the screen already points by itself. The islands that build on these are charted in atlas.js.
+KV.pack({
+  id: 'dig', name: 'The Machine Isles', colour: '#5b7c99', biome: 'machine', icon: '↖', warm: false,
+  nodes: [
+    { id: 'dig.point', name: 'Point and click', icon: '↖', age: 4, needs: [], hand: 'pointer', home: 'Let your child move the arrow to something on the screen. Take your time, and do not take over the mouse.',
+      steps: [{ b: 1, g: 'aimover', rep: 'see' }, { b: 2, g: 'aimclick', rep: 'hear' }, { b: 3, g: 'aimplant', rep: 'do' }] },
+    { id: 'dig.drag', name: 'Drag and drop', icon: '✥', age: 4, needs: ['dig.point'], hand: 'pointer', home: 'Open a drawing program and draw a long line together without letting go.',
+      steps: [{ b: 1, g: 'dragto', rep: 'see' }, { b: 2, g: 'dragwhere', rep: 'hear' }, { b: 3, g: 'dragtidy', rep: 'do' }, { b: 6, g: 'dragscene', rep: 'do' }] },
+    { id: 'dig.scroll', name: 'Scroll to see more', icon: '↕', age: 5, needs: ['dig.point'], hand: 'pointer', home: 'Together, look at a long web page with pictures. What is at the very bottom?',
+      steps: [{ b: 1, g: 'scrolldown', rep: 'see' }, { b: 2, g: 'scrollfind', rep: 'hear' }, { b: 3, g: 'scrollfetch', rep: 'do' }] },
+  ],
+});
+
+</script>
+<script>
 // The horizon: ideas that are charted but not built yet. They are real places on the map, in mist,
 // all the way out to questions nobody has answered. Give one `steps` and it becomes playable.
 // id | English | age | needs | master (which of KV.STRANDS, if it is a master key)
@@ -3648,16 +3846,12 @@ KV.pack({
     hist.stone|The Stone Age|8|hist.map
     hist.viking|The Viking Age|9|hist.stone
     hist.modern|The modern world|13|hist.viking`);
-  // Using a computer. What the hands do comes first and needs no reading. Which tool a child has is seen from what they do (touch, a pointer, keys); a browser
-  // cannot tell a mouse from a touchpad, so there a grown-up or the child touches a picture of it.
-  isle('dig', 'The Machine Isles', '#5b7c99', '↖', `
-    dig.point|Point and click|4|
-    dig.drag|Drag and drop|4|dig.point
-    dig.scroll|Scroll to see more|5|dig.point
+  // What comes after the first islands in dator.js. A browser cannot tell a mouse from a touchpad, so everything there is said and shown for both.
+  KV.extend('dig', rows(`
     dig.keys|Find the letters on the keyboard|6|dig.point read.letters
     dig.write|Write and mend a word|7|dig.keys read.words
     dig.save|Save it and find it again|7|dig.drag read.words
-    dig.safe|Safe on the net: when to ask|7|dig.point`);
+    dig.safe|Safe on the net: when to ask|7|dig.point`));
 })();
 
 </script>
@@ -3686,6 +3880,7 @@ KV.pack({
   // A key goes with the archipelago it is named after, wherever it was earned.
   const keyOf = id => KV.nodes[id]?.key || id, packOf = id => KV.nodes[keyOf(id)]?.pack.id, bits = (a, b) => { const o = { ...a }; for (const id in b) o[id] = (o[id] || 0) | b[id]; return o; };
 
+  KV.pointer ??= true; // whether this device has a mouse or a touchpad: main.js finds out
   KV.Engine = class {
     constructor(state, now) { this.s = state; this.now = now || (() => Date.now()); this.adopt(); }
 
@@ -3750,6 +3945,8 @@ KV.pack({
     isOpen(id) { const n = KV.nodes[id], s = this.s.n[this.key(id)]; return !n.outline && n.needs.every(q => this.hasKey(q)) && (!!s?.k || n.steps.slice(0, 3).every(q => this.canUse(id, q)) && (!!s?.n || this.bright(n.needs))); }
     // Dust is mistakes on a key already won that right answers have not made up for: `g` goes up by one for each mistake and down by one for each right
     // answer, between 0 and CAKED. From DUSTY on the key is dusty. Time never does this: a key that has waited long only gets a review.
+    // An island for a mouse or a touchpad, on a device that has none: it waits. Nobody is led there, and nothing is asked about it.
+    lacks(id) { return KV.nodes[id]?.hand === 'pointer' && !KV.pointer; }
     dusty(id) { const s = this.s.n[this.key(id)]; return !!s?.k && s.g >= DUSTY; }
     dull(id) { return this.dusty(id) ? .4 + .6 * (this.st(id).g - DUSTY) / (CAKED - DUSTY) : 0; }
     bright(needs) { return needs.filter(q => !this.dusty(q)).length >= needs.length * BRIGHT - 1e-9; }
@@ -3794,6 +3991,7 @@ KV.pack({
     // The question that asks about an island before anything has been earned: only listening and tapping, never a way of
     // answering that needs a key. Sums that are typed later are asked with choices here. Null: this island cannot be asked.
     placeStep(id) {
+      if (KV.nodes[id].hand) return null; // what the hands can do is seen on the island itself
       for (const s of KV.nodes[id].steps.slice(0, 3).reverse()) { if (s.g === 'trace') continue; const q = s.typed ? { ...s, typed: false } : s; if (!KV.toolOf(q)) return q; }
       return null;
     }
@@ -3837,7 +4035,7 @@ KV.pack({
     placeDone() {
       const got = [];
       for (const id of this.playable()) { const s = this.st(id);
-        if (!s.k && s.p >= .74 && this.placeStep(id) && KV.nodes[id].needs.every(q => this.hasKey(q))) { s.k = 1; got.push(id); this.write(id, { ok: 1 }, 's'); } }
+        if (!s.k && s.p >= .74 && (KV.nodes[id].hand ? !this.lacks(id) && this.age >= KV.nodes[id].age + 5 : this.placeStep(id)) && KV.nodes[id].needs.every(q => this.hasKey(q))) { s.k = 1; got.push(id); this.write(id, { ok: 1 }, 's'); } }
       this.s.placed = true; this.asked = null; return got;
     }
 
@@ -3883,7 +4081,7 @@ KV.pack({
     // A quest is a handful of puzzles, with an older idea mixed in when one is due (interleaving).
     questPlan(id) {
       const len = this.s.len || (this.age < 5 ? 4 : this.age < 8 ? 5 : 7), plan = Array(len).fill(id);
-      const old = [...this.dust().map(o => o.id), ...this.due()].filter(q => this.key(q) !== this.key(id) && !this.resting(q));
+      const old = [...this.dust().map(o => o.id), ...this.due()].filter(q => this.key(q) !== this.key(id) && !this.resting(q) && !this.lacks(q));
       if (old.length && len > 3) plan[Math.floor(len / 2)] = old[0];
       return plan;
     }
@@ -3927,7 +4125,9 @@ KV.pack({
     }
     // Kinds of thinking that the usual road never asks for do not light a gem.
     own(id, res) { return !res.more || KV.nodes[id].steps.some(q => q.b === res.b); }
-    under(id, ev) { const s = this.st(id); if (this.s.detour) return; s.hm = s.hr = 0; ev.detour = this.startDetour(id); s.h = ev.detour ? 0 : 1; }
+    // A helper key that needs a mouse is no help on a device without one: then a new way may be found.
+    get det() { const d = this.s.detour; return d && !this.lacks(d.to) ? d : null; }
+    under(id, ev) { const s = this.st(id); if (this.det) return; s.hm = s.hr = 0; ev.detour = this.startDetour(id); s.h = ev.detour ? 0 : 1; }
     stuck(s) { return s.rec.slice(-2).join('') === '00' || s.rec.filter(x => !x).length >= 3; }
     openHelp(s) { if (s.h) return; s.h = 1; s.hr = 0; s.helped = (s.helped || 0) + 1; s.w ||= EXPLAIN[s.helped - 1]; }
     // What waits to be explained, if anything: 'with' do one together, 'film' another film, 'start' one together where only the first move is shown,
@@ -3965,7 +4165,7 @@ KV.pack({
       const need = n.steps.slice(0, 3).reduce((m, q) => m | 1 << (q.b - 1), 0);
       const solid = s.p >= MASTER && s.rec.slice(-3).join('').endsWith('11') && (!deep || s.rec.slice(-3).every(x => x) && s.rec.filter(x => !x).length < 2);
       if (s.k < 2 && solid && s.n >= 4 && (s.b & need) === need && (s.m || !n.steps.some(KV.makes))) { s.k = 2; s.g = 0; s.iv = 0; for (const x of ['w', 'rest', 'h', 'hr', 'hm', 'flat', 'mark']) delete s[x]; s.due = this.now() + IV[0] * DAY; ev.key = true; this.write(id, { ok: 1 }, 'k'); for (const q of n.needs) if (KV.nodes[q].pack.id !== n.pack.id && this.st(q).k === 2) this.better(q, 1024, ev); if (this.s.detour && this.key(this.s.detour.from) === this.key(id)) this.s.detour = null; } // no helper needed any more
-      const det = this.s.detour;
+      const det = this.det;
       if (det && this.isShaky(id) && solid && --det.left <= 0) { ev.back = det.from; this.s.detour = null; Object.assign(this.st(det.from), { rec: [], d: .1, r: 0, missRep: null }, KV.nodes[det.from].more ? { h: 0, hr: 0, hm: 0 } : {}); }
       // With extra help there is something to try first, unless wrong answers have pointed twice at the same idea underneath.
       else if (deep && s.k < 2) { const w = !res.ok && res.why && this.key(res.why); if (w && s.why[w] >= 2 && !det) this.under(id, ev); else if (!res.ok && this.stuck(s)) this.openHelp(s); }
@@ -3976,7 +4176,7 @@ KV.pack({
     // Struggling? Look underneath for the idea most likely to be missing.
     startDetour(id) {
       const n = KV.nodes[id], s = this.st(id); let best = null, top = -1;
-      for (const [a, dist] of n.above) { const q = this.where(a); if (!q || !this.isOpen(q) || this.resting(q)) continue; const t = this.st(q), v = (1 - t.p) * (t.k === 1 ? 1.6 : 1) + .15 * Math.min(3, s.why[a] || 0) + .12 / dist; if (v > top) { top = v; best = q; } }
+      for (const [a, dist] of n.above) { const q = this.where(a); if (!q || !this.isOpen(q) || this.resting(q) || this.lacks(q)) continue; const t = this.st(q), v = (1 - t.p) * (t.k === 1 ? 1.6 : 1) + .15 * Math.min(3, s.why[a] || 0) + .12 / dist; if (v > top) { top = v; best = q; } }
       s.rec = []; s.why = {};
       if (!best) { s.d = 0; s.r = 0; return null; }
       const t = this.st(best); t.p = Math.min(t.p, .6); t.rec = []; t.d = .1;
@@ -3986,13 +4186,13 @@ KV.pack({
 
     // ---- where should the lights lead? ---------------------------------------------------------
     recommend() {
-      const out = [], add = (id, why) => { if (id && !this.resting(id) && !out.some(o => o.id === id)) out.push({ id, why }); };
-      if (this.s.detour) add(this.s.detour.to, 'detour');
+      const out = [], add = (id, why) => { if (id && !this.resting(id) && !this.lacks(id) && !out.some(o => o.id === id)) out.push({ id, why }); };
+      if (this.det) add(this.det.to, 'detour');
       const dust = this.dust(); if (dust[0]?.shut) add(dust[0].id, 'dust');
       const due = this.due(); if (due.length > 2) add(due[0], 'due');
       const last = this.s.log.length ? KV.nodes[this.s.log[this.s.log.length - 1][1]]?.pack.id : null;
       this.fringe().map(id => { const n = KV.nodes[id], s = this.st(id);
-        return { id, v: (s.n ? .8 : 0) + s.p - .08 * Math.max(0, n.age - this.age) - (n.pack.id === last && !s.n ? .35 : 0) + (n.world === this.world ? .4 : 0) + .02 * Math.min(10, [...n.below.keys()].filter(q => !KV.nodes[q].outline).length) + this.onPath(n) }; })
+        return { id, v: (s.n ? .8 : 0) + s.p - .08 * Math.max(0, n.age - this.age) - (n.pack.id === last && !s.n ? .35 : 0) + (n.world === this.world ? .4 : 0) + (n.hand && !n.needs.length ? .3 : 0) /* here everything else is answered with it */ + .02 * Math.min(10, [...n.below.keys()].filter(q => !KV.nodes[q].outline).length) + this.onPath(n) }; })
         .sort((a, b) => b.v - a.v).forEach(o => add(o.id, 'new'));
       dust.forEach(o => add(o.id, 'dust')); due.forEach(id => add(id, 'due'));
       const held = this.keys().filter(id => this.hasKey(id)).map(id => this.where(id)).filter(id => this.isOpen(id));
@@ -4207,6 +4407,8 @@ KV.voices = {};
     scene: v => { const chair = v.b === 'stol', off = v.wide || v.r === 'beside' ? 20 : 0, [x, foot, k] = KV.placeIn(v.b, v.r), who = v.r ? `<text x="${x + (v.r === 'beside' ? 0 : off)}" y="${foot - k * .11}" font-size="${k}" text-anchor="middle">${e(KV.W[v.a].pic)}</text>` : '', g = d => `<g transform="translate(${off} 0)">${d}</g>`;
       const lid = '<path d="M27 56h46v38H27z" fill="#d9a066"/><path d="M23 49h54v10H23z" fill="#c98d50"/><path d="M46 59h8v13h-8z" fill="#f0cf9c"/>', back = '<path d="M27 48h46v20H27z" fill="#8a5c33"/>', front = '<path d="M27 60h46v34H27z" fill="#d9a066"/><path d="M27 60l-11 9 4 5 7-5zM73 60l11 9-4 5-7-5z" fill="#c98d50"/><path d="M46 60h8v11h-8z" fill="#f0cf9c"/>', seat = '<path d="M72 8h7v40h-7z" fill="#9c5f2e"/><path d="M26 46h53v9H26z" fill="#b5703c"/><path d="M29 55h7v39h-7zM69 55h7v39h-7z" fill="#a4652f"/>';
       return `<svg class="scene" viewBox="0 0 100 98"><ellipse cx="${50 + off}" cy="94" rx="34" ry="3.5" fill="#0002"/>${chair ? g(seat) + who : v.r === 'in' ? g(back) + who + g(front) : g(lid) + who}</svg>`; },
+    heap: () => '<svg viewBox="0 0 100 70" class="heap"><path d="M6 62Q14 18 38 20q10-12 24 0 26 0 32 42z" fill="#8a6242"/><path d="M22 48q8-16 20-14M56 32q14 2 18 16" stroke="#6d4a30" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+    gear: v => KV.gear(v.do),
     dots: v => { const it = one(v.item); if (v.arr === 'dice' && v.n <= 6) return `<span class="dice">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<span>${DICE[v.n].includes(i) ? it : ''}</span>`).join('')}</span>`;
       if (v.arr === 'ten' || v.arr === 'dice') { const f = Math.max(1, Math.ceil(v.n / 10)); let h = ''; for (let k = 0; k < f; k++) h += `<span class="ten">${[...Array(v.room || 10)].map((_, i) => { const q = k * 10 + i; return `<span class="${v.split && q >= v.split ? 'alt' : ''}${v.cross && q < v.n && q >= v.n - v.cross ? ' x' : ''}">${q < v.n ? it : ''}</span>`; }).join('')}</span>`; return `<span class="tens">${h}</span>`; }
       // A ring has no first and no last, and things far apart have no rows: whoever counts them has to keep track of what has been counted.
@@ -4215,6 +4417,12 @@ KV.voices = {};
       const R = KV.rng(v.n * 7 + (v.item || '').length * 31), cell = i => `<span class="it${v.cross && i >= v.n - v.cross ? ' x' : ''}" style="${v.arr === 'scatter' ? `--dx:${R.int(-14, 14)}%;--dy:${R.int(-16, 16)}%;--r:${R.int(-14, 14)}deg` : ''}">${it}</span>`;
       return `<span class="dots${v.plus ? ' plus' : ''} n${v.n > 6 ? 'many' : v.n > 3 ? 'mid' : 'few'}">${[...Array(v.n)].map((_, i) => cell(i)).join('')}${v.plus ? `<span class="it come">${it}</span>` : ''}</span>`; },
   };
+  // A mouse and a touchpad, and what the hand does with them: point, press, hold (press and move) or roll. `only` shows one of the two, or the wheel turned 'up' or 'down'.
+  KV.gear = (what, only) => { const I = '#24323a', sun = '#f5b921', on = what === 'press' || what === 'hold', wave = (x, y, r = 0) => `<path transform="translate(${x} ${y}) rotate(${r})" d="M-7 4L0-5 7 4" fill="none" stroke="${sun}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`, roll = what === 'roll', way = only === 'up' || only === 'down' ? only : '';
+    const round = (x, y, a, b) => [[0, -b], [a, 0, 90], [0, b, 180], [-a, 0, 270]].map(([p, q, r]) => wave(x + p, y + q, r)).join(''), ways = (x, a) => (way !== 'down' ? wave(x, 50 - a) : '') + (way !== 'up' ? wave(x, 50 + a, 180) : ''), click = (x, y) => `<path d="M${x - 14} ${y - 6}l-9-6M${x} ${y - 13}v-10M${x + 14} ${y - 6}l9-6" stroke="${sun}" stroke-width="6" stroke-linecap="round"/>`;
+    const mouse = `<rect x="33" y="${on ? 24 : 22}" width="34" height="56" rx="17" fill="#fff" stroke="${I}" stroke-width="4"/>${on ? `<path d="M35 47V41a15 15 0 0 1 13-15v21z" fill="${sun}"/>` : ''}<path d="M35 48h30M50 24v24" stroke="${I}" stroke-width="3"/><rect x="45.500" y="30" width="9" height="14" rx="4.500" fill="${roll ? sun : '#cfd8dc'}" stroke="${I}" stroke-width="3"/>${what === 'press' ? click(40, 20) : roll ? ways(way ? 50 : 80, way ? 42 : 18) : round(50, 50, 32, 43)}`;
+    const tip = (x, y) => `<path d="M${x - 8} 100V${y}a8 8 0 0 1 16 0v${100 - y}z" fill="#f3c9a5" stroke="${I}" stroke-width="3.500"/>`, pad = `<rect x="6" y="14" width="88" height="66" rx="9" fill="#dfe7ea" stroke="${I}" stroke-width="4"/>${on ? `<circle cx="50" cy="52" r="17" fill="${sun}"/>` : ''}${roll ? tip(40, 52) + tip(60, 52) + wave(82, 34) + wave(82, 60, 180) : tip(50, 54)}${what === 'press' ? click(50, 42) : roll ? '' : round(50, 46, 32, 22)}`;
+    const both = !only, w = both ? 210 : 100; return `<svg viewBox="0 0 ${w} 100" class="gear">${only === 'pad' ? '' : mouse}${both ? `<g transform="translate(108 0)">${pad}</g>` : only === 'pad' ? pad : ''}</svg>`; };
   // Where somebody stands in such a picture: the middle, the feet and the size, on a sheet of 100 by 98.
   KV.placeIn = (b, r) => ({ on: [50, b === 'stol' ? 47 : 53, 42], in: [50, 72, 42], under: [50, 95, 36], beside: [19, 95, 38] }[r] || [50, 95, 38]);
   KV.vis = v => v ? (S[v.t] || S.text)(v) : '';
@@ -4276,6 +4484,8 @@ KV.voices = {};
       case 'line': { const lo = +a[0], hi = +a[1], ev = +a[2] || 1; return `<span class="fline" style="width:${u(s)};font-size:${u(3.4)}">${[...Array(hi - lo + 1)].map((_, i) => `<i style="left:${i / (hi - lo) * 100}%">${(i + lo) % ev ? '' : `<b>${i + lo}</b>`}</i>`).join('')}</span>`; }
       case 'grid': return `<span class="fgrid" style="width:${u(s)};--w:${a[0]};--h:${a[1]}">${'<i></i>'.repeat(a[0] * a[1])}</span>`;
       case 'me': return `<span style="display:block;width:${u(s)}">${KV.face(KV.me?.animal || 'fox', KV.me?.color)}</span>`;
+      case 'mouse': case 'pad': return `<span style="display:block;width:${u(s)}">${KV.gear(a[0] || 'none', k)}</span>`; // mouse.press, pad.roll: what the hand does
+      case 'pointer': return box(s, s * 1.3, '<path d="M6 4v82l21-19 16 38 18-8-16-36 29-2z" fill="#fff" stroke="#24323a" stroke-width="6" stroke-linejoin="round"/>', '0 0 80 110');
       case 'key': return `<span style="display:block;width:${u(s)}">${KV.keySvg('#d9452f')}</span>`;
     }
     return `<span style="font-size:${u(s * .86)}">${KV.W[v]?.pic || e(v)}</span>`; };
@@ -5385,6 +5595,49 @@ KV.voices = {};
 
 </script>
 <script>
+// Lessons: the mouse and the touchpad. Both are always shown, because nobody can see from here which of them a child has.
+'use strict';
+(() => {
+  const { film, say } = KV.Film, J = { fx: 'jump' }, G = { fx: 'glow' };
+  // The computer on the stage: a screen with the arrow in it, and below it what lies under the hand.
+  const screen = { s: ['@rect.white', 50, 30, 60, { z: 0 }] }, both = (what, y = 78) => ({ m: ['mouse.' + what, 34, y, 19], t: ['pad.' + what, 66, y, 19] });
+
+  film('dig.point', v => { const w = v.one('groda', 'katt', 'anka', 'kanin'); return [
+    say('This is a mouse as well. But it does not eat cheese!', { m: ['mouse.none', 66, 60, 26], a: ['mus', 30, 62, 20], o: ['ost', 30, 86, 11] }, { at: 'm' }),
+    say('Slide it around on the table, and the arrow moves along.', { a: null, o: null, ...screen, p: ['pointer', 34, 32, 7, { z: 9 }], m: ['mouse.point', 34, 78, 19] }, { at: 'p' }),
+    say('Some computers have a touchpad. There you slide with one finger.', { t: ['pad.point', 66, 78, 19], p: [0, 62, 20] }, { at: 't' }),
+    say('Put the arrow on the star. Look, it lights up!', { x: ['stjärna', 40, 23, 13, G], p: [0, 42, 27] }, { at: 'x' }),
+    say('Now press once, on the mouse button or on the pad. Click!', { x: null, w: [w, 60, 25, 14], p: [0, 62, 29], ...both('press') }, { at: 'm' }),
+    say('{A} jumps! The arrow was on it when you pressed.', { w: [0, , , , J] }, { at: 'w', o: { A: w + '.the' } }),
+    say('Did you miss? Then nothing happens.', { w: [0, 36, 24], p: [0, 54, 32], ...both('press') }, { at: 'p' }),
+    say('Move the arrow a little, and press again.', { w: [0, , , , J], p: [0, 38, 28] }, { at: 'p' }),
+  ]; });
+
+  // What is dragged is "den" in Swedish, so only words of that kind play here.
+  film('dig.drag', v => { const [a, b] = v.one([['boll', 'låda'], ['nalle', 'låda'], ['bil', 'hus'], ['katt', 'hus']]); return [
+    say('{A} wants to go to {b}. We help!', { ...screen, a: [a, 30, 24, 13, { z: 5 }], b: [b, 70, 24, 17, { z: 3 }], p: ['pointer', 50, 40, 7, { z: 9 }] }, { at: 'a', o: { A: a + '.the', b: b + '.the' } }),
+    say('Put the arrow on {a} and press the button down.', { p: [0, 32, 28], a: [0, , , , G], ...both('press') }, { at: 'p', o: { a: a + '.the' } }),
+    say('Do not let go! Keep the button down while you drag.', { p: [0, 52, 28], a: [0, 50, 24], ...both('hold') }, { at: 'm' }),
+    say('Look, {a} comes along, all the way.', { p: [0, 72, 24], a: [0, 70, 20] }, { at: 'a', o: { a: a + '.the' } }),
+    say('Now let go. There it stays!', { p: [0, 80, 36], a: [0, 70, 25, 11, J], ...both('none') }, { at: 'b' }),
+    say('Did you let go too early? Then it waits where it is.', { a: [0, 48, 28, 13, { fx: 'shake' }], p: [0, 56, 36] }, { at: 'a' }),
+    say('That does not matter! Just take it again and go on.', { p: [0, 72, 28], a: [0, 70, 25, 11, J], ...both('hold') }, { at: 'a' }),
+  ]; });
+
+  // All three live in one tall picture, which moves up behind the window.
+  film('dig.scroll', v => { const up = v.one('fågel', 'uggla', 'apa'), mid = v.one('katt', 'ko', 'hund'), low = v.one('igelkott', 'groda', 'räv'); return [
+    say('Here is a tall picture. At the very top we see {a}.', { ...screen, u: [up, 50, 24, 14], d: [mid, 50, 46, 14, { o: 0 }], l: [low, 50, 68, 14, { o: 0 }] }, { at: 'u', o: { a: up + '.a' } }),
+    say('But the picture goes on further down! The rest is only hidden.', { e: ['#❔', 50, 40, 7, J] }, { at: 'e' }),
+    say('Roll the wheel on the mouse with your finger.', { e: null, m: ['mouse.roll', 34, 78, 21, G] }, { at: 'm' }),
+    say('On a touchpad you slide two fingers up or down.', { t: ['pad.roll', 66, 78, 21, G] }, { at: 't' }),
+    say('The picture is scrolling! There is {a}.', { u: [0, 50, 4, , { o: 0 }], d: [0, 50, 24, , { o: 1 }], l: [0, 50, 46] }, { at: 'd', o: { a: mid + '.a' } }),
+    say('A little more. Right at the bottom lives {a}!', { d: [0, 50, 4, , { o: 0 }], l: [0, 50, 26, , { o: 1 }] }, { at: 'l', o: { a: low + '.a' } }),
+    say('And up again the same way. {A} is still there!', { l: [0, 50, 48, , { o: 0 }], u: [0, 50, 24, , { o: 1, fx: 'jump' }] }, { at: 'u', o: { A: up + '.the' } }),
+  ]; });
+})();
+
+</script>
+<script>
 // What is solid, what rolls and how to walk around things. Plain numbers only: nothing here draws, speaks or knows
 // about islands, so it can be tested without a screen and reused by any world.
 'use strict';
@@ -5454,7 +5707,7 @@ KV.voices = {};
       b.vy -= P.G * h; b.x += b.vx * h; b.y += b.vy * h; b.z += b.vz * h;
       for (const s of env.solids(b.x, b.z)) { if (b.y - b.r > (s.top ?? 9)) continue; const t = P.touch(s, b.x, b.z, b.r); if (!t) continue; b.x += t[0] * t[2]; b.z += t[1] * t[2]; const k = b.vx * t[0] + b.vz * t[1]; if (k < 0) { b.vx -= t[0] * k * 1.6; b.vz -= t[1] * k * 1.6; if (k < -1) hit?.(s, -k); } }
       const g = env.ground(b.x, b.z, b.y), G = (x, z) => env.ground(x, z, b.y);
-      if (g < P.WATER - .02) { const deep = P.WATER + b.r * .45 - b.y; if (deep > 0) { if (!b.wet) hit?.('water', -b.vy); b.wet = (b.wet || 0) + h; b.vy += (deep * 40 - b.vy * 5) * h + P.G * h; const f = Math.exp(-h * 2.2); b.vx *= f; b.vz *= f; } }
+      if (g < P.WATER - .02) { const deep = P.WATER + b.r * .45 - b.y; if (deep > 0) { if (!b.wet) { hit?.('water', -b.vy); b.vy *= .6; /* the splash takes the speed: a ball that falls from high up does not dive to the bottom */ } b.wet = (b.wet || 0) + h; b.vy += (deep * 40 - b.vy * 5) * h + P.G * h; const f = Math.exp(-h * 2.2); b.vx *= f; b.vz *= f; } }
       else if (b.y - b.r <= g) { b.on = true; b.wet = 0; b.y = g + b.r; if (b.vy < -1.4) { hit?.('ground', -b.vy); b.vy *= -.52; } else b.vy = 0;
         const e = .25, sx = (G(b.x + e, b.z) - G(b.x - e, b.z)) / (2 * e), sz = (G(b.x, b.z + e) - G(b.x, b.z - e)) / (2 * e); b.vx -= KV.clamp(sx, -1.5, 1.5) * 9 * h; b.vz -= KV.clamp(sz, -1.5, 1.5) * 9 * h; const f = Math.exp(-h * .8); b.vx *= f; b.vz *= f; }
     }
@@ -5521,11 +5774,13 @@ KV.voices = {};
     vec2 floorAt(vec2 p){return uFloor.z>0.?textureLod(uMap,(p-uFloor.xy)/(2.*uFloor.z)+.5,0.).rg:vec2(0.,1.);}`;
 
   // Every model. A copy has its own place (I: x y z turn), size (J: width, height, seed) and tint (T).
-  const PLACE = `layout(location=0)in vec3 P;layout(location=2)in vec4 C;layout(location=4)in vec4 I;layout(location=5)in vec4 J;uniform mat4 uVP,uM;uniform float uT;uniform vec4 uWho;
+  const PLACE = `layout(location=0)in vec3 P;layout(location=2)in vec4 C;layout(location=4)in vec4 I;layout(location=5)in vec4 J;uniform mat4 uVP,uM;uniform float uT;uniform vec4 uWho,uRug,uRugs;
     vec3 turn(vec3 p){float s=sin(I.w),c=cos(I.w);return vec3(c*p.x+s*p.z,p.y,c*p.z-s*p.x);}
     // Wind in slow gusts, and leaves and grass that make way for the walker.
     vec3 place(){vec3 q=(uM*vec4(turn(P*J.xyx)+I.xyz,1.)).xyz;float s=C.a;if(s>0.){float g=.55+.45*sin(q.x*.11+q.z*.07-uT*.7);q.xz+=s*J.y*g*vec2(sin(uT*1.5+q.x*.6+q.z*.35+J.z),cos(uT*1.15+q.z*.6+J.z))*.17+s*J.y*g*vec2(.06,.02);
-      vec2 v=q.xz-uWho.xz;float d=length(v),y=q.y-uWho.y;if(uWho.w>0.&&d<1.1&&y>.04&&y<1.1){float k=(1.1-d)*min(y,.6)*smoothstep(1.1,.7,y);q.xz+=v/max(d,.05)*k*1.1;q.y-=k*.45;}}return q;}`;
+      vec2 v=q.xz-uWho.xz;float d=length(v),y=q.y-uWho.y;if(uWho.w>0.&&d<1.1&&y>.04&&y<1.1){float k=(1.1-d)*min(y,.6)*smoothstep(1.1,.7,y);q.xz+=v/max(d,.05)*k*1.1;q.y-=k*.45;}
+      // Under the table and the box of the stage (stage.js) plants lie flat. uRug: middle and direction, uRugs: half width, from, to, up to this height.
+      vec2 a=q.xz-uRug.xy;float r=dot(a,uRug.zw);if(q.y<uRugs.w&&r>uRugs.y&&r<uRugs.z&&abs(a.y*uRug.z-a.x*uRug.w)<(r>-.2?1.75:uRugs.x))q.y=min(q.y,.97);}return q;}`;
 
   const S = KV.SHADERS = {
     model: [PLACE + `layout(location=1)in vec4 N;layout(location=3)in vec4 X;layout(location=6)in vec4 T;out vec3 w,n,c;flat out vec3 tint,root;flat out int m;out float k;
@@ -5703,23 +5958,23 @@ KV.voices = {};
     sides(V) { const row = i => [V[i], V[4 + i], V[8 + i], V[12 + i]], w = row(3), out = []; for (let i = 0; i < 3; i++) for (const s of [1, -1]) { const p = row(i).map((v, k) => w[k] + s * v), l = Math.hypot(p[0], p[1], p[2]); out.push(p.map(v => v / l)); } return out; },
     sees(S, { mesh: { mid, rad }, m }) { const x = m[0] * mid[0] + m[4] * mid[1] + m[8] * mid[2] + m[12], y = m[1] * mid[0] + m[5] * mid[1] + m[9] * mid[2] + m[13], z = m[2] * mid[0] + m[6] * mid[1] + m[10] * mid[2] + m[14], k = Math.max(Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], m[6])), r = rad * k + .4; for (const p of S) if (p[0] * x + p[1] * y + p[2] * z + p[3] < -r) return false; return true; },
     // draws: {mesh, m, mist, glow, tint, far, floor, share}; pts: flat array of 8 floats per point
-    frame({ eye, at, fov, t, draws, pts, q, shift, who, look }) {
+    frame({ eye, at, fov, t, draws, pts, q, shift, who, look, rug }) {
       const gl = this.gl; this.size(q); const W = this.c.width, Hh = this.c.height, hdr = !!this.fmt; if (!W || !Hh) return;
       const P = M.persp(fov, W / Hh, .5, 700); if (shift) { P[8] = shift[0]; P[9] = shift[1]; }
       const V = this.vp = M.mul(P, M.look(eye, at)), sun = norm(look.sun), disc = norm(look.disc);
       // The sun's own view, moved in whole dots of the shadow picture, so that shadows do not crawl while you walk.
       const R = M.look(sun, [0, 0, 0]), f = norm([at[0] - eye[0], 0, at[2] - eye[2]]), mid = M.pt(R, [at[0] + f[0] * 9, 0, at[2] + f[2] * 9]), dot1 = 72 / this.S, snap = v => Math.round(v / dot1) * dot1, Lm = M.mul(M.ortho(36, 1, 150), M.mul(M.trs(-snap(mid[0]), -snap(mid[1]), -mid[2] - 75), R));
       const lit = this.sides(Lm), seen = this.sides(V), grass = LEVELS[this.level].grass; let shown = 0, tris = 0;
-      const draw = d => { const m = d.mesh; gl.bindVertexArray(m.vao); if (m.count === undefined) gl.drawArrays(gl.TRIANGLES, 0, m.n); else gl.drawArraysInstanced(gl.TRIANGLES, 0, m.n, d.share === undefined ? m.count : Math.ceil(m.count * d.share * grass)); }, wind = [0, 0, 0, 0], live = who ? [...who, 1] : wind;
-      gl.bindFramebuffer(gl.FRAMEBUFFER, this.sf); gl.viewport(0, 0, this.S, this.S); gl.clear(gl.DEPTH_BUFFER_BIT); const sh = this.p.shadow; gl.useProgram(sh.p); gl.uniformMatrix4fv(sh.u.uVP, false, Lm); gl.uniform1f(sh.u.uT, t); gl.uniform4fv(sh.u.uWho, live); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3);
+      const draw = d => { const m = d.mesh; gl.bindVertexArray(m.vao); if (m.count === undefined) gl.drawArrays(gl.TRIANGLES, 0, m.n); else gl.drawArraysInstanced(gl.TRIANGLES, 0, m.n, d.share === undefined ? m.count : Math.ceil(m.count * d.share * grass)); }, wind = [0, 0, 0, 0], live = who ? [...who, 1] : wind, rugs = u => { gl.uniform4fv(u.uRug, rug ? rug[0] : wind); gl.uniform4fv(u.uRugs, rug ? rug[1] : [0, 0, 0, -99]); };
+      gl.bindFramebuffer(gl.FRAMEBUFFER, this.sf); gl.viewport(0, 0, this.S, this.S); gl.clear(gl.DEPTH_BUFFER_BIT); const sh = this.p.shadow; gl.useProgram(sh.p); gl.uniformMatrix4fv(sh.u.uVP, false, Lm); gl.uniform1f(sh.u.uT, t); gl.uniform4fv(sh.u.uWho, live); rugs(sh.u); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3);
       for (const d of draws) if (!d.far && d.share === undefined && d.mesh.n && this.sees(lit, d)) { gl.uniformMatrix4fv(sh.u.uM, false, d.m); draw(d); }
       gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, hdr ? this.T.scene : null); gl.viewport(0, 0, W, Hh); gl.clearColor(.01, .12, .2, 1); /* the deep sea bed in shaders.js fades to the same colour */ gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT); [[0, this.st], [1, this.none], [2, this.wt], [3, this.cs], [6, this.gt]].forEach(([i, x]) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); }); gl.activeTexture(gl.TEXTURE1);
       const common = p => { const u = p.u; gl.useProgram(p.p); gl.uniformMatrix4fv(u.uVP, false, V); gl.uniformMatrix4fv(u.uL, false, Lm); gl.uniform3fv(u.uSun, sun); gl.uniform3fv(u.uDisc, disc); gl.uniform3fv(u.uEye, eye); gl.uniform1f(u.uT, t); return u; };
       // Front things first and the ground last, so that the chip never paints what will be covered.
       const mine = { copies: [], grass: [], land: [], rest: [] }; for (const d of draws) if (d.mesh.n && this.sees(seen, d)) { shown++; tris += d.mesh.n / 3 * (d.mesh.count === undefined ? 1 : d.share === undefined ? d.mesh.count : Math.ceil(d.mesh.count * d.share * grass)); mine[d.share !== undefined ? 'grass' : d.mesh.count !== undefined ? 'copies' : d.floor ? 'land' : 'rest'].push(d); }
       const ground = (u, on) => { gl.bindTexture(gl.TEXTURE_2D, on ? on.tex : this.none); gl.uniform4f(u.uFloor, on ? on.x : 0, on ? on.z : 0, on ? on.e : 0, 0); if (on) { gl.uniform3fv(u.uG0, on.g0); gl.uniform3fv(u.uG1, on.g1); if (u.uPath) gl.uniform3fv(u.uPath, on.path); } };
-      let u = common(this.p.grass); gl.uniform4fv(u.uWho, live); for (const d of mine.grass) { gl.uniformMatrix4fv(u.uM, false, d.m); gl.uniform1f(u.uMist, d.mist || 0); ground(u, d.floor); draw(d); }
-      u = common(this.p.model); gl.uniform4fv(u.uWho, live);
+      let u = common(this.p.grass); gl.uniform4fv(u.uWho, live); rugs(u); for (const d of mine.grass) { gl.uniformMatrix4fv(u.uM, false, d.m); gl.uniform1f(u.uMist, d.mist || 0); ground(u, d.floor); draw(d); }
+      u = common(this.p.model); gl.uniform4fv(u.uWho, live); rugs(u);
       if (who) { const a = M.pt(V, [who[0], who[1] + 1.1, who[2]]), e = norm(sub(eye, who)), b = M.pt(V, [who[0] + e[0] * 1.3, who[1] + 1.1 + e[1] * 1.3, who[2] + e[2] * 1.3]); gl.uniform4f(u.uSee, (a[0] * .5 + .5) * W, (a[1] * .5 + .5) * Hh, b[2] * .5 + .5, 1.9 / a[3] / Math.tan(fov / 2) * Hh / 2); } else gl.uniform4f(u.uSee, 0, 0, 0, 1);
       let on = 0; for (const d of [...mine.rest, ...mine.copies, ...mine.land]) { gl.uniformMatrix4fv(u.uM, false, d.m); gl.uniform1f(u.uMist, d.mist || 0); gl.uniform1f(u.uGlow, d.glow || 0); gl.uniform4fv(u.uTint, d.tint || wind); gl.uniform4fv(u.uWho, d.whole ? wind : live); if (d.floor !== on) ground(u, on = d.floor); draw(d); }
       // The sea lies over what is already there and lets the bottom shine through where it is shallow.
@@ -5769,6 +6024,10 @@ KV.voices = {};
   KV.region('meadow', { grass: ['#79b84e', '#8cc659'], rock: ['#a79f8a', '#8d8672', '#736d5d'], path: '#d8c48d', own: 'hive', tunes: ['jetty', 'lullaby'], plan: [
     [4, 'round', { size: [.85, 1.15], at: [.58, .85], gap: 1.1 }], [2, 'bush', { size: [.9, 1.2], at: [.5, .86], gap: .5 }], [8, 'daisy', { colours: ['#fffdf7', '#f47c9b', '#8c7be0', '#ff9b54'], each: 9 }],
     [5, 'lupin', { colours: ['#7f6be0', '#e26aa5', '#5b8fe8'], each: 8 }], [2, 'stone', { size: [.4, .6], at: [.5, .8], gap: .6 }], [1, 'hive', { at: [.6, .8], gap: .8 }]] });
+
+  KV.region('machine', { grass: ['#7fb39a', '#93c4a8'], rock: ['#b9b3ad', '#98938f', '#777475'], path: '#d9cdb8', own: 'cog', tunes: ['rain', 'jetty'], plan: [
+    [4, 'cog', { at: [.5, .82], gap: 1.1 }], [3, 'round', { size: [.8, 1.05], at: [.56, .85], gap: 1 }], [3, 'bush', { size: [.8, 1.1], at: [.5, .86], gap: .5 }],
+    [6, 'daisy', { colours: ['#fffdf7', '#ffb84d', '#7fc4e8'], each: 9 }], [2, 'lupin', { colours: ['#5b8fe8', '#e8a23c'], each: 7 }], [2, 'stone', { size: [.35, .6], at: [.5, .85], gap: .6 }]] });
 
   KV.region('english', { grass: ['#6fae5c', '#7dba66'], rock: ['#e9e4d6', '#d3ccba', '#b5ae9d'], path: '#cfc8bb', own: 'phone', tunes: ['dusk', 'path'], plan: [
     [1, 'phone', { at: [.55, .7], gap: 1.2 }], [1, 'cottage', { at: [.62, .7], gap: 1.8, colour: '#e8e0cd' }], [4, 'round', { size: [.7, .9], at: [.55, .86], gap: .9 }],
@@ -5879,6 +6138,9 @@ KV.voices = {};
       const P = [[0, 5.75, 0, 1.75, .82]]; for (let i = 0; i < 6; i++) P.push([...at(i * 1.047 + .5, 1.55, 5.3 + (i % 2) * .22), 1.25, .85]); for (let i = 0; i < 9; i++) P.push([...at(i * .698, 2.72 + (i % 2) * .16, 4.32 + (i % 3) * .22), 1.02, .82]); g.crown(P, { col: ['#2f6638', '#5aa24a', '#c2dc70'], size: .23, sway: .32, dense: 1.7, core: .86 }); },
     phone(g) { g.wall(1.15, 1.15, 2.5); g.box(1, 2.3, 1, '#c8202f'); for (const a of [0, 1, 2, 3]) g.at(0, 0, 0, a * 1.5708, 1, 0, 0, g => g.at(0, .5, .5, 0, 1, 0, 0, g => { for (const x of [-.22, .22]) for (const y of [0, .5, 1]) g.at(x, y, 0, 0, 1, 0, 0, g => g.box(.34, .42, .04, '#cfe6ea')); })); g.at(0, 2.3, 0, 0, 1, 0, 0, g => g.box(1.12, .25, 1.12, '#a91725')); },
     block(g, i) { [() => g.wall(1.1, 1.1, 1.1), () => g.solid(.6, 1.2), () => g.solid(.62, 1.4), () => g.solid(.6, 1.3), () => g.wall(.8, .8, 1.9)][i % 5](); const c = ['#ef5b4c', '#f7c23c', '#4f8fe8', '#55b36b', '#fbf8f0'][i % 5]; [() => g.box(1.1, 1.1, 1.1, c), () => g.cyl(.6, .6, 1.2, 14, c, 0, true), () => g.cyl(.75, 0, 1.4, 4, c), () => g.at(0, .65, 0, 0, 1, 0, 0, g => g.ball(.65, c, { n: 14 })), () => { g.box(.5, 1.6, .5, c); g.at(0, 1.6, 0, .78, 1, 0, 0, g => g.box(.9, .35, .9, '#f7c23c')); }][i % 5](); },
+    // A cogwheel left standing in the grass, leaning a little, with a smaller one that fits its teeth.
+    cog(g) { const wheel = (r, n, c, c2) => { g.fine = 1.6; g.at(0, 0, 0, 0, 1, 1.5708, 0, g => { g.cyl(r, r, .3, 20, c, 0, true); g.at(0, -.04, 0, 0, 1, 0, 0, g => g.cyl(r * .72, r * .72, .38, 20, c2, 0, true)); g.at(0, -.09, 0, 0, 1, 0, 0, g => g.cyl(r * .24, r * .24, .48, 12, '#5a5f66', 0, true)); for (let i = 0; i < n; i++) { const a = i / n * 6.2832; g.at(Math.cos(a) * r, .03, Math.sin(a) * r, -a, 1, 0, 0, g => g.box(r * .34, .24, r * .3, c)); } }); };
+      g.wall(2, .6, 1.8); g.at(0, .72, -.15, 0, 1, -.1, 0, g => wheel(.86, 12, '#d9a13f', '#f0c36a')); g.at(1.02, .3, .02, 0, 1, -.1, .2, g => wheel(.4, 7, '#6f93a8', '#93b6c8')); },
     bridge(g, len) { const n = Math.max(4, Math.round(len / .62)); for (let i = 0; i < n; i++) { const t = (i + .5) / n; g.at(0, .86 + Math.sin(t * Math.PI) * .55, t * len, (g.R.f() - .5) * .06, 1, -Math.cos(t * Math.PI) * .55 * Math.PI / len, 0, g => g.box(2.1, .12, len / n * .86, g.R.pick(['#b98a5b', '#c4966a', '#ad7f52']))); }
       for (const s of [-1, 1]) for (let i = 0; i <= 4; i++) { const t = i / 4; g.at(s * 1.05, Math.sin(t * Math.PI) * .55 - .6, t * len, 0, 1, 0, 0, g => g.cyl(.1, .1, 2.2, 6, '#8d6240')); } },
     gate(g, c) { for (const s of [-1, 1]) g.at(s * 1.35, 0, 0, 0, 1, 0, 0, g => { g.wall(.46, .46, 2.9); g.box(.46, 2.9, .46, '#fbf8f0'); g.at(0, 2.9, 0, .785, 1, 0, 0, g => g.cyl(.45, 0, .4, 4, c)); }); g.at(0, 2.55, 0, 0, 1, 0, 0, g => { g.box(3.1, .34, .3, c); g.at(0, .34, 0, 0, 1, 0, 0, g => { g.ball(.3, '#f7c23c', { n: 8, sy: .9, sz: .5 }); for (const s of [-1, 1]) g.at(s * .55, 0, 0, 0, 1, 0, 0, g => g.ball(.2, '#fbf8f0', { n: 7, sz: .5 })); }); }); },
@@ -5947,6 +6209,52 @@ KV.voices = {};
       for (let i = 0; i < r * 1.1; i++) { const a = R.f() * 6.2832; if (!off(a)) continue; const n = R.int(1, 4), s0 = R.range(.25, .75); for (let k = 0; k < n; k++) { const s = s0 * R.range(.4, 1), q = R.range(1.02, 1.15), b = a + R.range(-.16, .16); if (off(b)) set(b, q, -.16 - (q - 1.02) * 2.2 + R.f() * .1, g => K.plant(g, 'stone', s, { tint: rk.map(x => x * R.range(.85, 1.12)) })); } }
       if (bio !== 'bare') for (let i = 0; i < 3; i++) { const a = R.f() * 6.2832; for (let k = 0; k < 11; k++) { const b = a + R.range(-.2, .2); if (off(b)) set(b, R.range(1.055, 1.13), -.22, g => K.plant(g, 'reed', R.range(.75, 1.15))); } } g.hard = keep; },
   };
+})();
+
+</script><script>
+// Things one can hold: small models for exercises that are played in the world itself (stage.js). Each stands on y = 0, looks towards +z and is about .6 across.
+// A word from words.js that has a model here can be used on the stage; one without it is shown flat, as before.
+'use strict';
+(() => {
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t), K = KV.Build;
+  // Turned on a lathe: a smooth body from a profile of [radius, height], with a colour for every height and, if asked for, a different one round the side.
+  const lathe = (g, prof, col, n = 26) => { const P = [], C = typeof col === 'function' ? col : () => hex(col);
+    for (const [j, [r, y]] of prof.entries()) { const a = prof[Math.max(0, j - 1)], b = prof[Math.min(prof.length - 1, j + 1)], dr = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dr, dy) || 1; P.push([...Array(n + 1)].map((_, i) => { const w = i / n * 6.2832, c = Math.cos(w), s = Math.sin(w); return [[c * r, y, s * r], [c * dy / l, -dr / l, s * dy / l], C(y / prof[prof.length - 1][1], w)]; })); }
+    for (let j = 0; j < P.length - 1; j++) for (let i = 0; i < n; i++) { const a = P[j][i], b = P[j][i + 1], c = P[j + 1][i + 1], d = P[j + 1][i]; g.tri(a[0], c[0], b[0], [a[2], c[2], b[2]], 0, [a[1], c[1], b[1]], 0); g.tri(a[0], d[0], c[0], [a[2], d[2], c[2]], 0, [a[1], d[1], c[1]], 0); } };
+  const curve = (pts, m = 5) => { const out = []; for (let i = 0; i < pts.length - 1; i++) { const p = [pts[Math.max(0, i - 1)], pts[i], pts[i + 1], pts[Math.min(pts.length - 1, i + 2)]]; for (let k = 0; k < m; k++) { const t = k / m; out.push([0, 1].map(d => Math.max(d ? -9 : 0, .5 * (2 * p[1][d] + (p[2][d] - p[0][d]) * t + (2 * p[0][d] - 5 * p[1][d] + 4 * p[2][d] - p[3][d]) * t * t + (3 * p[1][d] - p[0][d] - 3 * p[2][d] + p[3][d]) * t * t * t)))); } } return [...out, pts[pts.length - 1]]; };
+  const leaf = (g, s = 1, c = '#5fae4e') => g.ball(.1 * s, c, { n: 10, sx: 1.7, sy: .28, sz: .8 }), stem = (g, y, h = .16) => g.at(0, y, 0, 0, 1, 0, -.18, g => g.cyl(.022, .016, h, 7, '#6b4a30', 0, true));
+  const T = KV.Things = {
+    äpple(g) { const red = hex('#d2302a'), deep = hex('#a91f22'), gold = hex('#f2b24a'); lathe(g, curve([[.05, .05], [.16, 0], [.29, .13], [.32, .32], [.25, .5], [.12, .55], [.03, .48]]), (y, w) => mix(mix(deep, red, Math.min(1, y * 1.6)), gold, Math.max(0, Math.sin(w * 1 + .6)) ** 3 * .55 * y)); stem(g, .46); g.at(.1, .6, 0, 0, 1, 0, .35, g => leaf(g)); },
+    päron(g) { const a = hex('#b9c93b'), b = hex('#e9dc62'), blush = hex('#e39a4c'); lathe(g, curve([[.04, .04], [.17, 0], [.29, .16], [.27, .34], [.17, .5], [.13, .64], [.06, .72], [.01, .7]]), (y, w) => mix(mix(a, b, y), blush, Math.max(0, Math.sin(w + .8)) ** 4 * .7 * (1 - y))); stem(g, .68, .14); g.at(.09, .8, 0, 0, 1, 0, .3, g => leaf(g, .9)); },
+    jordgubbe(g) { const red = hex('#e23a3c'), deep = hex('#b81f33'); lathe(g, curve([[.01, 0], [.1, .05], [.21, .22], [.28, .4], [.22, .52], [.02, .54]]), y => mix(deep, red, Math.min(1, .2 + y))); for (let j = 0; j < 4; j++) for (let i = 0; i < 9; i++) { const y = .13 + j * .1, r = [.155, .215, .262, .278][j], a = (i + j % 2 / 2) / 9 * 6.2832; g.at(Math.cos(a) * r, y, Math.sin(a) * r, 0, 1, 0, 0, g => g.ball(.014, '#ffe08a', { n: 5, sy: 1.5, grad: 0 })); }
+      for (let i = 0; i < 6; i++) g.at(0, .54, 0, i * 1.047, 1, 0, 0, g => g.at(.12, 0, 0, 0, 1, 0, -.3, g => leaf(g, .95, '#4f9a45'))); stem(g, .54, .12); },
+    blomma(g) { const c = '#f7c531'; g.at(0, 0, 0, 0, 1, 0, 0, g => { g.cyl(.035, .025, .5, 8, '#4f9a45', 0, true); for (const s of [-1, 1]) g.at(s * .11, .16, 0, 0, 1, 0, s * .5, g => leaf(g, 1.1, '#57a84a')); g.at(0, .56, .02, 0, 1, -.95, 0, g => { for (let i = 0; i < 10; i++) g.at(0, 0, 0, i * .6283, 1, 0, 0, g => g.at(.19, 0, 0, 0, 1, 0, .15, g => g.ball(.1, i % 2 ? c : '#ffd75c', { n: 10, sx: 1.35, sy: .3, sz: .72 }))); g.at(0, .03, 0, 0, 1, 0, 0, g => g.ball(.13, '#7a4a26', { n: 12, sy: .5 })); }); }); },
+    fisk(g) { const c = '#f08a2c'; g.at(0, .27, 0, 0, 1, 0, 0, g => { g.ball(.25, c, { n: 20, sx: 1.3, sz: .62, patch: [[0, -1, 0], .35, '#ffe2b8'] }); for (const s of [-1, 1]) { g.at(-.42, s * .09, 0, 0, 1, 0, -s * .7, g => g.ball(.12, '#e06a1c', { n: 9, sx: 1.4, sz: .22 })); g.at(.2, .06, s * .125, 0, 1, 0, 0, g => { g.ball(.05, '#ffffff', { n: 9, sz: .5, grad: 0 }); g.at(.012, 0, s * .018, 0, 1, 0, 0, g => g.ball(.028, '#241c26', { n: 8, sz: .5, grad: 0 })); }); g.at(0, -.05, s * .15, s * .5, 1, 0, .3, g => g.ball(.08, '#e06a1c', { n: 8, sx: 1.4, sz: .25 })); } g.at(-.02, .23, 0, 0, 1, 0, .15, g => g.ball(.11, '#e06a1c', { n: 9, sx: 1.6, sz: .22 })); for (const x of [-.12, .04]) g.at(x, .01, 0, 0, 1, 0, 0, g => g.ball(.226, '#ffb866', { n: 14, sx: .16, sz: .72, sy: .98 })); }); },
+    stjärna(g) { const c = hex('#ffc531'), d = hex('#f0a21a'), p = [...Array(10)].map((_, i) => { const a = i / 10 * 6.2832 + Math.PI / 2, r = i % 2 ? .17 : .34; return [Math.cos(a) * r, Math.sin(a) * r, 0]; }); g.at(0, .28, 0, 0, 1, -.08, 0, g => { for (const s of [-1, 1]) for (let i = 0; i < 10; i++) { const a = p[i], b = p[(i + 1) % 10], m = [0, 0, .13 * s], N = v => M.norm([v[0] * 1.3, v[1] * 1.3, .32 * s]), M = KV.M; const l = [[a, d, N(a)], [b, d, N(b)], [m, c, [0, 0, s]]]; if (s < 0) l.reverse(); g.tri(...l.map(x => x[0]), l.map(x => x[1]), 0, l.map(x => x[2]), 0); }
+      for (const s of [-1, 1]) g.at(s * .06, .03, .115, 0, 1, 0, 0, g => g.ball(.026, '#3a2a26', { n: 8, sy: 1.4, sz: .5, grad: 0 })); K.smile(g, -.05, .118, .045); }); },
+    groda(g) { const c = '#64ad45'; for (const s of [-1, 1]) { g.at(s * .2, .11, -.03, s * .3, 1, 0, 0, g => g.ball(.13, c, { n: 12, sy: .85, sz: 1.3 })); g.at(s * .24, .03, .16, s * .35, 1, 0, 0, g => g.ball(.08, '#7cc255', { n: 9, sy: .35, sz: 1.5 })); g.at(s * .12, .05, .22, 0, 1, 0, 0, g => g.ball(.05, '#7cc255', { n: 8, sy: 1 })); }
+      g.at(0, .24, .02, 0, 1, .22, 0, g => g.ball(.23, c, { n: 20, sy: .92, sz: 1.05, patch: [[0, -.5, 1], .62, '#e8f0b4'] })); for (const s of [-1, 1]) g.at(s * .115, .45, .1, 0, 1, 0, 0, g => { g.ball(.085, c, { n: 12 }); g.at(s * .012, .012, .05, 0, 1, 0, 0, g => { g.ball(.056, '#ffffff', { n: 10, sz: .7, grad: 0 }); g.at(0, 0, .03, 0, 1, 0, 0, g => g.ball(.034, '#241c26', { n: 9, sz: .5, grad: 0 })); }); }); K.smile(g, .27, .27, .085, '#3c6a2c'); },
+    boll(g) { g.at(0, .3, 0, .4, .3, .5, .3, g => K.toy(g, '#d8362a')); },
+    svamp(g) { lathe(g, curve([[.12, 0], [.13, .08], [.09, .22], [.1, .34]]), '#f6ecd8', 16); lathe(g, curve([[.08, .27], [.27, .27], [.33, .34], [.26, .5], [.12, .59], [.01, .61]]), y => y < .5 ? hex('#f1dcc4') : hex('#d23a30')); for (const [a, e] of [[0, .3], [1.3, .75], [2.5, .35], [3.7, .7], [4.9, .4], [.6, 1.25], [3, 1.2]]) { const r = Math.cos(e) * .3, y = .335 + Math.sin(e) * .255; g.at(Math.cos(a) * r, y, Math.sin(a) * r, 0, 1, 0, 0, g => g.ball(.045, '#fff8ea', { n: 8, grad: 0 })); } },
+    kaka(g) { g.at(0, .3, 0, 0, 1, 1.25, 0, g => { lathe(g, curve([[.01, -.05], [.26, -.05], [.31, 0], [.26, .06], [.01, .075]]).map(([r, y]) => [r, y]), '#cf9350'); const R = KV.rng('kaka'); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .25 * Math.sqrt((i + .4) / 9); g.at(Math.cos(a) * r, .066, Math.sin(a) * r, 0, 1, 0, 0, g => g.ball(.036 + R.f() * .012, '#4b2c1c', { n: 7, sy: .7 })); } }); },
+    anka(g) { const c = '#f9cf3a'; g.at(0, .2, -.04, 0, 1, -.12, 0, g => g.ball(.23, c, { n: 18, sy: .82, sz: 1.22 })); g.at(0, .31, -.32, 0, 1, .7, 0, g => g.ball(.075, c, { n: 9, sz: 1.5, sy: .6 })); g.at(0, .47, .12, 0, 1, 0, 0, g => { g.ball(.16, c, { n: 16 }); g.at(0, -.02, .17, 0, 1, 0, 0, g => g.ball(.075, '#f08a2c', { n: 10, sy: .42, sz: 1.2 })); for (const s of [-1, 1]) g.at(s * .075, .05, .125, 0, 1, 0, 0, g => { g.ball(.029, '#241c26', { n: 8, sz: .6, grad: 0 }); g.at(.008, .012, .014, 0, 1, 0, 0, g => g.ball(.01, '#ffffff', { n: 5, grad: 0 })); }); }); for (const s of [-1, 1]) { g.at(s * .2, .23, -.05, s * .15, 1, .25, s * .2, g => g.ball(.13, '#f2ba22', { n: 10, sx: .4, sz: 1.3, sy: .8 })); g.at(s * .09, .02, .06, s * .3, 1, 0, 0, g => g.ball(.07, '#f08a2c', { n: 8, sy: .3, sz: 1.3 })); } },
+    snäcka(g) { const a = hex('#ffe3cf'), b = hex('#f29a86'), tip = hex('#e07a72'); g.at(-.2, .23, 0, .35, 1, 0, -1.15, g => { lathe(g, curve([[.02, -.14], [.1, -.08], [.2, .04], [.25, .16], [.2, .27], [.185, .29], [.19, .33], [.14, .42], [.125, .435], [.13, .47], [.08, .55], [.07, .56], [.07, .59], [.02, .69], [.004, .71]]), (y, w) => mix(mix(a, b, .5 + .5 * Math.sin(y * 30 + w)), tip, Math.max(0, y - .55) * 1.6));
+      g.at(-.05, .06, .17, 0, 1, 0, .25, g => { g.ball(.13, '#fff3e8', { n: 12, sx: .75, sy: 1.5, sz: .5 }); g.at(0, 0, .035, 0, 1, 0, 0, g => g.ball(.1, '#e8776f', { n: 10, sx: .6, sy: 1.5, sz: .4 })); }); for (let i = 0; i < 7; i++) { const w = i / 7 * 6.2832 + 2.1; g.at(Math.cos(w) * .235, .2, Math.sin(w) * .235, 0, 1, 0, 0, g => g.ball(.036, '#fff0e2', { n: 7 })); } }); },
+  };
+  // What moves by itself while it waits, and how: `hop` jumps on the spot, `flop` turns over, `roll` rocks. The rest sways a little.
+  KV.Things.alive = { groda: 'hop', anka: 'hop', fisk: 'flop', boll: 'roll', äpple: 'roll', stjärna: 'hop' };
+  // The basket things are put in: low and wide, woven from willow. One sees from above into rows of five, so that it can be counted at a glance.
+  KV.Things.basket = g => { const C = ['#d8a862', '#c08a48', '#cf9b55', '#b57f40'], W = 3, D = 1.75, H = 5, step = .25; g.box(W, .07, D, '#a9743a');
+    for (let i = 0; i < 7; i++) g.at(0, .071, -D / 2 + D * (i + .5) / 7, 0, 1, 0, 0, g => g.box(W - .06, .02, D / 7 - .02, i % 2 ? '#dcb06c' : '#d2a35e'));
+    const side = (len, x, z, ry) => g.at(x, 0, z, ry, 1, 0, 0, g => { const n = Math.round(len / step); for (let j = 0; j < H; j++) for (let i = 0; i < n; i++) g.at((i + .5 - n / 2) * len / n, .08 + j * .1, (i + j) % 2 ? .035 : -.02, 0, 1, 0, 0, g => g.ball(.075, C[(i * 3 + j * 5) % 4], { n: 7, sx: len / n / .13, sy: .8, sz: .75, grad: 0 }));
+      for (const [y, r, c] of [[.6, .085, '#a8713a'], [.02, .07, '#94602f']]) g.at(len / 2 + .02, y, 0, 0, 1, 0, Math.PI / 2, g => g.cyl(r, r, len + .04, 9, c, 0, true)); });
+    for (const s of [-1, 1]) { side(W, 0, s * D / 2, 0); side(D, s * W / 2, 0, Math.PI / 2); for (const q of [-1, 1]) g.at(q * W / 2, .6, s * D / 2, 0, 1, 0, 0, g => g.ball(.1, '#a8713a', { n: 9, grad: 0 }));
+      // A handle at each end.
+      for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI; g.at(s * (W / 2 + .02 + Math.sin(a) * .1), .6 + Math.sin(a) * .22, Math.cos(a) * .34, 0, 1, 0, 0, g => g.ball(.062, i % 2 ? '#c08a48' : '#a8713a', { n: 8, grad: 0 })); } } };
+  // A low table with the cloth on it: high enough for the grass to stay below.
+  KV.Things.table = (g, w, d, h) => { g.box(w - .1, h - .07, d - .1, '#a9713c'); for (const s of [-1, 1]) for (const q of [-1, 1]) g.at(s * w / 2 - s * .1, -.1, q * d / 2 - q * .1, 0, 1, 0, 0, g => g.box(.2, h, .2, '#8a5a2e')); g.at(0, h - .02, 0, 0, 1, 0, 0, g => KV.Things.cloth(g, w + .1, d + .1)); };
+  // A cloth to lay things out on, checked red and white, with a soft fold here and there.
+  KV.Things.cloth = (g, w = 6.6, d = 2.7) => { const n = 22, m = 9, h = (x, z) => .035 + .02 * Math.sin(x * 2.1 + z) * Math.cos(z * 2.4 - x * .7), P = (i, j) => { const x = (i / n - .5) * w, z = (j / m - .5) * d; return [x, h(x, z), z]; }, C = ['#f6efe2', '#e98b80', '#d9564e'].map(hex); for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const c = C[i % 2 + j % 2], q = [P(i, j), P(i, j + 1), P(i + 1, j + 1), P(i + 1, j)], up = [0, 1, 0]; g.tri(q[0], q[1], q[2], [c, c, c], 0, [up, up, up], 0); g.tri(q[0], q[2], q[3], [c, c, c], 0, [up, up, up], 0); } };
 })();
 
 </script>
@@ -6077,13 +6385,13 @@ KV.PLACES = {
     'sv.source': [-141.7,203.1],
     'sv.argue': [-157.8,212.6],
     'sv.lit': [-173.4,222.7],
-    'dig.point': [24.6,59.3],
-    'dig.drag': [19.8,77.1],
-    'dig.scroll': [6,70],
-    'dig.keys': [43,58.5],
-    'dig.write': [27.2,44.1],
-    'dig.save': [15,94.9],
-    'dig.safe': [4,84.3],
+    'dig.point': [25.8,62.3],
+    'dig.drag': [10.7,81.9],
+    'dig.scroll': [19.8,107.7],
+    'dig.keys': [-13.6,78.6],
+    'dig.write': [-24.8,93.2],
+    'dig.save': [-2.5,99.1],
+    'dig.safe': [29.4,41],
   },
   en: {
     'num.more': [17.6,29.9],
@@ -6183,13 +6491,13 @@ KV.PLACES = {
     'lin.alg': [-7.4,390.9],
     'num.crypto': [55.4,359.9],
     'num.riemann': [3.1,438.6],
-    'dig.point': [26.1,10.8],
-    'dig.drag': [43.1,17.8],
-    'dig.scroll': [42,1.6],
-    'dig.keys': [39.8,34.5],
-    'dig.write': [52.8,47.5],
-    'dig.save': [60.1,24.9],
-    'dig.safe': [56.3,7.9],
+    'dig.point': [31.8,13.2],
+    'dig.drag': [54.7,22.7],
+    'dig.scroll': [60.2,1.4],
+    'dig.keys': [37.4,34],
+    'dig.write': [52,45.2],
+    'dig.save': [74.6,30.9],
+    'dig.safe': [102.6,-54],
   },
   af: {
     'num.more': [21,28.1],
@@ -6295,13 +6603,13 @@ KV.PLACES = {
     'lin.alg': [49.4,390.2],
     'num.crypto': [106.6,350.2],
     'num.riemann': [68.1,435.5],
-    'dig.point': [39.9,16.5],
-    'dig.drag': [56.9,23.6],
-    'dig.scroll': [66.4,9.4],
-    'dig.keys': [58.4,40.6],
-    'dig.write': [71.4,53.7],
-    'dig.save': [73.9,30.6],
-    'dig.safe': [75.9,-11.1],
+    'dig.point': [42.9,17.8],
+    'dig.drag': [65.8,27.2],
+    'dig.scroll': [71.3,6],
+    'dig.keys': [58.2,44.3],
+    'dig.write': [72.8,55.5],
+    'dig.save': [85.7,35.5],
+    'dig.safe': [77.2,-16.6],
   },
 };
 
@@ -6352,7 +6660,7 @@ KV.PLACES = {
     for (const p of KV.active) { let g = new KV.Geo(p.id); KV.Build.key(g, p.colour); W.keys[p.id] ||= GL.mesh(g); g = new KV.Geo(p.id); KV.Build.door(g, p.colour); W.doors[p.id] ||= GL.mesh(g); }
     for (const o of W.isles) { o.shut = 1; o.sol = o.nav = null; o.joy = o.hm = o.turn = undefined; } for (const el of W.labels.values()) el.remove(); W.labels.clear();
     W.refresh(true); if (W.coasts !== L) { W.coasts = L; GL.shore(shoreMap(W.isles)); }
-    W.cam = null; W.path = []; W.then = W.bump = null; cells.clear(); W.toys = toys();
+    W.cam = null; W.endTour(); W.path = []; W.then = W.bump = null; cells.clear(); W.toys = toys();
   };
   // How far each place in the sea is from land, up to 12 steps, so that shallows and foam follow every bay.
   const shoreMap = isles => { const n = 1024, x0 = Math.min(...isles.map(o => o.x - o.r)) - 26, z0 = Math.min(...isles.map(o => o.z - o.r)) - 26, size = Math.max(Math.max(...isles.map(o => o.x + o.r)) + 26 - x0, Math.max(...isles.map(o => o.z + o.r)) + 26 - z0), px = size / n, D = new Float32Array(n * n).fill(12);
@@ -6411,6 +6719,16 @@ KV.PLACES = {
   const flights = () => { const add = (id, to) => { const o = W.byId[id]; if (!o || o.fly?.some(f => f.to === to)) return; (o.fly ||= []).push({ to }); o.mesh = null; }; for (const r of KV.routes) if (!r.closed) { if (r.from === W.world) add(r.door, r.id); if (r.id === W.world) add('hub', r.from); } };
   // Read what the learner has unlocked. Gates open and mist lifts with an animation unless `now`.
   W.refresh = now => { for (const o of W.isles) { o.st = o === W.hub ? 'gold' : W.eng.status(o.id); o.free = o.st !== 'locked' && o.st !== 'outline'; o.fog = o.free ? (o.st === 'due' ? .28 : 0) : o.st === 'outline' ? .85 : .62; o.dull = o.n && !o.n.outline ? W.eng.dull(o.id) : 0; o.leaf = o.n && !o.n.outline ? W.eng.leaves(o.id) : 0; o.won = o !== W.hub && (o.st === 'gold' || o.st === 'due' && W.eng.st(o.id).k === 2); if (!o.won) o.bloom = 0; if (now) { o.mist = o.fog; o.shut = o.free ? 0 : 1; if (o.won) o.bloom = 1; } } };
+  // The doors that a new key opened are shown one after the other: the camera goes there, and only then does the door swing open. `hold` keeps them shut until
+  // somebody is looking. `each(id)` says what it is and resolves when it has been said; whoever presses something goes on at once.
+  W.hold = (ids = []) => { for (const o of W.isles) o.hold = ids.includes(o.id); };
+  // A press goes on to the next door, `W.skip(true)` ends it all, and so does everything that leaves the world (W.endTour): the start page, the map, another player.
+  W.endTour = () => { W.touring = W.show = W.skip = null; W.hold(); };
+  W.tour = async (ids, each) => { const me = W.touring = {}, on = () => W.touring === me && W.mode === 'play'; if (!W.ok) { for (const id of ids) if (on()) { KV.Sound.fx('gate'); await each(id); } }
+    else for (const id of ids.filter(id => W.byId[id]?.par)) { if (!on()) break; const o = W.byId[id]; let since = performance.now(); const step = p => { since = performance.now(); return Promise.race([p, new Promise(r => { W.skip = all => { if (all === true) { W.endTour(); r(); } else if (performance.now() - since > 700) r(); }; })]); }, nap = ms => new Promise(r => setTimeout(r, ms));
+      // On a slow computer the camera needs longer: the door waits for it, but never more than five seconds.
+      W.halt(); W.show = o; me.near = false; await step(nap(1500).then(async () => { for (let i = 0; i < 35 && !me.near && on(); i++) await nap(100); })); if (!on()) break; o.hold = false; W.burst(o.x - o.dir[0] * (o.r - 1.1), 2.6, o.z - o.dir[1] * (o.r - 1.1), 40); KV.Sound.fx('gate'); await step(Promise.all([each(id), nap(2400)])); }
+    if (W.touring === me) W.endTour(); };
   W.setHero = (animal, colour, hat) => { if (!W.ok) return; const g = KV.Build.hero(animal, KV.SCARVES[colour % 6]); W.hero = Object.fromEntries(Object.entries(g).map(([k, v]) => [k, GL.mesh(v)])); W.hat = hat || 0; };
 
   // ---- moving ----------------------------------------------------------------------------------------
@@ -6486,7 +6804,7 @@ KV.PLACES = {
     // up and down: hops, and mushrooms that throw you into the air
     const g = height(p.x, p.z); if (p.up) { p.vy -= 22 * dt; p.y += p.vy * dt; if (p.y <= g && p.vy < 0) { p.y = g; p.up = 0; p.vy = 0; if (play) KV.Sound.fx('step'); } } else p.y += (g - p.y) * Math.min(1, dt * 14);
     if (play && o.springs) for (const s of o.springs) if (p.y < UP + .3 && p.vy <= 0 && P.touch(s, p.x, p.z, ME * .5)) { if (W.path.length) p.boing = 0; if ((p.boing = p.boing || 0) < 4) { p.up = 0; W.hop(9.5 - 2 * p.boing++); } }
-    if (o.shells && d < 0) { const m = W.eng.s.shells[o.id] || 0; o.shells.forEach(([x, z], i) => { if (!(m >> i & 1) && hyp(p.x - x, p.z - z) < 1) { W.eng.s.shells[o.id] = (W.eng.s.shells[o.id] || 0) | 1 << i; W.burst(x, 1.4, z, 14); KV.Sound.fx('shell'); W.onShell?.(); } }); } };
+    if (o.shells && d < 0 && !W.stage) { const m = W.eng.s.shells[o.id] || 0; o.shells.forEach(([x, z], i) => { if (!(m >> i & 1) && hyp(p.x - x, p.z - z) < 1) { W.eng.s.shells[o.id] = (W.eng.s.shells[o.id] || 0) | 1 << i; W.burst(x, 1.4, z, 14); KV.Sound.fx('shell'); W.onShell?.(); } }); } };
 
   // ---- playthings: a ball on every island, two at home. They never block anybody, and they always come back. -------
   const toys = () => [{ o: W.hub, r: .62, c: '#ef5b4c', at: [4, 3.4] }, { o: W.hub, r: .36, c: '#4f8fe8', at: [-3.4, 6] }, ...W.isles.filter(o => o.n && !o.n.outline).map(o => ({ o, r: .42, c: o.n.pack.colour }))];
@@ -6502,6 +6820,8 @@ KV.PLACES = {
 
   W.burst = (x, y, z, n = 30, col) => { if (!W.ok) return; for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = 1 + Math.random() * 3; W.bursts.push({ x, y, z, vx: Math.cos(a) * s, vy: 2 + Math.random() * 4, vz: Math.sin(a) * s, t: 0, c: col || [[1, .8, .3], [1, .55, .45], [.5, .85, 1], [.7, 1, .6]][i % 4] }); } };
   W.lead = null; // island id the lights lead to
+  // Models that are made once and kept, for whoever draws in the world besides this file; and a small nod from a host.
+  W.kit = (k, f) => model(k, f); W.solids = (x, z) => env.solids(x, z); W.level = (x, z) => height(x, z); W.nod = o => { o.nod = W.t; };
   W.cheer = (id, sad) => { const o = W.byId[id]; if (o) { o.joy = sad ? 0 : W.t; o.hm = sad ? W.t : 0; } };
 
   // ---- one frame -----------------------------------------------------------------------------------------
@@ -6511,30 +6831,34 @@ KV.PLACES = {
     // A key as somebody has it, with the leaves it has grown.
     const coat = o => o.dull ? [.5, .47, .43, .3 + .55 * o.dull] : o.st === 'silver' ? [.86, .92, .96, .8] : null; // dusty, silver or gold
     const putKey = (o, m, how) => { put(W.keys[o.n.pack.id], m, how); if (o.leaf) put(model('sprig' + o.leaf, g => KV.Build.sprig(g, o.leaf)), m, { ...how, tint: null }); };
-    move(dt); const y = p.y, low = W.low = (W.low ?? 1) + (height(p.x, p.z) - (W.low ?? 1)) * Math.min(1, dt * 9); for (const b of W.play(dt)) put(model('toy' + b.c, g => KV.Build.toy(g, b.c)), M.mul(M.trs(b.x, b.y, b.z), M.mul(b.m, M.trs(0, 0, 0, 0, b.r))), {});
+    move(dt); const y = p.y, low = W.low = (W.low ?? 1) + (height(p.x, p.z) - (W.low ?? 1)) * Math.min(1, dt * 9); for (const b of W.play(dt)) if (!W.stage || hyp(b.x - W.stage.o.x, b.z - W.stage.o.z) > W.stage.o.r) put(model('toy' + b.c, g => KV.Build.toy(g, b.c)), M.mul(M.trs(b.x, b.y, b.z), M.mul(b.m, M.trs(0, 0, 0, 0, b.r))), {});
     // camera: a wide drifting view for the title, over the shoulder in play, close to the host in a puzzle
     const wide = GL.c.clientWidth > GL.c.clientHeight * 1.05; let at, eye, fov = .72, shift = [0, 0], q = W.quest && W.byId[W.quest];
     if (W.mode === 'title') { const a = 1.2 + Math.sin(t * .05) * .35; at = [0, 4.6, -2]; eye = [Math.sin(a - 1.1) * 30, 7.2, Math.cos(a - 1.1) * 30 - 2]; fov = wide ? .62 : .95; shift = wide ? [-.3, .05] : [0, -.3]; }
     else if (q) { const b = q === W.hub ? [p.x, p.z] : [q.hx - q.dir[0] * 1.2, q.hz - q.dir[1] * 1.2]; at = [b[0], 2, b[1]]; eye = [b[0] + (wide ? 1.6 : 0), 6.2, b[1] + 10.5]; fov = .6; shift = wide ? [.56, 0] : [0, -.62]; if (q !== W.hub) { const [a, c] = side(q), far = wide ? 1 : KV.clamp(1.15 / (GL.c.clientWidth / GL.c.clientHeight), 1.15, 2.1); eye = [b[0] + a * far, 3 + 2.4 * far, b[1] + c * far]; } }
-    else { const z = wide ? 15 : 19; at = [p.x, low + .9, p.z - 1.2]; eye = [p.x, low + z * .86, p.z + z]; }
+    if (W.stage && q === W.stage.o) ({ at, eye, fov, shift } = W.stage.view(wide));
+    else if (!q && W.mode !== 'title') { const z = wide ? 15 : 19; at = [p.x, low + .9, p.z - 1.2]; eye = [p.x, low + z * .86, p.z + z]; }
+    if (W.show && W.mode === 'play' && !q) { const o = W.show, f = 1.1 - o.r, gx = o.x + o.dir[0] * f, gz = o.z + o.dir[1] * f, z = wide ? 1 : 1.35; at = [gx + o.dir[0] * 2, 2.5, gz + o.dir[1] * 2]; eye = [gx - o.dir[0] * 9.5 * z + o.dir[1] * 3.5, 5.4 * z, gz - o.dir[1] * 9.5 * z - o.dir[0] * 3.5]; fov = .74; if (W.touring) W.touring.near = W.cam && Math.hypot(...W.cam.eye.map((v, i) => v - eye[i])) < 1.6; }
     // the light turns with the picture: from behind the trees on the title, from the side while playing
-    const sun = W.mode === 'title' ? KV.LOOK.title : KV.worlds.find(w => w.id === W.world)?.light || KV.LOOK.play, near1 = W.jump || !W.look ? 1 : 1 - Math.exp(-dt * 2.2); W.look = Object.fromEntries(['sun', 'disc'].map(k => [k, sun[k].map((v, i) => { const a = W.look?.[k][i] ?? v; return a + (v - a) * near1; })]));
+    const sun = W.stage && q === W.stage.o ? { ...KV.LOOK.play, sun: W.stage.sun } : W.mode === 'title' ? KV.LOOK.title : KV.worlds.find(w => w.id === W.world)?.light || KV.LOOK.play, near1 = W.jump || !W.look ? 1 : 1 - Math.exp(-dt * 2.2); W.look = Object.fromEntries(['sun', 'disc'].map(k => [k, sun[k].map((v, i) => { const a = W.look?.[k][i] ?? v; return a + (v - a) * near1; })]));
     if (!W.cam) W.cam = { at: [...at], eye: [...eye], fov, shift: [...shift] }; const k = 1 - Math.exp(-dt * (W.jump ? 60 : 3.6)), C = W.cam; W.jump = 0; for (const n of ['at', 'eye', 'shift']) C[n] = C[n].map((v, i) => v + ({ at, eye, shift }[n][i] - v) * k); C.fov += (fov - C.fov) * k; W.view = C;
 
     const nearest = [], S = GL.vp && GL.sides(GL.vp), t0 = performance.now(); let fresh = 0; for (const o of W.isles) if (frustum(o)) nearest.push([hyp(o.x - C.at[0], o.z - C.at[2]) - o.r, o]); nearest.sort((a, b) => a[0] - b[0]);
     for (const [near, o] of nearest) { const dd = near + o.r;
-      o.mist += (o.fog - o.mist) * Math.min(1, dt * 1.1); o.shut = KV.clamp(o.shut + (o.free ? -dt : dt) * .7, 0, 1);
+      if (!o.hold) o.mist += (o.fog - o.mist) * Math.min(1, dt * 1.1); o.shut = KV.clamp(o.shut + (o.free && !o.hold ? -dt : dt) * .7, 0, 1);
       const far = dd > 60; if (S && !GL.sees(S, { m: M.id(), mesh: { mid: [o.x, 2, o.z], rad: Math.max(o.r + 8, o.par ? o.len - o.par.r + 3 : 0) } })) { if (o.won) o.bloom = Math.min(1, (o.bloom || 0) + dt * .55); continue; }
       // Making an island takes a moment, so only a few are made in one frame and the far ones appear a little later.
       if (!o.mesh) { if (fresh && performance.now() - t0 > 8) continue; fresh++; }
       const here = M.trs(o.x, 0, o.z); put(meshOf(o), here, { mist: o.mist, far, floor: o.floor }); for (const c of o.more) if (c.share === undefined || !far) put(c.mesh, here, { mist: o.mist, far, floor: o.floor, share: c.share && KV.clamp(1.25 - near / 38, .12, 1) }); if (o.free && !far) for (const f of o.fly || []) if (f.x !== undefined) { const up = canFly(f.to) ? .5 + Math.sin(t * .7) * .28 : 0; put(model('balloon', g => KV.Build.WONDERS.balloon(g)), M.trs(o.x + f.x, .97 + up, o.z + f.z, t * .1, 1.15), { mist: up ? o.mist : .5 }); if (up) pts.push(o.x + f.x, 1.6 + up, o.z + f.z, 3, 1, .8, .4, -.2); } if (o.won) o.bloom = Math.min(1, (o.bloom || 0) + dt * .55); if (o.sow && o.free && !far) drawWonder(o, t, put, pts);
-      if (o.par && !far) { const open = 1 - o.shut, ry = Math.atan2(o.dir[0], o.dir[1]), gx = o.x - o.dir[0] * (o.r - 1.1), gz = o.z - o.dir[1] * (o.r - 1.1), sw = open * open * (3 - 2 * open) * 1.75;
+      if (o.par && !far && W.stage?.o !== o) { const open = 1 - o.shut, ry = Math.atan2(o.dir[0], o.dir[1]), gx = o.x - o.dir[0] * (o.r - 1.1), gz = o.z - o.dir[1] * (o.r - 1.1), sw = open * open * (3 - 2 * open) * 1.75;
         for (const s of [0, 1]) { const side = s ? 1 : -1, rx = Math.cos(ry) * side * 1.12, rz = -Math.sin(ry) * side * 1.12; put(W.doors[o.n.pack.id], M.trs(gx + rx, .95, gz + rz, ry + (s ? Math.PI : 0) + (s ? 1 : -1) * -sw), { mist: o.mist * .5 }); }
         if (o.shut > .02) put(W.common.lock, M.trs(gx - o.dir[0] * .28, 2.1 - open * 3, gz - o.dir[1] * .28, ry + Math.PI, 1.05, 0, Math.sin(t * 2 + o.x) * .06 + open * 2), {}); }
-      if (hosted(o) && !far) { const j = t - (o.joy || -9), h = t - (o.hm || -9), hop = j < 1.6 ? Math.abs(Math.sin(j * 8)) * .8 * (1 - j / 1.6) : 0, br = Math.sin(t * 2.2 + o.x) * .025, raw = o === p.isle ? Math.atan2(p.x - o.hx, p.z - o.hz) : o.face, to = q === o ? raw : KV.clamp(raw, -1.1, 1.1), d = to - (o.turn ?? to), look = o.turn = (o.turn ?? to) + Math.atan2(Math.sin(d), Math.cos(d)) * (1 - Math.exp(-dt * 8)); /* turns towards you, but never its back to the camera */ put(folkOf(o), M.trs(o.hx, 1 + hop, o.hz, look, 1.12 + br, 0, h < 1.2 ? Math.sin(h * 9) * .13 : 0, 1.12 - br), { mist: o.mist, whole: 1 });
-        const m = W.eng.s.shells[o.id] || 0; o.shells.forEach(([x, z], i) => { if (!(m >> i & 1)) put(W.common.shell, M.trs(x, 1.2 + Math.sin(t * 2 + i) * .06, z, Math.atan2(C.eye[0] - x, C.eye[2] - z) + Math.sin(t * .9 + i) * .6, 1.15, 1), { glow: .25 }); });
+      if (hosted(o) && !far) { const j = t - (o.joy || -9), h = t - (o.hm || -9), hop = j < 1.6 ? Math.abs(Math.sin(j * 8)) * .8 * (1 - j / 1.6) : 0, br = Math.sin(t * 2.2 + o.x) * .025, eyes = W.stage?.o === o && W.stage.look(), nd = t - (o.nod ?? -9), raw = eyes ? Math.atan2(eyes[0] - o.hx, eyes[2] - o.hz) : W.stage?.o === o ? W.stage.face : o === p.isle ? Math.atan2(p.x - o.hx, p.z - o.hz) : o.face, to = q === o && W.stage?.o === o ? W.stage.face + KV.clamp(Math.atan2(Math.sin(raw - W.stage.face), Math.cos(raw - W.stage.face)), -.7, .7) : q === o ? raw : KV.clamp(raw, -1.1, 1.1), d = to - (o.turn ?? to), look = o.turn = (o.turn ?? to) + Math.atan2(Math.sin(d), Math.cos(d)) * (1 - Math.exp(-dt * 8)); /* turns towards you, but never its back to the camera */ put(folkOf(o), M.trs(o.hx, 1 + hop + (nd < .35 ? Math.sin(nd * 8.98) * .16 : 0), o.hz, look, 1.12 + br, 0, h < 1.2 ? Math.sin(h * 9) * .13 : 0, 1.12 - br), { mist: o.mist, whole: 1 });
+        const m = W.eng.s.shells[o.id] || 0; o.shells.forEach(([x, z], i) => { if (!(m >> i & 1) && W.stage?.o !== o) put(W.common.shell, M.trs(x, 1.2 + Math.sin(t * 2 + i) * .06, z, Math.atan2(C.eye[0] - x, C.eye[2] - z) + Math.sin(t * .9 + i) * .6, 1.15, 1), { glow: .25 }); });
         if (o.st === 'gold' || o.st === 'silver' || o.st === 'due') putKey(o, M.trs(o.hx, 3.95 + Math.sin(t * 1.7 + o.z) * .14 + hop, o.hz, Math.atan2(C.eye[0] - o.hx, C.eye[2] - o.hz) + Math.sin(t * 1.1 + o.z) * .7, .8), { whole: 1, glow: .35 * (1 - .9 * o.dull), tint: coat(o) }); }
       if (o.mist > .06 && dd < 85) { const R = KV.rng('m' + o.id), n = o.st === 'outline' ? 5 : 8; for (let i = 0; i < n; i++) { const a = R.f() * 6.28 + t * .05 * (i % 2 ? 1 : -1), d = R.f() * o.r * .9; pts.push(o.x + Math.cos(a) * d, 1.6 + R.f() * 2.2 + Math.sin(t * .5 + i) * .3, o.z + Math.sin(a) * d, 5.5 + R.f() * 3.5, .86, .93, .96, Math.min(.42, o.mist * .5) * KV.clamp((85 - dd) / 25, 0, 1)); } } }
+
+    if (W.stage && q === W.stage.o) { const s = W.stage; if (s.stand) { const e = 1 - Math.exp(-dt * 5); p.x += (s.stand[0] - p.x) * e; p.z += (s.stand[2] - p.z) * e; p.ry = Math.atan2(q.hx - p.x, q.hz - p.z) * .6; } s.draw(dt, put); }
 
     // every gold or silver key hangs in the tree at home
     if (hyp(C.at[0], C.at[2]) < 48) { let i = 0; for (const o of W.isles) if (o.n && (o.st === 'gold' || o.st === 'silver' || o.st === 'due')) { const a = i * 2.4, r = 2.3 + (i % 5) * .46, h = 4.1 - (i % 4) * .22, x = Math.cos(a) * r, z = -5 + Math.sin(a) * r; put(model('thread', g => g.cyl(.02, .02, 1.9, 5, '#7a5641')), M.trs(x, h + .4, z), {}); putKey(o, M.trs(x, h, z, Math.sin(t * .5 + i * 2.4) * .7, .52, 0, Math.sin(t * 1.3 + i) * .14), { glow: .25 * (1 - .9 * o.dull), tint: coat(o) }); if (i % 2 === 0) pts.push(Math.cos(a) * r, h, -5 + Math.sin(a) * r, .9, 1, .8, .35, -.35); i++; } }
@@ -6555,7 +6879,7 @@ KV.PLACES = {
     if (W.mark && t - W.mark.t < .6) pts.push(W.mark.x, 1.15, W.mark.z, 1 + (t - W.mark.t) * 4, 1, 1, .9, -.7 * (1 - (t - W.mark.t) / .6));
     W.bursts = W.bursts.filter(b => (b.t += dt) < 1.3); for (const b of W.bursts) { b.vy -= 7 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt; pts.push(b.x, b.y, b.z, .6, ...b.c, -(1 - b.t / 1.3)); }
     for (let i = 0; i < 5; i++) { const a = t * .16 + i * 1.3, r = 20 + i * 5; put(W.common.bird, M.trs(C.at[0] + Math.cos(a) * r, 9 + i * 1.3 + Math.sin(t + i), C.at[2] - 8 + Math.sin(a) * r, -a, .9, 0, Math.sin(t * 5 + i) * .12, .9 * (1 + Math.sin(t * 7 + i) * .7)), {}); }
-    GL.frame({ eye: C.eye, at: C.at, fov: C.fov, shift: C.shift, t, draws, pts, q: W.q, look: W.look, who: W.mode === 'play' ? [p.x, y, p.z] : null });
+    GL.frame({ eye: C.eye, at: C.at, fov: C.fov, shift: C.shift, t, draws, pts, q: W.q, look: W.look, who: W.mode === 'play' && !W.show ? [p.x, y, p.z] : null, rug: W.stage && q === W.stage.o ? W.stage.rug : null });
     W.drawLabels(nearest);
   };
 
@@ -6570,6 +6894,83 @@ KV.PLACES = {
       let el = W.labels.get(id); if (!el) { el = document.createElement('button'); el.type = 'button'; el.onclick = e => { e.stopPropagation(); board(o, f); }; el.style.setProperty('--c', '#d9694a'); el.setAttribute('aria-label', KV.t(w0.name)); el.innerHTML = `<b>${KV.esc(w0.icon || '🎈')}</b>`; W.labels.set(id, el); box.append(el); }
       el.className = 'sign ' + (canFly(f.to) ? 'open' : 'locked') + (to?.to === f.to && to.o === o ? ' lead' : ''); const z = KV.clamp(1.25 - s[3] / 75, .55, 1.05); el.style.transform = `translate(${(s[0] * .5 + .5) * w}px,${(.5 - s[1] * .5) * h}px) translate(-50%,-100%) scale(${z.toFixed(2)})`; el.style.display = ''; seen.add(id); }
     for (const [id, el] of W.labels) if (!seen.has(id)) el.style.display = 'none'; };
+})();
+
+</script><script>
+// The stage: an exercise that is played in the world itself, in front of whoever lives there, instead of as pictures on a panel. The things lie on a cloth, have weight and
+// cast shadows; some are alive. A press makes a thing jump into the basket, and it can be picked up and carried as well.
+// Every thing is still an ordinary button that lies, unseen, where the thing is on the screen. So Lysa, a keyboard, a screen reader and the verifiers use the stage as they use the panel.
+// Without WebGL, or for a thing without a model (things.js), the exercise is shown on the panel as before: KV.Stage.can(k).
+'use strict';
+(() => {
+  const t = KV.t, S = KV.Sound, W = KV.World, { M } = KV, hyp = Math.hypot, UPP = 1; let now = null;
+  const mesh = (k, f) => { const m = W.kit(k, f); return m; }, thing = id => mesh('thing.' + id, g => { g.fine = 1.5; KV.Things[id](g); });
+  // Rows of five in the box, and up to three rows, all to be seen from the camera.
+  const slot = i => [(i % 5 - 2) * .56, .1, ((i / 5 | 0) - 1) * -.52];
+
+  // Which way the stage lies, seen from the host: along the path if nothing stands there, otherwise turned until the table has room and no house or tree hides it.
+  const ways = {}, room = (o, wide, deep) => ways[o.id + wide + deep + W.isles.length] ||= (() => { let best = null, low = 1e9; const half = wide ? 3.3 : 2.4;
+    for (let i = 0; i < 24; i++) { const a = Math.atan2(o.dir[1], o.dir[0]) + (i + 1 >> 1) * (i % 2 ? 1 : -1) * .2618, dx = Math.cos(a), dz = Math.sin(a), at = (u, v) => [o.hx - dx * 2.4 - dz * u + dx * v, o.hz - dz * 2.4 + dx * u + dz * v]; let cost = (i + 1 >> 1) * .6;
+      for (let u = -half; u <= half; u += .55) for (let v = 1.6; v > -deep; v -= .55) { const [x, z] = at(u, v); if (W.level(x, z) < UPP - .06) cost += 4; for (const s of W.solids(x, z)) if (KV.Phys.touch(s, x, z, .25)) { cost += 6; break; } }
+      // What stands between the eye and the table: only what is higher than the line of sight there. A trunk carries a crown that is wider than itself.
+      for (let v = -deep; v > -8; v -= .6) { const h = UPP + 6.3 * (-deep - v) / (8.2 - deep) * .8; for (let u = -half; u <= half; u += .6) { const [x, z] = at(u, v); for (const s of W.solids(x, z)) if ((s.top ?? 9) > h && KV.Phys.touch(s, x, z, s.w === undefined && (s.top ?? 9) > 3 ? 1.3 : .3)) { cost += 2; break; } } }
+      if (cost < low) { low = cost; best = [dx, dz]; } } return best; })();
+
+  const Stage = KV.Stage = {
+    can: k => !!(W.ok && W.mode === 'quest' && W.byId[W.quest]?.par && k.type === 'give' && !k.show && k.baskets.length === 1 && KV.Things[k.item] && k.pool + (k.baskets[0].has || 0) < 16),
+    close() { if (!now) return; now = W.stage = null; document.getElementById('quest').classList.remove('world'); },
+    give(k, box, api) { const o = W.byId[W.quest], R = KV.rng(k.item + k.pool + Math.floor(W.t)), all = k.pool + (k.baskets[0].has || 0), wide = innerWidth > innerHeight * 1.05, alive = KV.Things.alive[k.item]; document.getElementById('quest').classList.add('world');
+      const TOP = .34, cols = wide ? 5 : 4, rows = Math.ceil(k.pool / cols), [dx, dz] = room(o, wide, .5 + rows * .92), ox = o.hx - dx * 2.4, oz = o.hz - dz * 2.4;
+      // From a place on the stage (u to the right, v towards the host, h up) to the world.
+      const at = (u, v, h = 0) => [ox - dz * u + dx * v, UPP + h, oz + dx * u + dz * v], back = (x, z) => [-(x - ox) * dz + (z - oz) * dx, (x - ox) * dx + (z - oz) * dz], turn = Math.atan2(-dx, -dz), BOX = .75;
+      const lie = i => { const n = Math.min(cols, k.pool - (i / cols | 0) * cols); return [(i % cols - (n - 1) / 2) * (wide ? 1.16 : .98) + (R.f() - .5) * .2, -1.1 - (i / cols | 0) * .92 + (R.f() - .5) * .14]; };
+      const L = [...Array(all)].map((_, i) => { const has = k.baskets[0].has || 0, inn = i < has, p = inn ? null : lie(i - has), s = inn ? slot(i) : null, [u, h, v] = inn ? [s[0], s[1], BOX + s[2]] : [p[0], TOP, p[1]]; return { i, home: [u, v], in: inn, fixed: inn, u, v, h: h + (inn ? 0 : 5 + i * .22), vh: 0, vu: 0, vv: 0, ry: (R.f() - .5) * .9, rx: 0, rz: 0, sq: 0, vs: 0, wait: inn ? 0 : i * .05, next: 2 + R.f() * 5, floor: h, size: inn ? .84 : 1 }; });
+      const bin = { sq: 0, vs: 0, shake: -9 }, order = L.filter(q => q.in); let over = false, held = null, look = null, laugh = -9;
+      const count = () => order.length, put = q => { if (over || q.in) return; q.in = true; order.push(q); fly(q); q.b.classList.add('in'); }, take = q => { if (over || !q.in || q.fixed) return; q.in = false; order.splice(order.indexOf(q), 1); S.fx('tap'); q.b.classList.remove('in'); fly(q); order.forEach((x, i) => { if (!x.fly) { const [a, , c] = slot(i); if (hyp(a - x.u, BOX + c - x.v) > .05) fly(x, true); } }); };
+      // A jump in a bow to where it belongs now.
+      const fly = (q, soft) => { q.fly = { t: 0, from: [q.u, q.h, q.v], soft, long: soft ? .3 : .5 }; };
+      const land = q => { const s = q.fly.soft; q.fly = null; q.vs = -3.2; if (q.in && !s) { bin.vs = -2.6; const n = order.indexOf(q) + 1; S.fx('pop', n - 1); if (!q.quiet) S.say(String(n)); W.nod(o); const p = at(q.u, q.v, .5); W.burst(...p, 5); } else if (!s) S.fx('tap'); };
+      const goal = q => { if (!q.in) return [q.home[0], TOP, q.home[1]]; const [a, h, c] = slot(order.indexOf(q)); return [a, h, BOX + c]; };
+      const spring = (q, dt) => { q.vs += (-q.sq * 260 - q.vs * 13) * dt; q.sq = KV.clamp(q.sq + q.vs * dt, -.4, .4); };
+      // Under the finger: where the line of sight meets the height at which things are carried.
+      const under = (ev, h) => { const V = W.view, c = KV.GL.c.getBoundingClientRect(), z = M.norm(M.sub(V.at, V.eye)), x = M.norm(M.cross(z, [0, 1, 0])), y = M.cross(x, z), f = Math.tan(V.fov / 2), a = c.width / c.height, nx = (ev.clientX - c.left) / c.width * 2 - 1 + V.shift[0], ny = 1 - (ev.clientY - c.top) / c.height * 2 + V.shift[1], d = z.map((v, i) => v + x[i] * nx * f * a + y[i] * ny * f); if (d[1] > -.02) return null; const s = (UPP + h - V.eye[1]) / d[1]; return back(V.eye[0] + d[0] * s, V.eye[2] + d[2] * s); };
+      for (const q of L) { const b = q.b = document.createElement('button'); b.type = 'button'; b.className = 'real' + (q.in ? ' in' : ''); b.setAttribute('aria-label', KV.sg(k.item)); let down = null, moved = false;
+        b.onclick = () => { if (moved) { moved = false; return; } if (over || held) return; if (q.fixed) { q.vs = -2; return; } if (q.in) take(q); else put(q); };
+        b.onpointerdown = ev => { if (over || held || q.fixed || q.wait > 0 || ev.button) return; down = [ev.clientX, ev.clientY]; moved = false; b.setPointerCapture?.(ev.pointerId); };
+        b.onpointermove = ev => { if (!down) return; if (!held && hyp(ev.clientX - down[0], ev.clientY - down[1]) > 9) { held = q; moved = true; q.fly = null; b.classList.add('held'); S.fx('tap'); } if (held === q) { const p = under(ev, 1.25); if (p) q.to = [KV.clamp(p[0], -4, 4), KV.clamp(p[1], -3.4, 2)]; } };
+        // Let go: it falls to where the finger points, not to where it hangs, for it is carried high above the table.
+        const up = ev => { if (!down) return; down = null; if (held !== q) return; held = null; b.classList.remove('held'); q.to = null; const p = ev && under(ev, .3), side = wide ? 3 : 2, inside = p ? Math.abs(p[0]) < 1.7 && Math.abs(p[1] - BOX) < 1.05 : q.in; if (inside) return q.in ? fly(q, true) : put(q);
+          q.home = [KV.clamp(p ? p[0] : q.home[0], -side, side), KV.clamp(p ? p[1] : q.home[1], -.2 - rows * .92, -.95)]; if (q.in) take(q); q.fly = null; q.fall = true; };
+        b.onpointerup = ev => { up(ev); setTimeout(() => moved = false); }; b.onpointercancel = () => { up(); moved = false; }; box.append(b); }
+      const zone = document.createElement('div'); zone.className = 'zone'; const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'go'; ok.innerHTML = KV.icon('check'); ok.setAttribute('aria-label', t('Done'));
+      ok.onclick = () => { if (over) return; if (count() === k.baskets[0].want) { over = true; laugh = W.t; order.forEach((q, i) => q.quiet = q.cheer = W.t + i * .07); api.win(zone); } else { bin.shake = W.t; api.miss(zone); } }; box.append(zone, ok);
+
+      const screen = (p, V) => { const a = M.pt(V, p), c = KV.GL.c; return [(a[0] * .5 + .5) * c.clientWidth, (.5 - a[1] * .5) * c.clientHeight, a[3]]; }, place = (e, x, y, s) => { e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; if (s) e.style.width = e.style.height = s + 'px'; };
+      now = W.stage = { o, k, L, order, face: turn, rug: [[ox, oz, dx, dz], [wide ? 3.3 : 2.35, -1.1 - rows * .92, BOX + 1, UPP + 1.5]],
+        // From above the bridge towards the host, so that the box and the cloth are seen from above and the sky a little.
+        view(wide) { const f = wide ? 1 : 1.42; return { at: at(0, .1, .55), eye: at(0, -8.2 * f, 6.3 * f), fov: .7, shift: [0, wide ? .06 : .1] }; },
+        // The sun stands behind the left shoulder of whoever looks, wherever the island lies: things are lit from the front and their shadows fall to the right.
+        sun: M.norm([-dx * .55 + dz * .62, 1.05, -dz * .55 - dx * .62]),
+        // Whoever plays stands beside the cloth and watches.
+        stand: at(wide ? -3.9 : -2.5, wide ? .3 : 1.9), look: () => { const q = held || L.find(q => q.fly && !q.fly.soft); return q ? at(q.u, q.v) : null; },
+        draw(dt, put3) { const T = W.t, V = KV.GL.vp;
+          for (const q of L) { if (q.wait > 0) { q.wait -= dt; continue; } spring(q, dt);
+            if (held === q && q.to) { const e = 1 - Math.exp(-dt * 13), u = q.u, v = q.v; q.u += (q.to[0] - q.u) * e; q.v += (q.to[1] - q.v) * e; q.h += (1.25 - q.h) * e; const vu = (q.u - u) / Math.max(dt, .001), vv = (q.v - v) / Math.max(dt, .001); q.rz += (KV.clamp(-vu * .09, -.6, .6) - q.rz) * e; q.rx += (KV.clamp(-vv * .09, -.6, .6) - q.rx) * e; q.size += (1.08 - q.size) * e; continue; }
+            const [u, h, v] = goal(q);
+            if (q.fly) { const f = q.fly; f.t += dt / f.long; const e = Math.min(1, f.t), s = e * e * (3 - 2 * e); q.u = f.from[0] + (u - f.from[0]) * s; q.v = f.from[2] + (v - f.from[2]) * s; q.h = f.from[1] + (h - f.from[1]) * e + (f.soft ? .25 : 1.55) * 4 * e * (1 - e); q.rx = alive === 'hop' ? 0 : Math.sin(e * 6.2832) * .5 * (f.soft ? 0 : 1); q.rz *= .8; if (e >= 1) { q.rx = q.rz = 0; land(q); } }
+            else { q.floor = h; if (q.h > q.floor || q.vh) { q.vh -= 17 * dt; q.h += q.vh * dt; if (q.h <= q.floor) { q.h = q.floor; if (q.vh < -2.2) { q.vs = Math.max(-4, q.vh * .5); q.vh *= -.32; } else { q.vh = 0; q.fall = false; } } } const e = 1 - Math.exp(-dt * 9); q.u += (u - q.u) * e; q.v += (v - q.v) * e; q.rx += -q.rx * e; q.rz += -q.rz * e;
+              // Life while waiting: a frog hops on the spot, a fish turns over, a ball rocks.
+              if (!q.vh && !over && (q.next -= dt) < 0) { q.next = 3 + R.f() * 7; if (alive === 'hop' || alive === 'flop') { q.vh = q.in ? 1.6 : 2.8; q.vs = 1.5; q.want = q.ry + (R.f() - .5) * 1.2; } else if (alive === 'roll') q.roll = T; } if (q.want !== undefined) q.ry += (KV.clamp(q.want, -.9, .9) - q.ry) * e * .6; if (q.roll) q.rz = Math.sin((T - q.roll) * 6) * .3 * Math.exp(-(T - q.roll) * 1.6);
+              if (q.cheer && T > q.cheer) { q.vh = 3.4; q.cheer = 0; } }
+            q.size += ((q.in ? .84 : 1) - q.size) * (1 - Math.exp(-dt * 8)); }
+          spring(bin, dt); const w = T - bin.shake, sh = w < .6 ? Math.sin(w * 34) * .12 * (1 - w / .6) : 0;
+          put3(mesh('stage.cloth' + cols + rows, g => KV.Things.table(g, wide ? 6.3 : 4.4, .7 + rows * .92, TOP - .04)), M.trs(...at(0, -1.1 - (rows - 1) * .46), turn), { whole: 1 }); put3(mesh('stage.basket', g => KV.Things.basket(g)), M.trs(...at(sh, BOX), turn, 1 - bin.sq * .25, 0, sh * .3, 1 + bin.sq), { whole: 1 });
+          for (const q of L) if (q.wait <= 0) { const s = q.size * 1.12; put3(thing(k.item), M.trs(...at(q.u + (q.in ? sh : 0), q.v, q.h), turn + q.ry, s * (1 - q.sq * .5), q.rx, q.rz, s * (1 + q.sq)), { whole: 1, glow: held === q ? .12 : 0 }); }
+          if (!V || !box.isConnected) return; const c = KV.GL.c, px = c.clientHeight / 2 / Math.tan(W.view.fov / 2);
+          for (const q of L) { const [x, y, d] = screen(at(q.u, q.v, q.h + .3), V); place(q.b, x, y, Math.max(44, Math.min(wide ? 118 : 84, (q.in ? .56 : .84) * px / d))); } { const [x, y, d] = screen(at(0, BOX, .3), V); place(zone, x, y); zone.style.width = 3.2 * px / d + 'px'; zone.style.height = 1.9 * px / d + 'px'; } } };
+      S.fx('pop', 0);
+      return { next: () => { const n = count(), want = k.baskets[0].want; return n > want ? order[n - 1].b : n < want ? L.find(q => !q.in).b : ok; } }; },
+  };
 })();
 
 </script>
@@ -6644,12 +7045,12 @@ KV.PLACES = {
   const plain = x => x.toLocaleLowerCase(KV.lang).replace(/[^\p{L}\p{N}]/gu, ''), words = x => x.split(/\s+/).map(plain).filter(Boolean);
   const close = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, miss = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++miss > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } } return miss + (a.length - i) + (b.length - j) <= 1; };
   // How many times something is touched until a task is done, when nothing goes wrong. Used for doing one together.
-  const moves = k => ({ sort: () => k.items.length, pairs: () => 2 * k.pairs.length, build: () => k.free ? 0 : k.start ? 2 : k.slots.length, give: () => 1 + k.baskets.reduce((s, b) => s + b.want - (b.has || 0), 0), type: () => k.want.length + 1, path: () => k.best.length + 1 }[k.type] || (() => 1))();
+  const moves = k => ({ sort: () => k.items.length, pairs: () => 2 * k.pairs.length, build: () => k.free ? 0 : k.start ? 2 : k.slots.length, give: () => 1 + k.baskets.reduce((s, b) => s + b.want - (b.has || 0), 0), type: () => k.want.length + 1, path: () => k.best.length + 1, aim: () => k.things.filter(o => o.want).length, drag: () => k.open ? 0 : 2 * k.things.filter(o => o.to !== undefined).length - 1, scroll: () => k.order.length }[k.type] || (() => 1))();
   // Runs one task. mode: '' normal, 'place' (one quiet try, no hints), 'demo' (Lysa does it), 'most' and 'first' (together: Lysa does all but the last move, or
   // only the first).
   const one = (k, mode, token) => new Promise(async res => {
     const show = el('qShow'), box = el('qDo'), ask = el('qAsk'), help = el('qHelp'), txt = Array.isArray(k.say) ? k.say.map(p => p.s).join('') : k.say; let miss = 0, over = false, why;
-    show.innerHTML = k.show ? KV.vis(k.show) : ''; show.hidden = !k.show; help.innerHTML = ''; help.hidden = true; box.innerHTML = ''; box.className = 'do ' + k.type; // `hide`: the words would give the answer away to whoever compares letters, so they are only spoken. But a question that nobody can hear is no question.
+    show.classList.remove('pulse'); show.innerHTML = k.show ? KV.vis(k.show) : ''; show.hidden = !k.show; help.innerHTML = ''; help.hidden = true; KV.Stage?.close(); box.innerHTML = ''; box.className = 'do ' + k.type; // `hide`: the words would give the answer away to whoever compares letters, so they are only spoken. But a question that nobody can hear is no question.
     const write = () => { ask.textContent = k.hide && mode !== 'demo' && S.audible(KV.lang) ? t('Listen and choose!') : txt; }; write(); box.inert = mode === 'demo'; const lysa = on => { el('qFilm').disabled = el('qSay').disabled = on; }; lysa(['demo', 'most', 'first'].includes(mode)); // nobody interrupts while Lysa has the turn
     const speak = async () => { KV.World.talk = 1; const r = await S.say(k.say); if (r && api.names && !over) for (const b of api.names) { if (over || token.dead) break; b.classList.add('hear'); const on = await S.say(b._say); b.classList.remove('hear'); if (on === false) break; /* somebody tapped: listen to that instead */ } KV.World.talk = 0; if (!over && !token.dead) write(); }; Play.again = speak; Play.listen = () => { if (S.mute) el('mute').click(); /* whoever asks to hear it wants the sound on */ return speak(); }; show.onclick = k.hide ? Play.listen : null; show.querySelectorAll('[data-say]').forEach(b => b.onclick = k.hide ? null : Play.listen);
     // Nothing happens for a while: the question comes once more by itself, twice at most.
@@ -6659,13 +7060,16 @@ KV.PLACES = {
     const end = ok => { if (over) return; over = true; res({ ok, guess: k.guess, why }); };
     const api = {
       async win(e) { if (over) return; box.inert = true; S.fx('good'); KV.World.cheer(KV.World.quest); if (mode !== 'demo') { KV.World.joy = KV.World.t; sparkle(e); } const a = mode === 'place' ? null : k.after || t(praise[Math.random() * praise.length | 0]); if (a) await S.say(a); await wait(mode === 'place' ? 450 : 260); end(miss === 0 || (api.lenient && miss === 1)); },
-      async miss(e, y) { if (over) return; miss++; why ||= y; S.fx('hmm'); e?.classList?.add('shake'); setTimeout(() => e?.classList?.remove('shake'), 500); if (mode === 'place') { if (api.lenient && miss < 2) return; box.inert = true; await S.say(t('Thanks! Let us try another.')); return end(false); }
-        KV.World.cheer(KV.World.quest, true); if (miss === 1) { if (k.help) { help.innerHTML = KV.vis(k.help); help.hidden = false; fit(); } S.say(k.hint || t('Try again. You can do it!')); }
-        else { const n = w.next(); if (n) { glow(n); if (miss === 2) { el('qFilm').classList.add('pulse'); S.say(t('Look, I will help you.')); } } else if (miss > 3) { box.inert = true; await S.say(t('That was a tricky one. Let us do another!')); end(false); } else S.say(k.hint || t('Try again. You can do it!')); } },
+      async miss(e, y, what) { if (over) return; miss++; why ||= y; S.fx('hmm'); e?.classList?.add('shake'); setTimeout(() => e?.classList?.remove('shake'), 500); if (mode === 'place') { if (api.lenient && miss < 2) return; box.inert = true; await S.say(t('Thanks! Let us try another.')); return end(false); }
+        KV.World.cheer(KV.World.quest, true); if (miss === 1) { if (k.help) { help.innerHTML = KV.vis(k.help); help.hidden = false; fit(); } S.say(what || k.hint || t('Try again. You can do it!')); }
+        else { const n = w.next(); if (n) { glow(n); if (miss === 2) { el('qFilm').classList.add('pulse'); S.say(t('Look, I will help you.')); } } else if (miss > 3) { box.inert = true; await S.say(t('That was a tricky one. Let us do another!')); end(false); } else S.say(what || k.hint || t('Try again. You can do it!')); } },
+      say: s => { if (!over && mode !== 'demo') S.say(s); }, busy: () => touched++,
     };
-    const touch = async (n, ms) => { const hand = el('hand'), r = n.getBoundingClientRect(), q = el('quest').getBoundingClientRect(); hand.hidden = false; hand.style.transform = `translate(${r.left - q.left + r.width / 2}px,${r.top - q.top + r.height / 2}px)`; await wait(ms); };
+    const touch = async (n, ms) => { const hand = el('hand'); hand.dataset.act = w.act?.() || ''; w.along?.(n); const r = n.getBoundingClientRect(), q = el('quest').getBoundingClientRect(); hand.hidden = false; hand.style.transform = `translate(${r.left - q.left + r.width / 2}px,${r.top - q.top + r.height / 2}px)`; await wait(ms); };
+    // A slip on the islands about the mouse: a tip, the picture of what the hand does moves, and nothing is counted.
+    api.tip = s => { if (over || mode === 'place') return; show.classList.remove('pulse'); void show.offsetWidth; show.classList.add('pulse'); S.say(s); };
     const glow = n => { box.querySelectorAll('.glow').forEach(x => x.classList.remove('glow')); n?.classList.add('glow'); };
-    const w = UI[k.type](k, box, api); Play.now = { k, w, api, mode }; box.addEventListener('click', () => { if (miss > 1 && !over) setTimeout(() => !over && glow(w.next()), 60); }, { signal: token.ac.signal }); fit();
+    const w = (KV.Stage?.can(k) ? KV.Stage.give : UI[k.type])(k, box, api); Play.now = { k, w, api, mode }; box.addEventListener('click', () => { if (miss > 1 && !over) setTimeout(() => !over && glow(w.next()), 60); }, { signal: token.ac.signal }); fit();
     // Spoken answers: only a right answer is acted on, and a misheard one never counts against anybody.
     const mic = el('qMic'), known = KV.may('listen') && S.canListen && mode !== 'demo' && !Array.isArray(k.say) ? k.type === 'pick' ? k.opts.map(o => [heard(o.v), o.ok]) : k.type === 'type' ? [[heard({ t: 'text', s: k.want }), true]] : [] : [];
     const right = known.filter(x => x[1]).flatMap(x => x[0]), other = [...known.filter(x => !x[1]).flatMap(x => x[0]), ...(right.some(x => /^\d+$/.test(x)) ? Object.entries(KV.L[KV.lang].nums || {}).flat() : [])].filter(x => !right.includes(x));
@@ -6675,11 +7079,11 @@ KV.PLACES = {
       const fits = (x, W) => W.some(y => x === y || y.length > 3 && x.length > 3 && close(y, x)), read = x => { if (right.includes(plain(x))) return 1; const l = words(x).filter(y => right.includes(y) || other.includes(y) || fits(y, right)).pop(); return !l ? 0 : right.includes(l) || !other.includes(l) ? 1 : -1; }, got = r.map(read);
       if (got[0] === 1 || got[0] === 0 && got.includes(1)) for (let i = 0; i < 5 && !over && !box.inert; i++) { w.next()?.click(); await wait(120); } else { if (got.includes(-1)) k.guess = Math.min(.85, (k.guess || 0) + .2); S.say(t('I did not quite hear. Say it again, or tap!')); } };
     token.kill = () => { over = true; res(null); };
-    if (mode === 'demo') { await S.say(t('Watch me first!')); if (over || token.dead) return; await speak(); for (let i = 0; i < 24 && !over && !token.dead; i++) { const n = w.next(); if (!n) { await wait(300); if (k.type === 'clap') continue; break; } await touch(n, w.pace || 700); if (over || token.dead) break; box.inert = false; n.click(); box.inert = true; await wait(w.pace ? 60 : 260); } el('hand').hidden = true; }
+    if (mode === 'demo') { await S.say(t('Watch me first!')); if (over || token.dead) return; await speak(); for (let i = 0; i < 24 && !over && !token.dead; i++) { const n = w.next(); if (!n) { await wait(300); if (k.type === 'clap') continue; break; } await touch(n, w.pace || 700); if (over || token.dead) break; box.inert = false; n.click(); box.inert = true; await wait(w.pace ? 60 : 260 + (w.act?.() !== 'press' && w.pause?.() || 0)); } el('hand').hidden = true; }
     // Done together: Lysa thinks aloud and begins, the child finishes. Where there is only one thing to touch, she takes wrong answers away until two are left.
     else if (mode === 'most' || mode === 'first') { box.inert = true; await S.say(t('We do this one together!')); if (over || token.dead) return; await speak(); if (over || token.dead) return; if (k.hint && typeof k.hint === 'string') await S.say(k.hint);
       if (k.type === 'pick') for (const b of [...box.querySelectorAll('.card')].filter(b => b !== w.next()).slice(1)) { if (over || token.dead) return; await wait(500); b.disabled = true; S.fx('tap'); }
-      else for (let i = Math.min(moves(k) - 1, mode === 'first' ? 1 : 24); i > 0 && !over && !token.dead; i--) { const n = w.next(); if (!n) break; await touch(n, 700); if (over || token.dead) return; box.inert = false; n.click(); box.inert = true; await wait(k.type === 'sort' ? 900 : 320); }
+      else for (let i = Math.min(moves(k) - 1, mode === 'first' ? 1 : 24); i > 0 && !over && !token.dead; i--) { const n = w.next(); if (!n) break; await touch(n, 700); if (over || token.dead) return; box.inert = false; n.click(); box.inert = true; await wait(k.type === 'sort' ? 900 : 320 + (w.pause?.() || 0)); }
       el('hand').hidden = true; if (over || token.dead) return; box.inert = false; lysa(false); if (k.type !== 'spot' && k.type !== 'pick') glow(w.next()); /* a choice is left to the child */ S.say(t('Now you!')); }
     else speak().then(nudge);
   });
@@ -6689,7 +7093,7 @@ KV.PLACES = {
 
   // On a small screen everything must be seen at once, because a small child does not think of scrolling: the pictures shrink until it fits, and what is
   // touched only a little, so that fingers still hit it.
-  const fit = () => { const st = el('quest').querySelector('.stage'), a = [el('qShow'), el('qHelp')], b = el('qDo'), over = () => st.scrollHeight > st.clientHeight + 2; for (const x of [...a, b]) x.style.zoom = ''; if (!st.clientHeight) return; let z = 1; while (over() && z > .46) { z -= .06; for (const x of a) x.style.zoom = z; } z = 1; if (!/trace|line|spot/.test(b.className)) while (over() && z > .76) { z -= .06; b.style.zoom = z; } };
+  const fit = () => { const st = el('quest').querySelector('.stage'), a = [el('qShow'), el('qHelp')], b = el('qDo'), over = () => st.scrollHeight > st.clientHeight + 2; for (const x of [...a, b]) x.style.zoom = ''; if (!st.clientHeight || el('quest').classList.contains('world')) return; let z = 1; while (over() && z > .46) { z -= .06; for (const x of a) x.style.zoom = z; } z = 1; if (!/trace|line|spot|aim|drag|scroll/.test(b.className)) while (over() && z > .76) { z -= .06; b.style.zoom = z; } };
   addEventListener('resize', () => Play.open && fit());
 
   const stones = (n, i, res) => el('qSteps').innerHTML = [...Array(n)].map((_, j) => `<i class="${j < i ? (res[j] ? 'ok' : 'tried') : j === i ? 'now' : ''}"></i>`).join('');
@@ -6697,21 +7101,24 @@ KV.PLACES = {
   // Every showing is cast a little differently: other animals, things and numbers.
   // An island may have a second film, `id~2`, that explains the same idea with another picture. It is there for whoever got stuck; from then on the button shows them in turn.
   const lesson = async (id, which) => { const s = KV.eng?.s, n = f => s ? (s.films ||= {})[f] || 0 : 0, two = id + '~2', f = KV.Film.of[two] && (which === 2 || which === 'any' && n(two) && n(two) < n(id)) ? two : id, seen = n(f), ok = await KV.Film.play(f, seen); if (ok && s) { s.films[f] = seen + 1; KV.save(); } return ok; };
-  Play.close = () => { KV.Film.close(); Play.token && (Play.token.dead = true, Play.token.ac.abort(), Play.token.kill?.()); S.stop(); Play.open = false; KV.World.talk = 0; KV.World.quest = null; if (KV.World.mode === 'quest') KV.World.mode = 'play'; el('quest').hidden = true; el('hand').hidden = true; el('qFilm').disabled = el('qSay').disabled = false; document.body.classList.remove('questing'); };
+  Play.close = () => { KV.Stage?.close(); KV.Film.close(); Play.token && (Play.token.dead = true, Play.token.ac.abort(), Play.token.kill?.()); S.stop(); Play.open = false; KV.World.talk = 0; KV.World.quest = null; if (KV.World.mode === 'quest') KV.World.mode = 'play'; el('quest').hidden = true; el('hand').hidden = true; el('qFilm').disabled = el('qSay').disabled = false; document.body.classList.remove('questing'); };
   const begin = () => { Play.token && (Play.token.dead = true); return Play.token = { dead: false, ac: new AbortController() }; };
+
+  // Resting the arrow and pressing are two ways, and so is a picture of one's own: each is shown once.
+  const way = k => k.type + (k.type === 'aim' && k.how === 'press' ? '.press' : k.type === 'drag' && k.open ? '.open' : '');
 
   // A quest at one island. Resolves to what happened, for the world to react to.
   Play.quest = async (eng, id) => { const token = begin(), n = KV.nodes[id], R = KV.rng(Date.now() & 0xffffff), out = { keys: [], gems: 0, up: [], shine: [] }, res = []; openPanel(id, n.pack.colour); const plan = eng.questPlan(id); el('qKey').innerHTML = Play.keyFace(eng, id);
     // A new idea starts with its lesson. The film button brings it back at any time.
     if (!eng.st(id).k && !(eng.s.films ||= {})[id] && KV.Film.of[id]) { if (!await lesson(id) || token.dead) return null; }
-    if (!eng.st(id).n) { const k = KV.puzzle(n.steps[0], 0, R); if (k.type !== 'trace' && !k.free) { stones(plan.length, -1, res); await one(k, 'demo', token); if (token.dead) return null; await S.say(t('Now you!')); if (token.dead) return null; (eng.s.ways ||= {})[k.type] = 1; } }
+    if (!eng.st(id).n) { const k = KV.puzzle(n.steps[0], 0, R); if (k.type !== 'trace' && !k.free) { stones(plan.length, -1, res); await one(k, 'demo', token); if (token.dead) return null; await S.say(t('Now you!')); if (token.dead) return null; (eng.s.ways ||= {})[way(k)] = 1; } }
     // An explanation that is due comes before the next puzzle, and is never scored: one puzzle done together, or another film.
     // Whoever leaves in the middle gets it the next time.
     const explain = async i => { const w = eng.explain(id); if (!w) return true; let ok; if (w === 'film' || w === 'again') ok = !!await lesson(id, w === 'film' ? 2 : 1) && !token.dead; else { stones(plan.length, i, res); ok = await together(w === 'start' ? 'first' : 'most'); } if (!ok) eng.st(id).w ||= w; KV.save(); return ok; };
     const together = async how => { const x = eng.nextStep(id); let k; for (let j = 0; j < 9; j++) { k = eng.draw(id, x, R); if (!k.free && k.type !== 'trace' && !(k.type === 'spot' && !k.want)) break; k = null; } if (!k) return true; eng.met(id, k.sig); if (k.type === 'clap') { await one({ ...k }, 'demo', token); if (token.dead) return false; } return !!await one(k, how, token) && !token.dead; };
     for (let i = 0; i < plan.length; i++) { const q = plan[i]; if (q === id && !await explain(i)) return null; const x = eng.nextStep(q), { step, i: si, d } = x; stones(plan.length, i, res); if (q !== id) await S.say(t('Do you remember this one?')); if (token.dead) return null; const k = eng.draw(q, x, R);
       // A way of answering that this child has not met yet, such as sorting or laying letters: Lysa shows it first, by herself, with another puzzle.
-      const ways = eng.s.ways ||= {}; if (!ways[k.type]) { if (!['pick', 'trace', 'pop'].includes(k.type) && !k.free) { let j, m = 0; do j = KV.puzzle(step, 0, R); while (KV.sig(j) === k.sig && ++m < 9); await one(j, 'demo', token); if (token.dead) return null; await S.say(t('Now you!')); if (token.dead) return null; } ways[k.type] = 1; }
+      const ways = eng.s.ways ||= {}; if (!ways[way(k)]) { if (!['pick', 'trace', 'pop'].includes(k.type) && !k.free) { let j, m = 0; do j = KV.puzzle(step, 0, R); while ((KV.sig(j) === k.sig || way(j) !== way(k)) && ++m < 9); await one(j, 'demo', token); if (token.dead) return null; await S.say(t('Now you!')); if (token.dead) return null; } ways[way(k)] = 1; }
       const r = await one(k, '', token); if (!r || token.dead) return null;
       const was = eng.st(q).b, ev = eng.answer(q, { ...r, b: step.b, rep: step.rep, i: si, more: x.more, sig: k.sig }); res.push(r.ok); KV.save(); if (eng.st(q).b !== was) { out.gems++; el('qKey').innerHTML = Play.keyFace(eng, id); el('qKey').classList.add('pulse'); setTimeout(() => el('qKey').classList.remove('pulse'), 900); S.fx('shell'); }
       if (eng.key(q) === eng.key(id)) el('qKey').innerHTML = Play.keyFace(eng, id); if (ev.shine) { out.shine.push(ev.shine); S.fx('leaf'); }
@@ -6723,7 +7130,7 @@ KV.PLACES = {
   // Extra steps come after the usual ones: KV.Play.preview('num.bond10', 4) is the first of them.
   Play.preview = (id, i = 0, d = .5, seed = Date.now(), mode = '') => { Play.close(); const token = begin(), n = KV.nodes[id]; openPanel(id, n.pack.colour); el('qKey').innerHTML = Play.keyFace(KV.eng, id); stones(5, 2, [true, false]); return one(KV.puzzle([...n.steps, ...n.more || []][i], d, KV.rng(seed)), mode, token); };
   // For the smallest: how to tap and how to trace, shown first and then tried. Nothing here is scored.
-  Play.warmup = async () => { const token = begin(); openPanel('hub', '#0e5f6e'); el('qKey').innerHTML = ''; const T = [{ type: 'pop', n: 3, items: ['boll', 'fisk', 'groda'], say: t('Pop the bubbles with your finger!') }, { type: 'trace', glyph: '~', say: t('Hold your finger on the light and follow the path.') }];
+  Play.warmup = async () => { const token = begin(); openPanel('hub', '#0e5f6e'); el('qKey').innerHTML = ''; const T = [{ type: 'pop', n: 3, items: ['boll', 'fisk', 'groda'], say: t(KV.pointer ? 'Put the arrow on the bubbles and press. Pop!' : 'Pop the bubbles with your finger!') }, { type: 'trace', glyph: '~', say: t(KV.pointer ? 'Put the arrow on the light. Hold the button down and follow the path!' : 'Hold your finger on the light and follow the path.') }];
     for (const [i, k] of T.entries()) { stones(2, i, [true]); if (k.type === 'pop') { await one(k, 'demo', token); if (token.dead) return; await S.say(t('Now you!')); if (token.dead) return; } if (!await one(k, '', token) || token.dead) return; } Play.close(); };
   // Finding the starting place: a short, quiet walk through the whole map.
   Play.place = async eng => { const token = begin(), asked = [], R = KV.rng(Date.now() & 0xffffff), max = eng.age < 5 ? 8 : 12; openPanel('hub', '#0e5f6e'); el('qKey').innerHTML = '';
@@ -6746,6 +7153,83 @@ KV.PLACES = {
   Play.grow = (eng, id, bits, n, first) => new Promise(r => { const box = el('reward'), at = eng.where(id) || id, text = Play.grew(id, bits, first); let over; S.fx('leaf');
     box.innerHTML = `<div class="win grown"><div class="bigkey">${Play.keyFace(eng, at, n)}</div><p>${KV.esc(text)}</p></div>`; const end = () => { if (over) return; over = 1; box.hidden = true; S.stop(); r(); }, b = btn(KV.icon('right'), 'go', end); b.setAttribute('aria-label', t('Continue')); box.firstElementChild.append(b); box.hidden = false;
     S.say(text).then(() => wait(900)).then(end); });
+})();
+
+</script>
+<script>
+// Pointing, dragging and scrolling: the widgets for src/puzzles/pointer.js. Here the way of answering is itself what is learned, so
+// - a press beside everything, a thing let go too early or a press where one should hold is a slip, and gets a tip. Only every fourth slip counts as a try;
+//   the wrong button gets a tip and never counts, and whoever chooses the wrong thing hears what that was (`wrong`), not how to use the hand;
+// - a finger on the screen is not an answer, and never a mistake: whoever uses one is told what is practised here;
+// - a press by Lysa, by the keyboard or by a helping device (never by a hand on the mouse) works for everything, one thing after the other.
+'use strict';
+(() => {
+  const t = KV.t, S = KV.Sound, UI = KV.UI, div = c => { const e = document.createElement('div'); e.className = c; return e; }, wait = ms => new Promise(r => setTimeout(r, ms));
+  // A thing in the field. Its name is there for a screen reader.
+  const thing = (o, c) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'it2 ' + c; b.innerHTML = KV.vis(o.v); b.draggable = false; b.setAttribute('aria-label', o.v.t === 'pic' ? KV.sg(o.v.id) : t('Choice')); set(b, o.x, o.y, o.s); return b; };
+  const set = (b, x, y, s) => { b.style.left = x + '%'; b.style.top = y + '%'; if (s) b.style.setProperty('--s', s); };
+  const TREE = '<svg class="tree" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><circle cx="86" cy="13" r="6" fill="#fff3b8"/><ellipse cx="12" cy="22" rx="9" ry="4" fill="#ffffffcc"/><ellipse cx="20" cy="20" rx="7" ry="4" fill="#ffffffcc"/><ellipse cx="82" cy="52" rx="10" ry="4" fill="#ffffffcc"/><ellipse cx="91" cy="54" rx="7" ry="3" fill="#ffffffcc"/><ellipse cx="26" cy="42" rx="22" ry="20" fill="#5fa648"/><ellipse cx="74" cy="40" rx="22" ry="20" fill="#5fa648"/><ellipse cx="50" cy="28" rx="30" ry="26" fill="#5fa648"/><ellipse cx="38" cy="62" rx="24" ry="18" fill="#5fa648"/><ellipse cx="66" cy="64" rx="24" ry="18" fill="#5fa648"/><ellipse cx="32" cy="36" rx="16" ry="13" fill="#79bd58"/><ellipse cx="62" cy="26" rx="18" ry="14" fill="#79bd58"/><ellipse cx="72" cy="56" rx="14" ry="11" fill="#79bd58"/><ellipse cx="46" cy="56" rx="16" ry="12" fill="#79bd58"/><path d="M46 60Q45 180 40 256h20Q55 180 54 60z" fill="#8a6242"/><path d="M47 118Q34 112 20 122l0 4Q36 120 47 130zM53 160Q68 152 86 164l0 4Q68 160 53 172zM47 204Q36 198 26 205l0 4Q36 206 46 215z" fill="#8a6242"/><ellipse cx="18" cy="120" rx="8" ry="6" fill="#6fb452"/><ellipse cx="88" cy="163" rx="8" ry="6" fill="#6fb452"/><ellipse cx="24" cy="204" rx="6" ry="5" fill="#6fb452"/><path d="M0 252q25-7 50-2t50-1v51H0z" fill="#7fb95a"/><path d="M0 262q30-4 55 0t45-2v40H0z" fill="#7a5539"/><path d="M42 258Q34 272 22 274M50 258q1 14-4 24M58 258q8 14 22 14" stroke="#8a6242" stroke-width="2.4" fill="none"/><ellipse cx="50" cy="278" rx="25" ry="15" fill="#4a3324"/></svg>'; // the tall picture: a tree from its crown down to the burrow under its roots
+  // By hand, or by Lysa, the keyboard or a helping device.
+  const byHand = ev => ev.isTrusted && ev.detail > 0;
+  const field = (box, api, c, k) => { const F = div('field ' + c); let slips = 0, finger = false, told = 0; box.append(F);
+    F.addEventListener('pointerdown', ev => { finger = ev.pointerType === 'touch' || ev.pointerType === 'pen'; if (finger && ev.timeStamp - told > 6000) { told = ev.timeStamp; S.say(t('Here we practise with the mouse or the touchpad.')); } }, true);
+    // The other button, or two fingers at once: the browser's own menu stays away. And two fingers that pinch do not make the page bigger.
+    F.addEventListener('contextmenu', ev => { ev.preventDefault(); ev.stopPropagation(); if (!finger && ev.button === 2) api.tip?.(k.how === 'over' ? k.hint : t('Try the other button, or just one finger.')); }); F.addEventListener('wheel', ev => { api.busy?.(); if (ev.ctrlKey) ev.preventDefault(); }, { passive: false }); F.addEventListener('pointermove', () => api.busy?.());
+    return { F, finger: () => finger, slip(e, what) { if (++slips % 4) api.tip?.(what); else api.miss(e); } }; };
+
+  // Whoever is being helped sees the next thing glow, also when the last one was right.
+  const shine = (F, e) => { const g = F.querySelector('.glow'); if (g && g !== e) { g.classList.remove('glow'); e?.classList.add('glow'); } };
+
+  // ---- pointing ------------------------------------------------------------------------------
+  UI.aim = (k, box, api) => { const { F, finger, slip } = field(box, api, 'meadow' + (k.night ? ' night' : ''), k), got = k.things.map(() => false); let over, clock, past = 0;
+    const done = i => { if (got[i] || over) return; const o = k.things[i], b = els[i]; got[i] = true; b.classList.remove('dim', 'near'); b.classList.add('lit'); if (o.to) { b.innerHTML = KV.vis(o.to); b.classList.add('grown'); } S.fx('pop', got.filter(Boolean).length); if (k.things.every((o, j) => !o.want || got[j])) { over = true; api.win(b); } else shine(F, next()); }, next = () => els[k.things.findIndex((o, i) => o.want && !got[i])] || null;
+    const els = k.things.map((o, i) => { const b = thing(o, k.how === 'over' ? 'dim' : '');
+      if (k.how === 'over') { const off = () => { clearTimeout(clock); if (b.classList.contains('near') && !over && ++past % 3 === 0) api.tip?.(k.hint); /* swept past three times */ b.classList.remove('near'); }; b.onpointerenter = ev => { if (ev.pointerType !== 'mouse' || got[i] || over) return; b.classList.add('near'); clearTimeout(clock); clock = setTimeout(() => done(i), 320); }; b.onpointerleave = off; }
+      b.onclick = ev => { ev.stopPropagation(); if (over || byHand(ev) && (finger() || k.how === 'over')) return; if (!o.want) return api.miss(b, 0, k.wrong?.(i)); done(i); }; return b; });
+    F.append(...els); F.onclick = ev => { if (!over && !finger() && k.how === 'press' && byHand(ev)) slip(F, k.hint); };
+    return { next, act: () => k.how === 'over' ? 'point' : 'press' }; };
+
+  // ---- dragging ------------------------------------------------------------------------------
+  UI.drag = (k, box, api) => { const { F, finger, slip } = field(box, api, k.open ? 'meadow own' : 'meadow', k), home = k.things.map(o => [o.x, o.y]), at = home.map(p => [...p]), put = k.things.map(() => null); let held = null, picked = null, over;
+    const put2 = (i, x, y) => { at[i] = [x, y]; set(els[i], x, y); }, rect = e => e.getBoundingClientRect(), lift = i => els.forEach((b, j) => b.classList.toggle('held', i === j));
+    // Where a thing lies when it has arrived: in the goal, a little beside the ones that came before.
+    const rest = (i, g) => { const n = put.filter(x => x === g).length, G = k.goals[g]; put[i] = g; els[i].classList.add('in'); put2(i, G.x + (k.things.filter(o => o.to === g).length > 1 ? [-1, 1, 0][n % 3] : 0) * G.s * .22, G.y + G.s * .12); };
+    const next = () => { if (over) return null; if (k.open) return !go.disabled ? go : picked !== null ? F : els[put.indexOf(null)]; if (picked !== null) return k.things[picked].to === undefined ? els[picked] : goals[k.things[picked].to]; const i = k.things.findIndex((o, i) => o.to !== undefined && put[i] === null); return i < 0 ? null : els[i]; };
+    const back = i => { put2(i, ...home[i]); }, full = () => k.things.every((o, i) => o.to === undefined || put[i] === o.to);
+    const drop = (i, g) => { if (over || put[i] !== null) return; const o = k.things[i]; if (k.open) { put[i] = 0; els[i].classList.add('in'); S.fx('pop', put.filter(x => x !== null).length); ready(); return; }
+      if (o.to === g) { rest(i, g); S.fx('pop', put.filter(x => x !== null).length); if (full()) { over = true; api.win(goals[g]); } else shine(F, next()); } else { back(i); api.miss(goals[g], 0, k.wrong?.(i, g)); } };
+    const goals = k.goals.map((o, g) => { const b = thing(o, 'goal'); b.onclick = ev => { ev.stopPropagation(); if (over || byHand(ev) || picked === null) return; const i = picked; picked = null; lift(null); drop(i, g); }; return b; });
+    const els = k.things.map((o, i) => { const b = thing(o, 'free'); let from = null, far = 0;
+      const free = () => !over && (put[i] === null || k.open);
+      b.onclick = ev => { ev.stopPropagation(); if (over || byHand(ev) || !free()) return; picked = picked === i ? null : i; lift(picked); };
+      b.onpointerdown = ev => { if (!free() || finger() || ev.button) return; const r = rect(b), q = rect(F); from = [ev.clientX - r.left - r.width / 2, ev.clientY - r.top - r.height / 2, q]; far = 0; held = i; picked = null; b.setPointerCapture?.(ev.pointerId); lift(i); S.fx('tap'); };
+      b.onpointermove = ev => { if (!from) return; const [dx, dy, q] = from, x = KV.clamp((ev.clientX - dx - q.left) / q.width * 100, 0, 100), y = KV.clamp((ev.clientY - dy - q.top) / q.height * 100, 0, 100); far = Math.max(far, Math.hypot(x - at[i][0], (y - at[i][1]) * q.height / q.width)); if (far > 1.5) set(b, x, y); from.now = [x, y]; };
+      const up = ok => { if (!from) return; const now = from.now, q = from[2]; from = null; held = null; lift(null); if (!ok) return set(b, ...at[i]);
+        if (k.open && put[i] !== null && now) far = 9; // in one's own picture a small move is a move, and nothing can be wrong
+        if (far <= 1.5 || !now) { set(b, ...at[i]); return k.open ? put[i] === null && api.tip?.(k.hint) : slip(b, k.hint); } // pressed and let go at once
+        if (k.open) { at[i] = now; if (now[0] > 21) { if (put[i] === null) drop(i); } else { put[i] = null; b.classList.remove('in'); back(i); ready(); } return; }
+        const away = k.goals.map(g => { const x = Math.abs(now[0] - g.x), y = Math.abs(now[1] - g.y) * q.height / q.width; return x < g.s * .62 && y < g.s * .62 ? Math.hypot(x, y) : 1e9; }), near = away.some(a => a < 1e9) ? away.indexOf(Math.min(...away)) : -1; if (near >= 0) return drop(i, near); put2(i, ...now); if (Math.abs(now[0] - home[i][0]) + Math.abs(now[1] - home[i][1]) > 6 && k.things[i].to !== undefined) slip(b, t('Oops, you let go a little too early. Take it again and go on!')); };
+      b.onpointerup = () => up(true); b.onpointercancel = () => up(false); return b; });
+    F.append(...goals, ...els); let go; const ready = () => { const no = put.filter(x => x !== null).length < k.open; go.classList.toggle('ripe', !no && (go.disabled || go.classList.contains('ripe'))); go.disabled = no; };
+    if (k.open) { go = document.createElement('button'); go.type = 'button'; go.className = 'go'; go.innerHTML = KV.icon('check'); go.setAttribute('aria-label', t('Done')); go.onclick = ev => { ev.stopPropagation(); if (over || go.disabled) return; over = true; api.win(F); }; F.onclick = ev => { if (over || byHand(ev) || picked === null) return; const i = picked, n = put.filter(x => x !== null).length; picked = null; lift(null); put2(i, 40 + n * 22 % 50, 45 + n * 17 % 40); drop(i); }; F.append(go); ready(); }
+    return { act: () => picked === null ? 'press' : 'hold',
+      // Lysa takes the thing along in her hand.
+      along: e => { if (picked === null || e === els[picked]) return; const r = rect(e), q = rect(F); set(els[picked], (r.left + r.width / 2 - q.left) / q.width * 100, (r.top + r.height / 2 - q.top) / q.height * 100); },
+      next }; };
+
+  // ---- scrolling -----------------------------------------------------------------------------
+  UI.scroll = (k, box, api) => { const { F, finger, slip } = field(box, api, 'window', k), V = div('view'), P = div('page'), hand = div('carried'); let step = 0, over, gliding = 0; V.tabIndex = 0; V.setAttribute('aria-label', t('A tall picture. Scroll to see more.')); P.style.height = k.tall * 100 + '%'; hand.hidden = true;
+    const els = k.things.map((o, i) => { const b = thing(o, ''); b.onclick = ev => { ev.stopPropagation(); if (over || byHand(ev) && finger()) return;
+      if (i !== k.order[step]) { if (step < k.order.length - 1 && i === k.order[k.order.length - 1]) return api.tip?.(k.hint); return api.miss(b, 0, k.wrong?.(i, step)); }
+      if (++step === k.order.length) { over = true; hand.hidden = true; return api.win(b); } S.fx('pop', 3); b.classList.add('gone'); hand.innerHTML = KV.vis(o.v); hand.hidden = false; again(); if (k.then) api.say?.(k.then); }; return b; });
+    // Somebody who is stuck sees which way to go: the picture of the wheel stands at that edge.
+    const edges = [0, 1].map(d => { const e = div('edge ' + (d ? 'down' : 'up')); e.innerHTML = KV.gear('roll', d ? 'down' : 'up'); e.onclick = ev => { ev.stopPropagation(); if (!over) glide(d ? 1 : -1); }; return e; });
+    const span = () => V.scrollHeight - V.clientHeight, seen = i => { const y = k.things[i].y / 100 * V.scrollHeight - V.scrollTop, m = V.clientHeight * .12; return y > m && y < V.clientHeight - m; };
+    const glide = async d => { const me = ++gliding, a = V.scrollTop, i = k.order[step], b = KV.clamp(k.things[i].y / 100 * V.scrollHeight - V.clientHeight / 2, 0, span()); for (let n = 1; n <= 24 && me === gliding && V.isConnected; n++) { V.scrollTop = a + (b - a) * (1 - Math.cos(n / 24 * Math.PI)) / 2; await wait(40); } if (me === gliding) V.scrollTop = b; };
+    const next = () => over ? null : seen(k.order[step]) ? els[k.order[step]] : edges[+(k.things[k.order[step]].y / 100 * V.scrollHeight > V.scrollTop + V.clientHeight / 2)];
+    const again = () => shine(F, next()); V.addEventListener('scroll', again, { passive: true }); V.addEventListener('wheel', () => gliding++, { passive: true });
+    P.innerHTML = TREE; P.append(...els); V.append(P); F.append(V, ...edges, hand); V.scrollTop = k.from * span(); F.onclick = ev => { if (!over && !finger() && byHand(ev)) slip(F, seen(k.order[step]) ? t('Put the arrow on {a} and press!', { a: KV.def(k.things[k.order[step]].v.id) }) : k.hint); };
+    return { next, along: e => edges.forEach(x => x.classList.toggle('glow', x === e)), act: () => over || seen(k.order[step]) ? 'press' : 'roll', pause: () => gliding ? 1250 : 0 }; };
 })();
 
 </script>
@@ -6836,6 +7320,8 @@ KV.Adult = (() => {
   const mem = {}, rd = (k, d) => { if (k in mem) return mem[k]; try { return JSON.parse(localStorage.getItem('kv.' + k)) ?? d; } catch { return d; } }, wr = (k, v) => { try { localStorage.setItem('kv.' + k, JSON.stringify(v)); delete mem[k]; } catch { mem[k] = v; } };
   KV.unsaved = () => Object.keys(mem).length > 0;
   const nav = [...(navigator.languages || []), navigator.language || ''].flatMap(x => [x, x.split('-')[0]]).find(x => KV.L[x]) || 'en'; KV.settings = { adult: nav, mute: false, ...rd('settings', {}) }; if (!KV.L[KV.settings.ui]) delete KV.settings.ui; if (!KV.L[KV.settings.adult]) KV.settings.adult = nav; KV.saveSettings = () => wr('settings', KV.settings); S.mute = KV.settings.mute;
+  // Is there a mouse or a touchpad? What the browser says is a first guess; moving one settles it.
+  const fine = matchMedia('(hover: hover) and (pointer: fine)'); KV.pointer = fine.matches; fine.onchange = () => { KV.pointer = fine.matches; }; addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') KV.pointer = true; }, { passive: true });
   const ids = () => rd('ids', []), get = id => KV.Engine.open(rd('p.' + id, null)); let eng = null;
   KV.save = () => { if (KV.me) wr('p.' + KV.me.id, KV.me); };
   // A backup is a file, or a code to paste where files do not work. Both end in Engine.open, like every other save.
@@ -6846,11 +7332,11 @@ KV.Adult = (() => {
   const screen = h => { $('screen').innerHTML = h; $('screen').hidden = !h; return $('screen'); };
 
   // Grown-ups press and hold, so that small fingers do not get there by accident.
-  const held = (b, go) => { let h; const on = () => { b.classList.add('hold'); h = setTimeout(() => { b.classList.remove('hold'); go(); }, 1400); S.stop(); }, off = () => { clearTimeout(h); b.classList.remove('hold'); };
+  const held = (b, go, soon) => { let h, t0 = 0; const on = () => { t0 = 1; b.classList.add('hold'); h = setTimeout(() => { t0 = 0; b.classList.remove('hold'); go(); }, 1400); S.stop(); }, off = () => { clearTimeout(h); b.classList.remove('hold'); if (t0) { t0 = 0; soon?.(); } };
     b.onpointerdown = on; b.onpointerup = b.onpointerleave = b.onpointercancel = off; b.onkeydown = ev => { if (ev.key === 'Enter' && !ev.repeat) on(); }; b.onkeyup = off; b.oncontextmenu = ev => ev.preventDefault(); };
 
   // ---- title and profiles ------------------------------------------------------------------------------
-  const title = () => { P.close(); W.mode = 'title'; W.lead = null; $('hud').hidden = true; $('gate').hidden = true; $('bubble').hidden = true; const last = ids().map(get).filter(Boolean), l = KV.settings.ui || (KV.me || last[0])?.lang || nav; if (KV.me?.lang !== l) KV.me = null; if (!KV.me) { useLang(l); eng = new KV.Engine(KV.Engine.fresh({ lang: l })); W.build(eng); }
+  const title = () => { P.close(); W.endTour(); W.mode = 'title'; W.lead = null; $('hud').hidden = true; $('gate').hidden = true; $('bubble').hidden = true; const last = ids().map(get).filter(Boolean), l = KV.settings.ui || (KV.me || last[0])?.lang || nav; if (KV.me?.lang !== l) KV.me = null; if (!KV.me) { useLang(l); eng = new KV.Engine(KV.Engine.fresh({ lang: l })); W.build(eng); }
     const x = screen(`<div class="title"><h1>${e(KV.NAME)}</h1><div class="who">${last.map(s => `<button type="button" class="prof" data-id="${s.id}" aria-label="${e(s.name || t('Player'))}">${KV.face(s.animal, s.color)}<b>${e(s.name)}</b><span>${KV.keySvg('#d9452f', 2)}${Object.values(s.n).filter(n => n.k === 2).length}</span></button>`).join('')}<button type="button" class="prof new" aria-label="${e(t('New player'))}"><svg viewBox="0 0 50 50"><path d="M25 10v30M10 25h30"/></svg><b>${e(t('New player'))}</b></button></div><button type="button" class="txtb" id="restore">${e(t('Bring back a player'))}</button>${KV.unsaved() ? `<p class="warn low">${e(t('Progress cannot be saved on this device right now. Save a backup file from the page for grown-ups.'))}</p>` : S.better(l) && KV.settings.out?.voice === undefined ? `<div class="askout"><p>${e(t('For grown-ups: Lysa can have a better voice from the internet. Everything she says is then sent to a voice service, for example puzzles and how many keys there are, but never the player’s name.'))}</p><button type="button" data-v="1" class="holdit">${e(t('Use the better voice: press and hold'))}</button><button type="button" data-v="0">${e(t('Not now'))}</button></div>` : `<p class="warn low" id="novoice" hidden>${e(t('No voice for this language is installed. Add one in the device’s speech settings, because children who cannot read need it.'))}</p>`}</div><label class="lang"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="19"/><ellipse cx="25" cy="25" rx="8.500" ry="19"/><path d="M6 25h38M9 15h32M9 35h32"/></svg><select id="uiLang" aria-label="${e(t('Language'))}">${langs().map(c => `<option value="${c}" lang="${c}"${c === KV.lang ? ' selected' : ''}>${e(KV.L[c].name)}</option>`).join('')}</select></label>`);
     x.querySelectorAll('[data-v]').forEach(b => { const go = () => { S.wake(); KV.allow('voice', +b.dataset.v); title(); if (+b.dataset.v) S.say(t('Hello! My name is Lysa. Come, let us explore!')); }; if (+b.dataset.v) held(b, go); else b.onclick = go; });
     // The language chosen here also goes to new players, and to the grown-ups' page until somebody picks another one there.
@@ -6869,7 +7355,7 @@ KV.Adult = (() => {
     const codes = langs(); if (!KV.settings.ui) o.lang = codes[await ask('Choose a language', codes.map(c => [`<b>${e(KV.L[c].name)}</b>`]), 'langs')]; useLang(o.lang); W.build(new KV.Engine(KV.Engine.fresh(o)));
     o.animal = KV.ANIMALS[await ask('Who do you want to be?', KV.ANIMALS.map(a => [KV.face(a, o.color), t(a)]))]; o.name = await naming(o); const cake = n => `<svg viewBox="0 0 100 78">${[...Array(n)].map((_, i) => { const w = Math.min(14, 76 / n), x = 50 + (i - (n - 1) / 2) * w; return `<rect x="${x - 2.500}" y="18" width="5" height="22" rx="2" fill="#7fd6ff"/><path d="M${x} 4q6 8 0 13-6-5 0-13z" fill="#f5b921"/>`; }).join('')}<path d="M8 40h84v34H8z" fill="#fff3e2"/><path d="M8 40h84v9q-7 9-14 0-7 9-14 0-7 9-14 0-7 9-14 0-7 9-14 0-7 9-14 0z" fill="#ff8f9e"/></svg><b>${n}</b>`;
     const ages = [3, 4, 5, 6, 7, 8, 9, 10]; const ai = await ask('How old are you?', [...ages.map(n => [cake(n), String(n)]), [`<b class="grown">${e(t('Grown-up'))}</b>`]], 'ages'); o.age = ages[ai] || 18;
-    const packs = KV.active.filter(p => p.nodes.some(n => n.steps)), pi = await ask('Where do you want to go first?', [...packs.map(p => [`<span class="pk" style="--c:${p.colour}">${e(p.icon)}</span><b>${e(t(p.name))}</b>`, t(p.name)]), [`<span class="pk any">${KV.icon('map')}</span><b>${e(t('Everywhere'))}</b>`, t('Everywhere')]], 'paths'); o.path = packs[pi]?.id || null;
+    const packs = KV.active.filter(p => p.nodes.some(n => n.steps && (!n.hand || KV.pointer))), pi = await ask('Where do you want to go first?', [...packs.map(p => [`<span class="pk" style="--c:${p.colour}">${e(p.icon)}</span><b>${e(t(p.name))}</b>`, t(p.name)]), [`<span class="pk any">${KV.icon('map')}</span><b>${e(t('Everywhere'))}</b>`, t('Everywhere')]], 'paths'); o.path = packs[pi]?.id || null;
     const s = KV.Engine.fresh(o); try { navigator.storage?.persist?.(); } catch { } wr('ids', [...ids(), s.id]); wr('p.' + s.id, s); start(s); };
 
   // ---- playing -----------------------------------------------------------------------------------------
@@ -6881,15 +7367,19 @@ KV.Adult = (() => {
     const got = await P.place(eng); if (!got) { if (KV.me === me && W.mode === 'play' && !me.placed) { if (W.ok) W.goto('hub'); else mapView(); } return; } KV.save(); W.refresh(); W.burst(W.p.x, 3, W.p.z, 60); S.fx('key'); hud(); await say(got.length ? 'Look! You already had {n} keys. The gates are opening!' : 'Now we know where to start!', { n: got.length }); S.fx('gate'); };
   const flat = () => { if (!W.ok && KV.me && W.mode === 'play' && !P.open) mapView(); }; // without 3D the map is the world
   const guide = () => { const r = eng.recommend()[0]; W.lead = r?.id || null; if (r && W.mode === 'play') say(r.why === 'dust' ? 'A key has gone dusty. Come, let us make it shine again!' : r.why === 'due' ? 'The mist is creeping back over there. Let us chase it away!' : r.why === 'detour' ? 'First we fetch a helper key. Follow the lights!' : 'Follow the lights!'); flat(); };
-  const hud = () => { const n = shells(); $('shells').innerHTML = `<svg viewBox="0 0 50 44"><path d="M25 42C6 36 0 20 8 8q8-9 17-6 9-3 17 6 8 12-17 34z" fill="#ff9f86"/><path d="M25 40V6M25 40L13 10M25 40L37 10" stroke="#fff8" stroke-width="3" fill="none"/></svg>${n}`; $('mute').innerHTML = KV.icon(S.mute ? 'mute' : 'sound'); $('follow').hidden = !W.ok; $('follow').setAttribute('aria-pressed', follows()); };
+  const hud = () => { $('mute').innerHTML = KV.icon(S.mute ? 'mute' : 'sound'); $('follow').hidden = !W.ok; $('follow').setAttribute('aria-pressed', follows()); };
   const shells = () => Object.values(KV.me?.shells || {}).reduce((a, m) => a + [0, 1, 2].filter(i => m >> i & 1).length, 0), hatsOpen = () => Math.min(KV.Build.hats.length - 1, Math.floor(shells() / 5));
-  W.onShell = () => { hud(); KV.save(); if (shells() % 5 === 0 && shells() / 5 < KV.Build.hats.length) { KV.me.hat = W.hat = hatsOpen(); W.joy = W.t; W.burst(W.p.x, 3, W.p.z, 40); S.fx('key'); say('A new hat! You can change it in your house.'); } };
-  W.onHost = async id => { if (P.open || W.mode !== 'play' || !$('screen').hidden || !$('mapview').hidden) return; if (KV.nodes[id].outline) return; $('gate').hidden = true; $('bubble').hidden = true; if (eng.status(id) === 'locked') return W.onGate(W.byId[id]); const before = new Set(eng.fringe()), had = eng.tools(), out = await P.quest(eng, id); KV.save(); if (!out) { W.refresh(); setTimeout(() => rest(20)); /* whoever leaves wants something else for a while */ return flat(); }
-    const opens = eng.fringe().filter(q => !before.has(q)); const got = KV.TOOLS.filter(x => !had.includes(x.id) && eng.tools().includes(x.id)); for (const [i, k] of out.keys.entries()) await P.reward(eng, k, i ? [] : opens, i ? [] : got); W.refresh(); if (out.keys.length) { say('Look! Something new is growing here.'); await new Promise(r => setTimeout(r, 2600)); if (KV.me !== eng.s || W.mode !== 'play' || P.open) return; } if (opens.length) S.fx('gate'); else if (!out.keys.length) W.burst(W.p.x, 2.6, W.p.z, 20); hud();
+  // Shells are only a little treasure hunt for whoever likes to look around: five make a new hat. So they are seen when one is found, and in the house, and never else.
+  const HATS5 = '<path d="M8 38q0-26 17-26t17 26z" fill="#c23a2b"/><path d="M4 36h42v6H4z" fill="#8f2a20"/>', shellRow = () => { const n = shells(), left = shells() / 5 < KV.Build.hats.length - 1, k = n && n % 5 === 0 ? 5 : n % 5; return left || k === 5 && n / 5 < KV.Build.hats.length ? [0, 1, 2, 3, 4].map(i => `<svg viewBox="0 0 50 44" class="${i < k ? '' : 'none'}"><path d="M25 42C6 36 0 20 8 8q8-9 17-6 9-3 17 6 8 12-17 34z" fill="#ff9f86"/><path d="M25 40V6M25 40L13 10M25 40L37 10" stroke="#fff8" stroke-width="3" fill="none"/></svg>`).join('') + `<svg viewBox="0 0 50 50" class="hat${k === 5 ? '' : ' none'}">${HATS5}</svg>` : ''; };
+  let shellT; W.onShell = () => { const row = shellRow(); $('shells').innerHTML = row; $('shells').hidden = !row; clearTimeout(shellT); shellT = setTimeout(() => $('shells').hidden = true, 4500); KV.save(); if (shells() === 1) say('A shell! Find five, and you get a new hat.'); if (shells() % 5 === 0 && shells() / 5 < KV.Build.hats.length) { KV.me.hat = W.hat = hatsOpen(); W.joy = W.t; W.burst(W.p.x, 3, W.p.z, 40); S.fx('key'); say('A new hat! You can change it in your house.'); } };
+  // What a new key opened. At most three doors are visited, or it would take too long; the others open at the same time and are only mentioned.
+  const doors = async (l, E) => { const show = l.slice(-3); $('bubble').hidden = true; await W.tour(show, async id => { const n = KV.nodes[id]; $('place').textContent = t(n.name); $('place').hidden = false; clearTimeout(W.pl); await S.say(t('This gate is open now: {name}!', { name: t(n.name) })); }); $('place').hidden = true; if (l.length > 3 && KV.me === E.s && W.mode === 'play' && !P.open) await say('More gates have opened as well!'); };
+  W.onHost = async id => { if (P.open || W.mode !== 'play' || !$('screen').hidden || !$('mapview').hidden) return; if (KV.nodes[id].outline) return; $('gate').hidden = true; $('bubble').hidden = true; if (eng.status(id) === 'locked') return W.onGate(W.byId[id]); if (eng.lacks(id)) { W.lead = eng.recommend()[0]?.id || null; const p = say('Here we practise with a mouse or a touchpad. Come back when you play on a computer that has one!'); flat(); return p; } const E = eng, before = new Set(eng.fringe()), had = eng.tools(), out = await P.quest(eng, id); KV.save(); if (!out) { W.refresh(); setTimeout(() => rest(20)); /* whoever leaves wants something else for a while */ return flat(); }
+    const opens = eng.fringe().filter(q => !before.has(q) && !eng.lacks(q)), first1 = eng.recommend()[0]?.id; opens.sort((a, b) => (a === first1) - (b === first1)); W.hold(opens); try { /* the one Lysa goes to next is shown last */ const got = KV.TOOLS.filter(x => !had.includes(x.id) && eng.tools().includes(x.id)); for (const [i, k] of out.keys.entries()) await P.reward(eng, k, i ? [] : opens, i ? [] : got); W.refresh(); if (out.keys.length) { say('Look! Something new is growing here.'); W.wait = true; await new Promise(r => setTimeout(r, 2600)); W.wait = false; if (KV.me !== E.s || W.mode !== 'play' || P.open) return; } if (opens.length) { await doors(opens, E); if (KV.me !== E.s || W.mode !== 'play' || P.open) return; } else if (!out.keys.length) W.burst(W.p.x, 2.6, W.p.z, 20); } finally { W.wait = false; if (KV.me === E.s) W.hold(); } hud(); // nothing stays shut, whichever way somebody leaves
     // Master keys that somebody got better at: one short moment for each key.
     const grown = new Map(); for (const u of out.up) { const g = grown.get(u.key) || { bits: 0, n: 0 }; g.bits |= u.bit; g.n++; grown.set(u.key, g); } let first = out.up.length > 0 && eng.keys().reduce((a, q) => a + eng.leaves(q), 0) === out.up.length;
-    for (const [k, g] of grown) { if (KV.me !== eng.s || W.mode !== 'play' || P.open) return; await P.grow(eng, k, g.bits, g.n, first); first = false; }
-    if (out.rest) { if (out.gems) await say('You lit a new gem on the key!'); if (KV.me !== eng.s || W.mode !== 'play' || P.open) return; await say('We have practised well today. The key will wait here for you. Come, let us find something else!'); if (!P.open) guide(); } else if (out.detour) { W.lead = out.detour; await say('That door was heavy! We fetch a helper key first. Follow the lights!'); flat(); } else if (out.back && !eng.resting(out.back)) { W.lead = out.back; await say('Now you are stronger! Let us go back and try again.'); flat(); } else { if (out.shine.length) await say('The key is shining again! Well done!'); else if (!out.keys.length && !out.up.length) await say(out.gems ? 'You lit a new gem on the key!' : 'Good work! The key is growing.'); if (!P.open) guide(); } };
+    for (const [k, g] of grown) { if (KV.me !== E.s || W.mode !== 'play' || P.open) return; await P.grow(eng, k, g.bits, g.n, first); first = false; }
+    if (out.rest) { if (out.gems) await say('You lit a new gem on the key!'); if (KV.me !== E.s || W.mode !== 'play' || P.open) return; await say('We have practised well today. The key will wait here for you. Come, let us find something else!'); if (!P.open) guide(); } else if (out.detour) { W.lead = out.detour; await say('That gate was heavy! We fetch a helper key first. Follow the lights!'); flat(); } else if (out.back && !eng.resting(out.back)) { W.lead = out.back; await say('Now you are stronger! Let us go back and try again.'); flat(); } else { if (out.shine.length) await say('The key is shining again! Well done!'); else if (!out.keys.length && !out.up.length) await say(out.gems ? 'You lit a new gem on the key!' : 'Good work! The key is growing.'); if (!P.open) guide(); } };
   W.onGate = (o, quiet) => { if (P.open || W.mode !== 'play') return; if (o.n.outline) return say('Nobody has built this island yet. One day!'); const E = eng, box = $('gate'); box.style.setProperty('--c', o.n.pack.colour); box.innerHTML = `<div class="holes">${o.n.needs.map(q => `<button type="button" data-q="${q}" class="${E.hasKey(q) ? 'has' : ''}" aria-label="${e(t(KV.nodes[q].name))}">${KV.keySvg(KV.nodes[q].pack.colour, E.st(q).k, E.dull(q))}<b>${e(KV.nodes[q].icon)}</b></button>`).join('')}</div><button type="button" class="round x" aria-label="${e(t('Close'))}">${KV.icon('close')}</button>`; box.hidden = false; box.querySelector('.x').onclick = () => box.hidden = true;
     const reach = k => E.reach(k) || E.where(k) || k; const lack = o.n.needs.find(q => !E.hasKey(q)), miss = lack || o.n.needs.find(q => E.dusty(q)); if (miss) W.lead = reach(miss); box.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { box.hidden = true; const q = E.hasKey(b.dataset.q) ? E.where(b.dataset.q) : reach(b.dataset.q); W.goto(q, () => W.onHost(q)); }); if (!quiet) say(lack ? 'This gate needs more keys. Follow the lights to find them!' : 'This gate wants shiny keys. Follow the lights and polish a dusty one!'); };
   W.onArrive = id => { $('gate').hidden = true; if (id !== 'hub' && W.byId[id].st !== 'locked') { $('place').textContent = t(KV.nodes[id].name); $('place').hidden = false; clearTimeout(W.pl); W.pl = setTimeout(() => $('place').hidden = true, 2600); } };
@@ -6899,11 +7389,13 @@ KV.Adult = (() => {
     KV.me.world = to; KV.save(); W.halt(); W.build(eng); W.setHero(KV.me.animal, KV.me.color, KV.me.hat); const home = KV.routes.find(r => r.id === from && r.from === to), o = home && W.byId[home.door]; if (o) { Object.assign(W.p, { x: o.x - o.dir[0] * (o.r - 3), z: o.z - o.dir[1] * (o.r - 3), isle: o }); W.settle(); } W.jump = 1; W.burst(W.p.x, 3, W.p.z, 60); S.fx('gate'); hud(); const w = KV.worlds.find(x => x.id === to); $('place').textContent = t(w.name); $('place').hidden = false; clearTimeout(W.pl); W.pl = setTimeout(() => $('place').hidden = true, 3200);
     say(to === 'home' ? 'Home again!' : home ? 'We are back again!' : 'We are flying! Look, a new world!').then(() => { if (KV.me?.world !== to || W.mode !== 'play' || P.open) return; if (goal) { W.lead = goal; W.goto(goal, () => W.onHost(goal)); } else guide(); }); };
   const wardrobe = () => { const n = hatsOpen(), pics = ['', '<path d="M25 6l14 34H11z" fill="#4f8fe8"/><circle cx="25" cy="7" r="5" fill="#f7c23c"/>', '<path d="M6 40V14l10 10 9-14 9 14 10-10v26z" fill="#f2b632"/>', [0, 1, 2, 3, 4].map(i => `<circle cx="${9 + i * 8}" cy="${28 - Math.sin(i / 4 * 3.14) * 10}" r="6" fill="${['#f47c9b', '#f7c23c', '#8c7be0'][i % 3]}"/>`).join(''), '<path d="M13 8h24v26H13z" fill="#3d3a42"/><path d="M13 26h24v6H13z" fill="#c23a2b"/><path d="M4 34h42v6H4z" fill="#3d3a42"/>', '<path d="M8 38q0-24 17-24t17 24z" fill="#a9adb3"/><path d="M9 26Q0 20 4 6q4 12 12 13zM41 26q9-6 5-20-4 12-12 13z" fill="#fbf0d5"/>'];
-    const x = screen(`<div class="title pickone hats"><h2>${e(t('Choose a hat!'))}</h2><div class="who">${pics.map((p, i) => `<button type="button" data-i="${i}" ${i > n ? 'disabled' : ''} aria-label="${e(i ? t('Hat {n}', { n: i }) : t('No hat'))}" class="${KV.me.hat === i ? 'sel' : ''}">${i ? `<svg viewBox="0 0 50 50">${p}</svg>` : KV.face(KV.me.animal, KV.me.color)}</button>`).join('')}</div><button type="button" class="go" aria-label="${e(t('Done'))}">${KV.icon('check')}</button></div>`); S.say(t('Choose a hat!')); x.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { KV.me.hat = W.hat = +b.dataset.i; KV.save(); S.fx('good'); wardrobe(); }); x.querySelector('.go').onclick = () => { S.stop(); screen(''); }; };
-  const mapView = () => { const x = $('mapview'); if (!KV.me) return; x.hidden = false; W.halt(); const paths = KV.active.filter(p => p.nodes.some(n => n.steps)); x.innerHTML = `<div class="mapbox"></div><div class="routes">${paths.map(p => `<button type="button" data-p="${p.id}" style="--c:${p.colour}" class="${KV.me.path === p.id ? 'sel' : ''}" aria-label="${e(t(p.name))}">${e(p.icon)}</button>`).join('')}<button type="button" data-p="" class="${KV.me.path ? '' : 'sel'}" aria-label="${e(t('Everywhere'))}">${KV.icon('map')}</button></div><button type="button" class="round x" aria-label="${e(t('Close'))}">${KV.icon('close')}</button>`;
+    const x = screen(`<div class="title pickone hats"><h2>${e(t('Choose a hat!'))}</h2>${shellRow() ? `<div class="shellrow">${shellRow()}</div>` : ''}<div class="who">${pics.map((p, i) => `<button type="button" data-i="${i}" ${i > n ? 'disabled' : ''} aria-label="${e(i ? t('Hat {n}', { n: i }) : t('No hat'))}" class="${KV.me.hat === i ? 'sel' : ''}">${i ? `<svg viewBox="0 0 50 50">${p}</svg>` : KV.face(KV.me.animal, KV.me.color)}</button>`).join('')}</div><button type="button" class="go" aria-label="${e(t('Done'))}">${KV.icon('check')}</button></div>`); S.say(t('Choose a hat!')); x.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { KV.me.hat = W.hat = +b.dataset.i; KV.save(); S.fx('good'); wardrobe(); }); x.querySelector('.go').onclick = () => { S.stop(); screen(''); }; };
+  $('quest').addEventListener('contextmenu', ev => ev.preventDefault()); // no menu of the browser over an exercise
+  const mapView = () => { const x = $('mapview'); if (!KV.me) return; W.endTour(); x.hidden = false; W.halt(); const paths = KV.active.filter(p => p.nodes.some(n => n.steps)); x.innerHTML = `<div class="mapbox"></div><div class="routes">${paths.map(p => `<button type="button" data-p="${p.id}" style="--c:${p.colour}" class="${KV.me.path === p.id ? 'sel' : ''}" aria-label="${e(t(p.name))}">${e(p.icon)}</button>`).join('')}<button type="button" data-p="" class="${KV.me.path ? '' : 'sel'}" aria-label="${e(t('Everywhere'))}">${KV.icon('map')}</button></div><button type="button" class="round x" aria-label="${e(t('Close'))}">${KV.icon('close')}</button>`;
     new KV.MapView(x.firstElementChild, eng, { onPick: async id => { const st = eng.status(id), nm = t(KV.nodes[id].name); S.fx('tap'); if (st === 'outline') return S.say(nm + '. ' + t('Nobody has built this island yet. One day!')); if (st === 'locked') { S.say(nm + '. ' + t('That gate is still locked.')); return; } x.hidden = true; S.say(nm); if (!W.ok) return W.onHost(id); const o = W.byId[id]; Object.assign(W.p, { x: o.x - o.dir[0] * (o.r - 3), z: o.z - o.dir[1] * (o.r - 3), isle: o }); W.halt(); W.settle(); W.jump = 1; W.burst(W.p.x, 2, W.p.z, 40); S.fx('key'); W.goto(id, () => W.onHost(id)); } });
     x.querySelector('.x').onclick = () => { x.hidden = true; }; x.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { KV.me.path = b.dataset.p || null; KV.save(); S.fx('good'); const p = KV.active.find(q => q.id === KV.me.path); mapView(); S.say(p ? t(p.name) : t('Everywhere')); W.lead = eng.recommend()[0]?.id || null; }); };
-  held($('adultBtn'), () => { P.close(); KV.Adult.open(eng); }); $('adultHint').textContent = '';
+  // A quick press does not open it, so that children do not end up there. Then it says what to do, in the language of the grown-ups.
+  let hinted; const hint = x => { clearTimeout(hinted); $('adultHint').textContent = x; if (x) hinted = setTimeout(() => hint(''), 5000); }; held($('adultBtn'), () => { hint(''); P.close(); W.endTour(); KV.Adult.open(eng); }, () => hint(t('For grown-ups: press and hold', null, KV.settings.adult)));
   KV.afterAdult = async () => { W.refresh(); hud(); if (!KV.me.placed || W.world !== eng.world) W.build(eng); if (!KV.me.placed) await walkIn(); guide(); };
   $('map').onclick = mapView; $('mute').onclick = () => { S.wake(); S.mute = KV.settings.mute = !S.mute; if (S.mute) S.stop(); KV.saveSettings(); hud(); }; $('home').onclick = () => { S.stop(); KV.save(); $('mapview').hidden = true; title(); }; $('qBack').onclick = () => { const wasPlacing = KV.me && !KV.me.placed; P.close(); if (wasPlacing) { eng.placeDone(); KV.save(); W.refresh(); guide(); } }; $('qSay').onclick = () => P.listen?.(); $('bubble').onclick = () => $('bubble').hidden = true;
 
@@ -6916,8 +7408,8 @@ KV.Adult = (() => {
   $('follow').onclick = () => { S.wake(); const on = KV.me.follow = !follows(); KV.save(); hud(); W.halt(); calm = 0; say(on ? 'Now we go together. I will show the way!' : 'Now you lead the way. Tap where you want to go!'); };
 
   // ---- world input and the loop ---------------------------------------------------------------------------
-  const c = $('world'); c.onpointerdown = ev => { S.wake(); if (W.mode === 'play' && W.ok) { $('gate').hidden = true; rest(8); W.tap(ev.clientX, ev.clientY); } };
-  addEventListener('keydown', ev => { if (/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return; const k = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key; if (W.mode === 'play' && $('screen').hidden && $('adult').hidden && $('mapview').hidden) { if (/^(Arrow|[wasd]$)/.test(k)) { W.keysDown.add(k); ev.preventDefault(); } if ((k === ' ' || k === 'Enter') && ev.target === document.body) { const o = W.p?.isle, far = (x, z) => Math.hypot(W.p.x - x, W.p.z - z), host = o?.n ? far(o.hx, o.hz) : 99, f = o?.fly?.find(f => far(o.x + f.x, o.z + f.z) < Math.min(2.6, host)); if (f) W.onTravel(f.to); else if (host < 5) W.onHost(o.id); else if (k === ' ') W.hop(); } if (k === 'm') mapView(); } if (k === 'Escape') { if (P.open) $('qBack').click(); else $('mapview').hidden = true; } });
+  const c = $('world'); c.onpointerdown = ev => { S.wake(); if (W.show) return W.skip?.(); if (W.wait) return; if (W.mode === 'play' && W.ok) { $('gate').hidden = true; rest(8); W.tap(ev.clientX, ev.clientY); } };
+  addEventListener('keydown', ev => { if (/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return; const k = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key; if (W.show && /^(Arrow|[wasd ]$|Enter|Escape)/.test(k)) { ev.preventDefault(); if (!ev.repeat) W.skip?.(k === 'Escape'); return; } if (W.wait) return; if (W.mode === 'play' && $('screen').hidden && $('adult').hidden && $('mapview').hidden) { if (/^(Arrow|[wasd]$)/.test(k)) { W.keysDown.add(k); ev.preventDefault(); } if ((k === ' ' || k === 'Enter') && ev.target === document.body) { const o = W.p?.isle, far = (x, z) => Math.hypot(W.p.x - x, W.p.z - z), host = o?.n ? far(o.hx, o.hz) : 99, f = o?.fly?.find(f => far(o.x + f.x, o.z + f.z) < Math.min(2.6, host)); if (f) W.onTravel(f.to); else if (host < 5) W.onHost(o.id); else if (k === ' ') W.hop(); } if (k === 'm') mapView(); } if (k === 'Escape') { if (P.open) $('qBack').click(); else $('mapview').hidden = true; } });
   addEventListener('keyup', ev => W.keysDown.delete(ev.key.length === 1 ? ev.key.toLowerCase() : ev.key)); addEventListener('blur', () => W.keysDown.clear()); addEventListener('pagehide', () => S.stop());
   // Two tabs open: the one that played last is right, and the other goes back to the start page.
   addEventListener('storage', ev => { if (KV.me && ev.key === 'kv.p.' + KV.me.id) { KV.me = null; $('mapview').hidden = $('adult').hidden = true; title(); } });

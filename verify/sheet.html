@@ -5,7 +5,7 @@
 <!-- For whoever checks the pictures: open sheet.html#sv,0 (language, page). Every puzzle is drawn by the game's own code, with a letter on each choice.
      Say which letter is right before you look at anything else. sheet.html#sv,0,key prints the answers. -->
 <body><div id="S"></div><script>
-for (const f of 'core words locales/sv locales/en locales/af generators puzzles/steps glyphs packs/num packs/sprak packs/logik packs/natur packs/engelska packs/atlas engine visuals film sound play'.split(' ')) document.write(`<script src="../src/${f}.js"><\/script>`);
+for (const f of 'core words locales/sv locales/en locales/af generators puzzles/steps puzzles/pointer glyphs packs/num packs/sprak packs/logik packs/natur packs/engelska packs/dator packs/atlas engine visuals film sound play hands'.split(' ')) document.write(`<script src="../src/${f}.js"><\/script>`);
 document.write('<script src="eyes.js"><\/script>');
 </script><script>
 addEventListener('load', () => { const [lang = 'sv', page = '0', key] = location.hash.slice(1).split(','), PER = 16, box = document.getElementById('S'); document.body.className = ''; KV.load(lang); KV.World ||= {};

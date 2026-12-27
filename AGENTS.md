@@ -16,6 +16,7 @@ dependencies and no build step while developing.
 | Look at one puzzle | in the browser console: `KV.Play.preview('num.add5', 0)` |
 | See all lessons as pictures | open `lessons.html` (`#num.add5` for one, `#num,af` for a group in Afrikaans) |
 | Photograph the world, or time it | `python tools/shot.py out/x --views home,island,near` (`--time --chip low` for a weak graphics chip) |
+| Play the 3D exercise with a mouse, and hear what goes wrong | `python tools/shot.py out/x --views stage:num.count5` (`--size 390x800` for a phone) |
 | Hear the tunes | `tools/music.html` |
 | Tables of all keys and areas | `python tools/tables.py` writes `data/keys.json` (run it after changing a pack) |
 | Redraw the letters | `python tools/font.py` (needs numpy) after changing a stroke in it |
@@ -67,6 +68,8 @@ Run all thirteen test parts and `verify.html` before you hand anything over. Why
 | `src/puzzles/*.js` | puzzle types in files of their own; `steps.js` holds the smaller steps for whoever gets stuck |
 | `src/engine.js` | what the learner knows, what comes next, placement, detours, review |
 | `src/play.js`, `src/visuals.js`, `src/glyphs.js` | puzzles you touch, their pictures, strokes for tracing |
+| `src/stage.js`, `src/things.js` | the stage: an exercise played in the world itself with solid things, and the models of those things. So far `give` |
+| `src/hands.js`, `src/puzzles/pointer.js`, `src/packs/dator.js` | using a computer: pointing, dragging, scrolling |
 | `src/film.js`, `src/lessons/*.js` | spoken lessons with moving pictures |
 | `src/places.js`, `src/voices.js` | made by tools: where released islands lie, and which recordings exist |
 | `src/physics.js` | what is solid, what rolls, how to walk around things; plain numbers, no drawing |
@@ -104,6 +107,8 @@ after two misses in a row or three among five, and close after two right answers
 another usual step, and quick children do not meet them. An island with `more` also gets practice that varies (at most three of a kind in a row), an end for today, and gold only when the last
 three answers were right. Such an island needs an extra step before the first usual one that everybody can use, six kinds of exercise in all, and a second film. `free: true` marks a step
 where nothing can go wrong, so that it says nothing about what is known. `tests.html#extra` holds the promises; `docs/DEPTH.md` says why and which islands come next.
+
+`hand: 'pointer'` marks an island that is about the mouse or the touchpad. Where there is none (`KV.pointer`), it is never recommended or used as help, and its host says why.
 
 An island with `key: 'other.id'` is one more place to earn a key that exists already. Progress is saved under the key.
 
@@ -149,9 +154,16 @@ out of the way (give them `sway`). Plants are kinds in `KV.Build.KINDS`, made on
 `KV.puzzleType('name', (p, d, R) => task, { makes, tool })`, in a file in `src/puzzles/`, where `p` is the step, `d` the difficulty 0–1 and `R` the seeded random source.
 `makes: true` if the learner makes something, and `tool` if it needs a way of answering from `KV.TOOLS`.
 Task types: `pick`, `give`, `build`, `sort`, `path`, `trace`, `line`, `clap`, `type`, `pairs`, `spot` (put somebody in a glowing place), and `pop` (warm-up only). Give every task `say`
-and `guess` (the chance of being right by luck), plus `hint`, `help` and `after` where they fit. Wrong answers should be
+and `guess` (the chance of being right by luck), plus `hint`, `help` and `after` where they fit, and `wrong(i, goal)`: what somebody hears who chose the wrong thing ("That is the cow. Look for the cat!"). Wrong answers should be
 mistakes a learner would really make. A new task type needs a widget `KV.UI.name = (k, box, api) => ({ next })`, as in `play.js`, whose `next()` returns the
 element to touch next; Lysa uses it to demonstrate, to help, and to do one together with somebody who is stuck.
+
+**Where the hand is what is learned** (`aim`, `drag`, `scroll` in `hands.js`) a press beside everything is a slip and gets a tip; only every fourth counts. A finger on the screen is neither right nor
+wrong. `show: { t: 'gear', do: 'press' }` draws a mouse and a touchpad side by side, since a browser cannot tell which one is used.
+
+**On the stage.** `KV.Stage.can(k)` decides whether a task is played in the world (`stage.js`) or on the panel, which must always work too: without WebGL there is no stage. A new thing to hold is a
+model in `things.js` under its picture word, standing on y = 0, looking towards +z, about .6 wide; `alive` says whether it hops, flops or rolls. Every thing has an unseen button where it lies on the
+screen, so that Lysa, the keyboard and the verifiers use both in the same way. Words and picture must agree: the voice says basket, so it is a basket.
 
 ## Adding a language
 
@@ -201,7 +213,7 @@ film('num.add5', [
   how solid it is (0 to 1), `w` and `h` are for `ring`.
 - Looks: a picture word id from `words.js` (`äpple`); `#🐣` any emoji; `=7` text on a card; `@circle.red` a shape (`circle
   square rect triangle star heart`, `red blue yellow green purple orange white`); `~5` a numeral or letter that writes
-  itself (glyphs.js); `dot.blue`; `ring`; `basket`; `bag`; `cloak` (hides things); `arrow` (points right, turn with `r`);
+  itself (glyphs.js); `dot.blue`; `ring`; `mouse.press`, `pad.press` (also `point`, `hold`, `roll`); `pointer` (the arrow); `basket`; `bag`; `cloak` (hides things); `arrow` (points right, turn with `r`);
   `clap.3`; `ten.4.3` (frames of ten: 4 red, 3 blue); `line.0.10` or `line.0.20.5` (number line with a label every 5;
   a value sits at x = middle - size/2 + size * (value - lo) / (hi - lo)); `grid.4.3`; `me` (the player's animal); `key`.
 - `opts`: `at` where Lysa hovers (a name or `[x, y]`), `fresh: true` clears the stage first, `bg` one of `day dusk water

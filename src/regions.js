@@ -34,6 +34,10 @@
     [4, 'round', { size: [.85, 1.15], at: [.58, .85], gap: 1.1 }], [2, 'bush', { size: [.9, 1.2], at: [.5, .86], gap: .5 }], [8, 'daisy', { colours: ['#fffdf7', '#f47c9b', '#8c7be0', '#ff9b54'], each: 9 }],
     [5, 'lupin', { colours: ['#7f6be0', '#e26aa5', '#5b8fe8'], each: 8 }], [2, 'stone', { size: [.4, .6], at: [.5, .8], gap: .6 }], [1, 'hive', { at: [.6, .8], gap: .8 }]] });
 
+  KV.region('machine', { grass: ['#7fb39a', '#93c4a8'], rock: ['#b9b3ad', '#98938f', '#777475'], path: '#d9cdb8', own: 'cog', tunes: ['rain', 'jetty'], plan: [
+    [4, 'cog', { at: [.5, .82], gap: 1.1 }], [3, 'round', { size: [.8, 1.05], at: [.56, .85], gap: 1 }], [3, 'bush', { size: [.8, 1.1], at: [.5, .86], gap: .5 }],
+    [6, 'daisy', { colours: ['#fffdf7', '#ffb84d', '#7fc4e8'], each: 9 }], [2, 'lupin', { colours: ['#5b8fe8', '#e8a23c'], each: 7 }], [2, 'stone', { size: [.35, .6], at: [.5, .85], gap: .6 }]] });
+
   KV.region('english', { grass: ['#6fae5c', '#7dba66'], rock: ['#e9e4d6', '#d3ccba', '#b5ae9d'], path: '#cfc8bb', own: 'phone', tunes: ['dusk', 'path'], plan: [
     [1, 'phone', { at: [.55, .7], gap: 1.2 }], [1, 'cottage', { at: [.62, .7], gap: 1.8, colour: '#e8e0cd' }], [4, 'round', { size: [.7, .9], at: [.55, .86], gap: .9 }],
     [6, 'bush.1', { size: [.9, 1.3], at: [.5, .86], gap: .5, colours: ['#ff8fb4', '#fff4ee', '#f0607a'] }], [4, 'daisy', { colours: ['#fffdf7', '#ff8fb4'], each: 9 }]] });

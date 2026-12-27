@@ -177,11 +177,11 @@
   KV.kindOf = s => [s.g, s.typed && 'type', s.see === true && 'see', s.read && 'read', s.judge && 'judge', s.kind, s.op && s.op !== 'n' && s.op, typeof s.by === 'string' && s.by, s.mid && 'mid', s.fix && 'fix', s.words && 'words', s.from, s.sym && 'sym'].filter(Boolean).join(':');
   // What a puzzle is about, as a short name: another animal or another order of the cards does not make it another puzzle.
   KV.sig = k => { const bare = v => Array.isArray(v) ? v.map(bare) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([q]) => q !== 'item' && q !== 'tap' && (q !== 'r' || v.t === 'scene')).map(([q, x]) => [q, bare(x)])) : v, j = v => JSON.stringify(bare(v ?? null)), all = l => l.map(j).sort().join();
-    const s = k.type + (k.show?.t === 'ear' ? '' : j(k.show)) + (k.opts ? j(k.opts.find(o => o.ok).v) + (k.opts.length < 3 ? j(k.say) : '') : k.type === 'spot' ? k.on + k.want + k.who : k.want !== undefined ? k.want : k.baskets ? j(k.baskets) : k.glyph || (k.n !== undefined ? k.n : k.free ? j(k.say) + all(k.tiles) : k.slots ? j(k.slots) : k.items ? all(k.items.map(x => x.v)) : k.pairs ? all(k.pairs.map(p => all(p.map(x => x.v)))) : k.best ? j([k.start, k.goal, k.walls]) : ''));
+    const s = k.type + (k.show?.t === 'ear' ? '' : j(k.show)) + (k.opts ? j(k.opts.find(o => o.ok).v) + (k.opts.length < 3 ? j(k.say) : '') : k.things ? j(k.say) + j(k.things.map(o => [o.v, Math.round(o.x / 9), Math.round(o.y / 9)])) : k.type === 'spot' ? k.on + k.want + k.who : k.want !== undefined ? k.want : k.baskets ? j(k.baskets) : k.glyph || (k.n !== undefined ? k.n : k.free ? j(k.say) + all(k.tiles) : k.slots ? j(k.slots) : k.items ? all(k.items.map(x => x.v)) : k.pairs ? all(k.pairs.map(p => all(p.map(x => x.v)))) : k.best ? j([k.start, k.goal, k.walls]) : ''));
     let h = 5381; for (let i = 0; i < s.length; i++) h = h * 33 + s.charCodeAt(i) >>> 0; return h.toString(36); };
 
   // One door into all puzzles. `typed: true` on any number puzzle swaps the choices for a number pad.
-  const HANDS = new Set('give build sort path trace line clap type pairs spot'.split(' '));
+  const HANDS = new Set('give build sort path trace line clap type pairs spot aim drag scroll'.split(' '));
   // `tools` are the ways of answering this learner has earned; with them, number choices sometimes become typing.
   KV.puzzle = (step, d, R, tools = []) => { const k = G[step.g](step, d, R), num = o => o.v.t === 'text' && /^\d+$/.test(o.v.s), want = k.type === 'pick' && k.opts.find(o => o.ok).v.s;
     const extra = !step.typed && !step.foreign && step.b > 1 && d > .5 && want && k.opts.every(num) && tools.includes('pad') && R.f() < .5;

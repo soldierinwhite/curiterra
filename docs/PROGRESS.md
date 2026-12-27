@@ -35,6 +35,18 @@ from here. Last change: 27 December 2026. When something is finished and describ
 - [x] Independent review of all this: 67 confirmed findings, all mended except what waits for sync (clocks of two devices, noted in ACCOUNTS.md) and the
       journey button on the map, which belongs to the first new world. New tests hold most of them in place.
 
+## On this computer, not live (wait for the owner's yes before pushing)
+
+- [x] **Computer islands** `dig.point`, `dig.drag`, `dig.scroll` (asked for by the owner), playable with a mouse or a touchpad, nine puzzles and three films. On a tablet they are left out of
+      Lysa's suggestions, and the host says why. Pictures show mouse and touchpad side by side, since a browser cannot tell them apart. Solved by somebody who had not
+      read the generator: 600 of 600 in each language. Not tried by a child.
+- [x] **Doors before shells** (the owner: the counter made shells seem more important than they are). The counter is gone from the screen. After a new key the camera goes to
+      each gate it opened, up to three; a press goes on, Escape ends it.
+- [x] **A sample of exercises with depth and movement** (the owner: "very b-grade, 2 dimensionality, no animation"): `give` is played in the world, `stage.js` and `things.js`. Things
+      drop onto a table, hop, flop and roll, are thrown or carried into a basket and counted aloud. Tried from 390 x 800 to 1366 x 768 and faster than the ordinary view on a weak chip.
+      **The owner judges the look first; then the other kinds follow.** `give` with several baskets or a picture is still flat.
+- [x] **Voices compared**, nothing chosen: [VOICES.md](VOICES.md). Next: samples to listen to, which needs a yes to a download or an account.
+
 ## Decided by the owner
 
 - Free for everybody, GPL-3.0-or-later. Children play in Swedish; some cannot read.
@@ -84,12 +96,12 @@ Islands that the master keys lack, chosen with [CURRICULA.md](CURRICULA.md):
 3. `soc.feel` Feelings, then `soc.others` How do others feel? (social)
 4. `med.see` How did you find out?, then `med.check` Look for yourself, then `med.who` (thinking)
 5. `log.notthere`, `soc.solve`, `sv.note`
-6. `dig.point`, `dig.drag`, `dig.scroll` Using a computer (asked for by the owner): only where there is a pointer; whoever plays by touch meets them later. Charted, not built.
+6. The keyboard, after `dig.point`: finding letters, writing one's name
 
 First, with real children: after a leaf, ask "what happened to the key, and why?". If the answer is never "because I ...", change the sentence, not the effect.
 
 ## Afterwards
 
 - Graphics rounds 6 and 7: homes and shores, air and small life.
-- More listening, reading, writing and comprehension. Kindness and social skills. Reading paths for Afrikaans and English. Human voices.
+- More listening, reading, writing and comprehension. Kindness and social skills. Reading paths for Afrikaans and English.
 - A web address of its own before families start for real: saved games belong to the address where they were made.

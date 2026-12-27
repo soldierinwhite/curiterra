@@ -67,7 +67,7 @@
       b.vy -= P.G * h; b.x += b.vx * h; b.y += b.vy * h; b.z += b.vz * h;
       for (const s of env.solids(b.x, b.z)) { if (b.y - b.r > (s.top ?? 9)) continue; const t = P.touch(s, b.x, b.z, b.r); if (!t) continue; b.x += t[0] * t[2]; b.z += t[1] * t[2]; const k = b.vx * t[0] + b.vz * t[1]; if (k < 0) { b.vx -= t[0] * k * 1.6; b.vz -= t[1] * k * 1.6; if (k < -1) hit?.(s, -k); } }
       const g = env.ground(b.x, b.z, b.y), G = (x, z) => env.ground(x, z, b.y);
-      if (g < P.WATER - .02) { const deep = P.WATER + b.r * .45 - b.y; if (deep > 0) { if (!b.wet) hit?.('water', -b.vy); b.wet = (b.wet || 0) + h; b.vy += (deep * 40 - b.vy * 5) * h + P.G * h; const f = Math.exp(-h * 2.2); b.vx *= f; b.vz *= f; } }
+      if (g < P.WATER - .02) { const deep = P.WATER + b.r * .45 - b.y; if (deep > 0) { if (!b.wet) { hit?.('water', -b.vy); b.vy *= .6; /* the splash takes the speed: a ball that falls from high up does not dive to the bottom */ } b.wet = (b.wet || 0) + h; b.vy += (deep * 40 - b.vy * 5) * h + P.G * h; const f = Math.exp(-h * 2.2); b.vx *= f; b.vz *= f; } }
       else if (b.y - b.r <= g) { b.on = true; b.wet = 0; b.y = g + b.r; if (b.vy < -1.4) { hit?.('ground', -b.vy); b.vy *= -.52; } else b.vy = 0;
         const e = .25, sx = (G(b.x + e, b.z) - G(b.x - e, b.z)) / (2 * e), sz = (G(b.x, b.z + e) - G(b.x, b.z - e)) / (2 * e); b.vx -= KV.clamp(sx, -1.5, 1.5) * 9 * h; b.vz -= KV.clamp(sz, -1.5, 1.5) * 9 * h; const f = Math.exp(-h * .8); b.vx *= f; b.vz *= f; }
     }

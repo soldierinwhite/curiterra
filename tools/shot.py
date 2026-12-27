@@ -3,6 +3,7 @@
   python tools/shot.py out/before                       all views, one picture each and sheet.png with all of them
   python tools/shot.py out/x --views home,island:num.add5 --size 1920x1080
   python tools/shot.py out/x --time --chip low          milliseconds on the graphics chip (low: built-in, high: extra card)
+  python tools/shot.py out/x --views stage:num.count5   plays an exercise in the world with a mouse and says what goes wrong
   python tools/shot.py out/x --lang af --js "W.t = 40"  anything to run before the pictures
 """
 import argparse, base64, http.server, json, pathlib, shutil, subprocess, sys, tempfile, threading, time
@@ -27,6 +28,12 @@ PAGE = """<script>addEventListener('load', () => setTimeout(async () => {
       quest() { const o = W.byId['num.more'] || W.isles[3]; W.p.isle = o; W.p.x = o.hx - o.dir[0] * 2.7; W.p.z = o.hz - o.dir[1] * 2.7; W.quest = o.id; }, shapes() { const o = W.isles.find(o => o.bio === 'shapes' && o.free) || W.isles.find(o => o.bio === 'shapes'); go(o); },
       birch() { go(W.isles.find(o => o.bio === 'birch' && o.free)); }, english() { go(W.isles.find(o => o.bio === 'english')); }, wide() { W.mode = 'play'; W.p.x = 0; W.p.z = 5; W.p.isle = W.hub; },
       near() { W.p.x = 5; W.p.z = 2; W.p.isle = W.hub; }, shore() { const o = W.byId['num.more'] || W.isles[3]; W.p.isle = o; W.p.x = o.x + 2; W.p.z = o.z + 5.6; } };
+    // An exercise on the stage (stage.js), played with a mouse: one thing carried in, one moved on the table, the first carried out again, and then the right number put in.
+    VIEWS.stage = id => { const n = KV.nodes[id || 'num.count5'], o = W.byId[n.id], i = n.steps.findIndex(s => { const k = KV.puzzle(s, .5, KV.rng(4)); return k.type === 'give' && k.baskets.length === 1 && !k.show; }), f = k => { while (k--) { W.jump = 1; W.frame(1 / 30); } }, bad = x => console.warn(n.id + ': ' + x); go(o); W.p.x = o.hx - o.dir[0] * 2.7; W.p.z = o.hz - o.dir[1] * 2.7; KV.Sound.say = async () => true; KV.Play.close();
+      if (i < 0) return bad('has no exercise of that kind'); KV.Play.preview(n.id, i, .5, 4); if (!W.stage) return bad('is not played on the stage'); f(70); const { k } = W.stage, has = k.baskets[0].has || 0, all = [...document.querySelectorAll('.real')], B = all.slice(has), mid = b => { const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+      const pull = (b, to) => { b.setPointerCapture = () => { }; const a = mid(b), ev = (t, p) => b.dispatchEvent(new PointerEvent(t, { clientX: p[0], clientY: p[1], pointerId: 1, pointerType: 'mouse', button: 0, bubbles: true })); ev('pointerdown', a); for (let j = 1; j < 9; j++) { ev('pointermove', a.map((v, d) => v + (to[d] - v) * j / 8)); f(2); } ev('pointerup', to); f(30); }, inside = (m, x) => { const c = W.stage.order.length - has; if (c !== m) bad(`${x}: ${c} in the box instead of ${m}`); };
+      for (const b of B) { const [x, y] = mid(b); if (x < 0 || y < 0 || x > opt.w || y > opt.h) bad('a thing lies outside the picture'); } const p = mid(B[1]); pull(B[1], mid(document.querySelector('.zone'))); inside(1, 'carried in'); pull(B[0], [p[0], p[1] + 30]); inside(1, 'moved on the table'); pull(B[1], p); inside(0, 'carried out');
+      const go2 = document.querySelector('#qDo .go'); for (let j = 0; j < 24; j++) { const e = KV.Play.now.w.next(); if (e === go2) break; const r = document.elementFromPoint(...mid(e)); if (r !== e && !B.includes(r)) bad('something covers a thing'); e.click(); f(3); } f(20); inside(k.baskets[0].want - has, 'pressed'); };
     const names = opt.views.split(','), sheet = document.createElement('canvas'), sc = sheet.getContext('2d'), sw = 640, sh = Math.round(640 * opt.h / opt.w); sheet.width = sw * Math.min(2, names.length); sheet.height = sh * Math.ceil(names.length / 2); const ms = {};
     for (const [i, name] of names.entries()) { W.mode = 'play'; W.quest = null; W.path = []; W.t = 20; { const [v, id] = name.split(':'); VIEWS[v](id); } (new Function('W', 'name', opt.js))(W, name);
       for (let k = 0; k < 40; k++) { W.jump = 1; W.frame(1 / 30); } W.frame(1 / 30);

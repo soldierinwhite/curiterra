@@ -128,6 +128,10 @@ KV.around = {};
     'Here are two stars. Put each picture with the star in the same place!': (o, q) => q.k.bins.length === 2 && q.k.bins.every(v => v.a === 'stjärna') && new Set(q.k.bins.map(v => v.r)).size === q.k.bins.length,
     'Take one picture at a time. Which star is in the same place?': (o, q) => q.k.items.every(x => x.say) && q.k.items.every(x => q.k.bins.filter(v => v.a === 'stjärna' && v.r === x.v.r).length === 1),
     'Right': (o, q) => q.card.t === 'yes', 'Wrong': (o, q) => q.card.t === 'no',
+    // a mouse or a touchpad: a hint must speak of what the hand does here
+    'Move the arrow slowly, and let it rest on the star.': (o, q) => q.k.how === 'over' && q.k.things.every(x => x.v.id === 'stjärna'), 'First the arrow, then the button. Press once!': (o, q) => q.k.type === 'aim' && q.k.how === 'press' && q.show.do === 'press',
+    'Press the button down and keep it down while you drag. Let go when you are there.': (o, q) => q.k.type === 'drag' && q.show.do === 'hold', 'Roll the wheel on the mouse, or slide two fingers on the touchpad.': (o, q) => q.k.type === 'scroll' && q.show.do === 'roll',
+    'What a lovely garden you made!': (o, q) => q.k.things.length > 2 && q.k.things.every(x => x.want && KV.W[x.to.id]), 'Now it is tidy here!': (o, q) => q.k.goals.length === 1 && q.k.things.some(x => x.to === 0), 'What a picture! Tell somebody about it.': (o, q) => !!q.k.open, 'Yum! Thank you for your help.': (o, q) => q.k.order.length === 2,
     'Trace it with your finger, one step at a time.': (o, q) => q.k.type === 'path',
     'Find the red one.': (o, q) => q.right.c === 'red', 'Find the blue one.': (o, q) => q.right.c === 'blue', 'Find the yellow one.': (o, q) => q.right.c === 'yellow', 'Find the green one.': (o, q) => q.right.c === 'green',
     // sounds, letters, words
@@ -240,6 +244,9 @@ KV.around = {};
     if (k.type === 'clap') for (let i = 1; i < 13; i++) yield i;
     if (k.type === 'type') for (let i = 0; i < 130; i++) if (k.pad !== 5 || /^[1-5]+$/.test(i)) yield String(i);
     if (k.type === 'path') { const s = steps(k)[k.start]; for (let l = 1; l <= Math.min(s, 5); l++) for (const r of rows(4, l, true)) yield r.join(''); let n = 0; for (const w of ways(k, s + 2)) { if (++n > 400) break; yield w; } }
+    if (k.type === 'aim') for (let m = 1; m < 1 << k.things.length; m++) yield k.things.flatMap((_, i) => m >> i & 1 ? [i] : []);
+    if (k.type === 'drag') for (const r of rows((k.goals.length || 1) + 1, k.things.length, true)) if (r.some(Boolean)) yield r.map(g => g ? g - 1 : null);
+    if (k.type === 'scroll') yield* rows(k.things.length, k.order.length);
     if (k.type === 'pairs') { const all = k.pairs.flatMap((p, i) => p.map((_, j) => [i, j])); for (const [i, x] of all.entries()) for (const y of all.slice(i + 1)) yield [x, y]; }
   }
   // What the game says to an answer. That this is what play.js really does is tried below, with the real buttons.
@@ -249,6 +256,7 @@ KV.around = {};
   const tile = (a, q) => a.map(i => q.k.tiles[i]), climbs = l => l.every((x, i) => !i || l[i - 1] < x), spelled = (a, q) => tile(a, q).map(t => t.s).join(''), bins = f => (a, q) => a.every((b, i) => f(q.k.items[i].v, q.k.bins[b], q)), cards = f => ([x, y], q) => f(...[x, y].map(([i, j]) => q.k.pairs[i][j].v), q);
   const chosen = (a, q) => q.k.type === 'type' ? { t: 'text', s: a } : q.k.opts[a[0]].v, yesIf = f => (a, q) => (chosen(a, q).t === 'yes') === !!f(q);
   const LIFE = ['🥚🐣🐥🐔', '🥚🐛🦋', '🌱🌿🌳', '👶🧒👵', '⛄🌷🏖🍁'], amount = s => +(String(s).match(/^\d+/)?.[0] || 1), FEW = { all: (a, n) => a.length === 1 && a[0] === n };
+  const brought = (a, q) => a.every((g, i) => g !== null && called(q.k.things[i].v.id, q.ask.o.a) && called(q.k.goals[g].v.id, q.ask.o.b));
   const RIGHT = {
     'I need some things! Put {things} in the basket.': (a, q) => FEW.all(a, amount(q.ask.o.things)), // without a figure it is "a frog", "one frog"
     'Everyone wants one! Put {one} in the basket for each friend.': (a, q) => FEW.all(a, q.show.n), 'The basket holds {a}. Add more to make {n}.': (a, q) => FEW.all(a, +q.ask.o.n),
@@ -267,6 +275,12 @@ KV.around = {};
     'Find the shortest way to the key!': (a, q) => leads(q.k, a) && a.length === steps(q.k)[q.k.start], 'Show the way to the key. Place the arrows, then press go!': (a, q) => leads(q.k, a), 'One step in the plan is wrong. Can you fix it?': (a, q) => leads(q.k, a),
     'Find the pairs that rhyme.': cards((x, y) => ending(sg(x.id)) === ending(sg(y.id))), 'Find the pairs that start with the same sound.': cards((x, y) => KV.W[x.id].s === KV.W[y.id].s), 'Match each big letter with its small friend.': cards((x, y) => up(x.s) === up(y.s)),
     'Find the letters that are the same. They are dressed a little differently!': cards((x, y) => x.s === y.s), 'Match each number with the right amount.': cards((x, y) => x.t !== y.t && worth(x) === worth(y)),
+    // a mouse or a touchpad
+    'Put the arrow on every star. Then they light up!': (a, q) => a.length === q.k.things.length && q.k.things.every(x => x.v.id === 'stjärna'), 'Press every pile of earth, and something will grow there!': (a, q) => a.length === q.k.things.length && q.k.things.every(x => x.v.t === 'heap'),
+    'Put the arrow on {a} and press!': (a, q) => a.length === 1 && called(q.k.things[a[0]].v.id, q.ask.o.a), 'Drag {a} to {b}. Keep the button down all the way!': (a, q) => brought(a, q), 'Drag {a} to {b}.': (a, q) => brought(a, q),
+    'Drag all the {things} to {b}. Leave the rest where they are!': (a, q) => called(q.k.goals[0].v.id, q.ask.o.b) && a.every((g, i) => (g === 0) === (low(KV.pl(q.k.things[i].v.id)) === low(q.ask.o.things))), 'Make a picture of your own! Drag things out onto the grass. Press the big tick when you are done.': a => a.filter(g => g !== null).length > 1,
+    '{A} lives at the very bottom. Scroll down and press it!': (a, q) => a.length === 1 && called(q.k.things[a[0]].v.id, q.ask.o.A) && q.k.things.every((x, i) => i === a[0] || x.y < q.k.things[a[0]].y), 'Find {a} and press it! Is it higher up or further down?': (a, q) => a.length === 1 && called(q.k.things[a[0]].v.id, q.ask.o.a),
+    '{A} is hungry. Fetch {b} from the very bottom. Then go up again and press {a}!': (a, q) => { const [x, y] = a.map(i => q.k.things[i]); return called(x.v.id, q.ask.o.b) && called(y.v.id, q.ask.o.A) && q.k.things.every(o => o.y <= x.y) && y.y < x.y; },
     // the extra steps
     'Find the group with just as many.': (a, q) => drawn(chosen(a, q)).n === drawn(q.show).n, 'There were {n}. Then they ran about. Perhaps one more came, or one went home. Are there still {n}?': yesIf(q => drawn(q.show).n === +q.ask.o.n),
     [ROOM]: (a, q) => worth(chosen(a, q)) === inBox(KV.vis(q.show), true), 'You see {a}. Drum the rest, so that it makes {n}.': (a, q) => drawn(q.show).n + a === +q.ask.o.n,
@@ -290,6 +304,10 @@ KV.around = {};
     async type(b, a) { const key = all(b, '.num'); for (const c of a) click(key.find(e => e.textContent === c)); click(key[key.length - 1]); },
     async pairs(b, a, k) { for (const [i, j] of a) click(all(b, '.card').find(e => e.innerHTML === html(k.pairs[i][j].v) && !e.classList.contains('sel'))); },
     async spot(b, a, k) { click(places(b, k)[a]); },
+    // Everything is over at the last right one, so what does not belong there is touched first.
+    async aim(b, a, k) { const e = all(b, '.it2'); for (const i of [...a].sort((i, j) => !!k.things[i].want - !!k.things[j].want)) click(e[i]); },
+    async drag(b, a, k) { const e = all(b, '.it2.free'), goals = all(b, '.it2.goal'); for (const i of a.map((_, i) => i).filter(i => a[i] !== null).sort((i, j) => (k.things[i].to === a[i]) - (k.things[j].to === a[j]))) { click(e[i]); click(k.open ? b.querySelector('.field') : goals[a[i]]); } if (k.open) click(b.querySelector('.go')); },
+    async scroll(b, a) { const e = all(b, '.it2'); for (const i of a) click(e[i]); },
   };
   // The places that glow, by where they lie in the picture: { on: the button above the seat ... }. A place is named by what a child sees there, not by its order.
   const places = (b, k) => { const m = measure(b.querySelector('.scene').outerHTML), out = {}; for (const e of all(b, '.place')) { const at = glows(m, parseFloat(e.style.left), parseFloat(e.style.top) * .98, k.on === 'stol'); out[at in out ? at + ' twice' : at] = e; } return out; };
@@ -298,7 +316,7 @@ KV.around = {};
     if (glow !== [...k.places].sort().join()) return `the places glow ${glow}, and not ${k.places}`; await press(k, a); if (want) return shown() !== a ? `somebody put ${a} is drawn ${shown()}` : told && k.after !== told ? 'what is said afterwards is about another place' : '';
     return shown() ? 'nobody is taken away after a miss' : await press.again() ? '' : 'after a miss the right place does not win'; };
   const buttons = async f => { const old = window.setTimeout, stop = window.clearTimeout, sound = KV.Sound, line = new Map(); let id = 0;
-    if (!KV.UI) { KV.Sound = { fx() { }, say: async () => { }, stop() { } }; await KV.use('src/play.js'); KV.Sound = sound; }
+    if (!KV.UI) { KV.Sound = { fx() { }, say: async () => { }, stop() { } }; await KV.use('src/play.js'); await KV.use('src/hands.js'); KV.Sound = sound; }
     // Nobody waits here: whatever the game wants to do later is done at once, in the same order.
     const rest = async () => { for (; ;) { for (let i = 0; i < 6; i++) await 0; const [x] = line; if (!x) return; line.delete(x[0]); x[1](); } };
     const box = document.createElement('div'); box.style.display = 'none'; document.body.append(box); window.setTimeout = g => (line.set(++id, g), id); window.clearTimeout = i => line.delete(i);

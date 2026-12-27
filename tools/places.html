@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Places of the islands</title>
 <style>body{font:16px/1.5 system-ui;margin:24px;max-width:900px}textarea{width:100%;height:60vh;font:13px/1.4 ui-monospace,monospace}</style>
 <h1>Places of the islands</h1><p id="note"></p><textarea id="out" readonly></textarea>
-<script>for (const s of ['core', 'words', 'locales/sv', 'locales/en', 'locales/af', 'generators', 'packs/num', 'packs/sprak', 'packs/logik', 'packs/natur', 'packs/engelska', 'packs/atlas', 'physics', 'gl', 'regions', 'models', 'places', 'world']) document.write(`<script src="../src/${s}.js"><\/script>`);</script>
+<script>for (const s of ['core', 'words', 'locales/sv', 'locales/en', 'locales/af', 'generators', 'puzzles/steps', 'puzzles/pointer', 'packs/num', 'packs/sprak', 'packs/logik', 'packs/natur', 'packs/engelska', 'packs/dator', 'packs/atlas', 'physics', 'gl', 'regions', 'models', 'places', 'world']) document.write(`<script src="../src/${s}.js"><\/script>`);</script>
 <script>
 // Run at a release: copy the text into src/places.js. Lines that are there already stay as they are.
 const f = x => +x.toFixed(1); let s = '// Where every released island lies, for each language: children learn the way, so these never change.\n// Made by tools/places.html. Add the new lines at a release; never edit an old one.\n\'use strict\';\nKV.PLACES = {\n', fresh = 0;

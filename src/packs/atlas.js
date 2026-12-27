@@ -82,14 +82,10 @@
     hist.stone|The Stone Age|8|hist.map
     hist.viking|The Viking Age|9|hist.stone
     hist.modern|The modern world|13|hist.viking`);
-  // Using a computer. What the hands do comes first and needs no reading. Which tool a child has is seen from what they do (touch, a pointer, keys); a browser
-  // cannot tell a mouse from a touchpad, so there a grown-up or the child touches a picture of it.
-  isle('dig', 'The Machine Isles', '#5b7c99', '↖', `
-    dig.point|Point and click|4|
-    dig.drag|Drag and drop|4|dig.point
-    dig.scroll|Scroll to see more|5|dig.point
+  // What comes after the first islands in dator.js. A browser cannot tell a mouse from a touchpad, so everything there is said and shown for both.
+  KV.extend('dig', rows(`
     dig.keys|Find the letters on the keyboard|6|dig.point read.letters
     dig.write|Write and mend a word|7|dig.keys read.words
     dig.save|Save it and find it again|7|dig.drag read.words
-    dig.safe|Safe on the net: when to ask|7|dig.point`);
+    dig.safe|Safe on the net: when to ask|7|dig.point`));
 })();

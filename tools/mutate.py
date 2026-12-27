@@ -103,6 +103,21 @@ BUGS = [
     ('src/packs/logik.js', "{ b: 6, g: 'hideit', rep: 'do', free: true, to: 1 }", "{ b: 6, g: 'hideit', rep: 'do', to: 1 }", "'Hide the cat wherever you like' counts as proof although nothing can go wrong: help closes and the belief rises for a child who knows nothing yet"),
     ('src/locales/sv.js', "'Which has the fewest?': 'Var finns det färst?'", "'Which has the fewest?': 'Var finns det flest?'", 'the voice asks where there are most, but the group with the fewest is the right answer'),
     ('src/locales/sv.js', 'cykel|cykel|cyklar|cykeln|en|S|2|yckel', 'cykel|cykel|cyklar|cykeln|en|K|2|yckel', "the first sound of 'cykel' is booked by its look-alike K: the child hears cykel and katt and is told that they start the same"),
+    # ---- mouse and touchpad
+    ("src/hands.js", "if (++slips % 4) api.tip?.(what)", "if (slips++ % 4) api.tip?.(what)", "the very first press beside everything counts as a mistake, and only the next three get a tip"),
+    ("src/hands.js", "if (o.to === g) { rest(i, g)", "if (o.to !== undefined) { rest(i, g)", "a thing may be dragged to any goal: the boat is as right as the house"),
+    ("src/hands.js", "near = away.some(a => a < 1e9) ? away.indexOf(Math.min(...away)) : -1", "near = away.findIndex(a => a < 1e9)", "between two goals the first one gets the thing, and not the nearest"),
+    ("src/hands.js", "clock = setTimeout(() => done(i), 320)", "clock = setTimeout(() => done(i), 0)", "a star lights up as soon as the arrow brushes past it, so nobody has to steer or hold still"),
+    ("src/hands.js", "if (!finger && ev.button === 2) api.tip", "if (!finger && ev.button === 1) api.tip", "whoever presses the wrong mouse button hears nothing and does not know why nothing happens"),
+    ("src/hands.js", "filter(x => x !== null).length < k.open;", "filter(x => x !== null).length <= k.open;", "in one's own picture the big button wakes up one thing later than Lysa and the puzzle say"),
+    ("src/hands.js", " if (k.then) api.say?.(k.then); }", " }", "when the apple has been fetched nobody says that one shall go up again with it"),
+    ("src/puzzles/pointer.js", "things: lay(l.length, s, R).map(([x, y], i) => ({ v: pic(l[i]), x, y, s, want: i === 0 }))", "things: lay(l.length, s, R).map(([x, y], i) => ({ v: pic(l[i]), x, y, s, want: i === 1 }))", "'Put the arrow on the cat and press', but the next animal is the right one"),
+    ("src/puzzles/pointer.js", "goals: [{ v: pic(b), x: Math.round(left ? 100 - far : far)", "goals: [{ v: pic(b), x: Math.round(left ? far : 100 - far)", "the goal lies where the thing already is: there is nothing to drag"),
+    ("src/puzzles/pointer.js", "order: [top ? 0 : k.things.length - 1]", "order: [top ? k.things.length - 1 : 0]", "'Find the bird': but the hedgehog at the bottom is the right one"),
+    ("src/puzzles/pointer.js", "from: 0, order: [k.things.length - 1, 0]", "from: 0, order: [0, k.things.length - 1]", "the monkey is to be pressed before the apple has been fetched"),
+    ("src/puzzles/pointer.js", "wrong: () => t('Only the {things} go there.', { things: KV.pl(a) })", "wrong: () => t('Only the {things} go there.', { things: KV.pl(no[0]) })", "whoever drags the wrong thing to the box hears that just that thing belongs there"),
+    ("src/engine.js", "KV.nodes[id]?.hand === 'pointer' && !KV.pointer", "KV.nodes[id]?.hand === 'pointer' && KV.pointer", "the mouse islands are recommended on a tablet, and left out where there is a mouse"),
+    ("src/engine.js", "return d && !this.lacks(d.to) ? d : null;", "return d;", "a detour to a mouse island goes on when the child takes up the tablet, where nobody can do it"),
 ]
 
 # One page goes through the checks in a frame and hands in what each of them wrote, with its colour.
@@ -167,8 +182,9 @@ def go(folder, checks, stop, wait):
 def main():
     global CHECKS, BUGS
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('what', choices='base run show report clean'.split()); a.add_argument('which', nargs='?', default='')
-    a.add_argument('--out', default=os.path.join(tempfile.gettempdir(), 'keyworld-mutate')); a.add_argument('--seconds', type=float, default=35); a.add_argument('--wait', type=float, default=30); a.add_argument('--at-once', type=int, default=2); a.add_argument('--bugs', help='a JSON file with other bugs: [[file, old text, new text, what goes wrong], ...]'); a = a.parse_args()
+    a.add_argument('--out', default=os.path.join(tempfile.gettempdir(), 'keyworld-mutate')); a.add_argument('--seconds', type=float, default=35); a.add_argument('--wait', type=float, default=30); a.add_argument('--at-once', type=int, default=2); a.add_argument('--checks', help='with base: only these, such as "tests.html#extra verify.html#visits", in that order'); a.add_argument('--bugs', help='a JSON file with other bugs: [[file, old text, new text, what goes wrong], ...]'); a = a.parse_args()
     if a.bugs: BUGS = [tuple(b) for b in json.loads(pathlib.Path(a.bugs).read_text('utf8'))]
+    if a.checks: CHECKS = a.checks.split()
     out = pathlib.Path(a.out); clean, book = out / 'clean', out / 'results.json'; res = json.loads(book.read_text('utf8')) if book.exists() else {'base': {}, 'bugs': {}}
     keep = lambda: book.write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8')
     if a.what == 'clean': wipe(clean); book.unlink(missing_ok=True); return
